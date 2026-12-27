@@ -1,5 +1,7 @@
 # Embervale Armory
 
+![Seven of the sets](docs/media/hero.gif)
+
 Weapon and armour sets for Enshrouded, a mod for the [Kiln](https://github.com/frostdev-ops/kiln) loader: 35 armour sets for all six zones and the end of the game, more than 60 weapons,
 cloaks that move, skirts and charms of real cloth and chain, an Armourer who makes it all, set bonuses, and a power for every full fighting set.
 
@@ -26,6 +28,7 @@ The mod has two parts:
 | `tools/`, `clothtest/`, `fit/` | Export mods and scripts that read the game's own data, cloth cooking, fitting shapes |
 | `dresser/` | A test mod that dresses and turns the player by console command, and scripts that take pictures with it |
 | `media/` | Scripts for the film and the page's pictures |
+| `docs/media/` | The moving pictures of the mod's page |
 
 The folders of `sets/` keep their short names, because the scripts find each other by them.
 

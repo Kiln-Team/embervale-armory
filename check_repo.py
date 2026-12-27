@@ -75,8 +75,30 @@ def picture(where, b):
     return False
 
 
+def gif(where, b):
+    """reads a GIF block by block: only pictures and the loop count may be in it, and nothing after its end"""
+    def blocks(i):
+        out = b""
+        while b[i]: out += b[i + 1:i + 1 + b[i]]; i += 1 + b[i]
+        return i + 1, out
+    table = lambda f: 3 * (2 << (f & 7)) if f & 128 else 0
+    try:
+        i = 13 + table(b[10])
+        while b[i] != 0x3B:
+            if b[i] == 0x2C: i, _ = blocks(i + 11 + table(b[i + 9]))
+            elif b[i] == 0x21:
+                kind = b[i + 1]; i, text = blocks(i + 2)
+                if kind != 0xF9 and not (kind == 0xFF and text[:11] == b"NETSCAPE2.0" and len(text) == 14): say(where + ":1", "the picture carries a text block")
+            else: raise ValueError
+        if i + 1 != len(b): say(where + ":1", "something follows the end of the picture")
+    except (IndexError, ValueError): say(where + ":1", "not a whole GIF")
+
+
 def file(name, b, note=""):
     where = name + note; scan("name of " + where, name.encode())
+    if re.fullmatch(r"docs/media/[a-z0-9-]+\.gif", name) and b[:6] == b"GIF89a":   # the moving pictures of the mod's page
+        if len(b) > 8 << 20: say(where + ":1", "larger than 8 MB")
+        return gif(where, b)
     if KINDS.search(name) and name not in ENV: say(where + ":1", "this kind of file does not belong here"); return
     if len(b) > LARGEST: say(where + ":1", "larger than %d KB" % (LARGEST >> 10))
     if not picture(where, b) and b"\0" in b[:8192] and b[:2] not in (b"\xff\xfe", b"\xfe\xff"): say(where + ":1", "a binary file")
