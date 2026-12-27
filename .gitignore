@@ -1,0 +1,65 @@
+# words the check refuses, for this PC only
+.private-words
+
+# everything outside the sources: working folder, builds
+/work/
+bin/
+obj/
+dist/
+__pycache__/
+*.py[cod]
+*.log
+
+# from the game, or made from it: every builder exports these from their own copy
+export_*/
+/release/mod/
+/release/soft_mod/
+/release/work/
+/sets/*/cloak/cloak.json
+/sets/*/cloak/cloth.json
+
+# written by the scripts
+/sets/*/work/
+/sets/*/tex/
+/sets/*/tex_src/
+/sets/*/glb/
+/sets/*/soft/
+/sets/*/look/
+/sets/*/shape/
+/sets/*_f/
+/sets/*_cx/
+/sets/*_fur/
+/sets/sets_v1/sets_v1.json
+/sets/sets_v1/sets_v1_content.lua
+/sets/sets_v1/mod/
+/sets/sets_v1/icons*/
+!/sets/sets_v1/icons/
+/sets/sets_v1/icons/*/*
+!/sets/sets_v1/icons/armourer/cut.py
+
+# models, pictures, films, downloads
+*.glb
+*.gltf
+*.blend*
+*.npy
+*.npz
+*.bin
+*.bc6h
+*.dds
+*.exr
+*.png
+*.jpg
+*.webp
+*.mp4
+*.mov
+*.wav
+*.zip
+*.dll
+*.exe
+*.pdb
+
+# copied by effects/glimmer.py from GlimmerFX; only the licence is kept here
+/effects/vfx/*
+!/effects/vfx/LICENSE-GlimmerFX.txt
+/effects/shaders/
+/sets/cloak_trial/*/

@@ -1,0 +1,15 @@
+{
+ "helm": "09154a89-fff4-47da-8585-407695e976a6",
+ "hauberk": "fc28009f-bf97-4565-b70e-d4de2692a0af",
+ "bracers": "e125bade-7970-49b4-bebc-0170558b5ca3",
+ "greaves": "bb6a8216-961e-4c72-9cc4-52a498b8cf18",
+ "boots": "97e49acf-8986-427d-9813-c123061a7e35",
+ "cloak": {
+  "item": "e6e5d6f5-6edc-4278-9cc9-98b8e9f24fa7",
+  "name": "d7a99e5c-1542-4dfe-99cb-b42fa28e98a5",
+  "desc": "d14cd798-306b-4434-a078-add56c42bb7c",
+  "recipe": "64ea9bc3-aff7-4ac1-8fce-9f97c4bebe32",
+  "model": "91e6c302-b237-4473-9e59-0888b25d7e59",
+  "material": "be1382b8-d76e-4bd6-a208-082d549032ee"
+ }
+}

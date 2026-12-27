@@ -1,0 +1,963 @@
+{
+ "format": 1,
+ "comment": "Written by sets/sets_v1/bonus.py: copies of a plain buff with the food program, one for 3 and one for 5 worn pieces of each set.",
+ "buffs": {
+  "add": [
+   {
+    "guid": "cb57f3c8-84c3-488a-8dca-dc1c6bf30ff2",
+    "name": "Set_flameguard_3",
+    "base": "0xe0e95129",
+    "displayName": "Flameguard",
+    "description": "3 pieces of the set: +30 health.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 30
+    }
+   },
+   {
+    "guid": "62d2f909-33d4-4e19-888a-8e276e0c2fdd",
+    "name": "Set_flameguard_5",
+    "base": "0xe0e95129",
+    "displayName": "Flameguard",
+    "description": "5 pieces of the set: +30 health, +2 health recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 30,
+     "impactValues.0xc24ecbbb": 2
+    }
+   },
+   {
+    "guid": "cd8b55f2-8158-45ed-ba6b-2ca0e5500bb7",
+    "name": "Set_noonlion_3",
+    "base": "0xe0e95129",
+    "displayName": "Noon Lion",
+    "description": "3 pieces of the set: +30 health.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 30
+    }
+   },
+   {
+    "guid": "35347575-a644-4595-a6e0-a1799c4cc44b",
+    "name": "Set_noonlion_5",
+    "base": "0xe0e95129",
+    "displayName": "Noon Lion",
+    "description": "5 pieces of the set: +30 health, +2 health recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 30,
+     "impactValues.0xc24ecbbb": 2
+    }
+   },
+   {
+    "guid": "8bb51801-c205-4716-adca-5bce33493ff4",
+    "name": "Set_greenwood_3",
+    "base": "0xe0e95129",
+    "displayName": "Greenwood Stalker",
+    "description": "3 pieces of the set: +6 stamina.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 6
+    }
+   },
+   {
+    "guid": "7ed6ad27-2fc0-4534-9739-baf93d3f2bc5",
+    "name": "Set_greenwood_5",
+    "base": "0xe0e95129",
+    "displayName": "Greenwood Stalker",
+    "description": "5 pieces of the set: +6 stamina, +3% ranged damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 6,
+     "impactValues.0xc0d6755c": 0.03
+    }
+   },
+   {
+    "guid": "18f6b2d4-7427-4583-b789-8c8f82f6764c",
+    "name": "Set_wolfskin_3",
+    "base": "0xe0e95129",
+    "displayName": "Wolfskin Berserker",
+    "description": "3 pieces of the set: +2 stamina recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xa22ca171": 2
+    }
+   },
+   {
+    "guid": "b8c07ff6-6bff-44ee-a2b9-bd85785c506c",
+    "name": "Set_wolfskin_5",
+    "base": "0xe0e95129",
+    "displayName": "Wolfskin Berserker",
+    "description": "5 pieces of the set: +2 stamina recovery, +3% melee damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xa22ca171": 2,
+     "impactValues.0x0f614860": 0.03
+    }
+   },
+   {
+    "guid": "afe2c745-a835-4db2-a46e-fef61b78d11e",
+    "name": "Set_sporecap_3",
+    "base": "0xe0e95129",
+    "displayName": "Sporecap Seer",
+    "description": "3 pieces of the set: +12 mana.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xcdfaf8a5": 12
+    }
+   },
+   {
+    "guid": "f73701cd-eea9-480a-808f-21f69dd35da2",
+    "name": "Set_sporecap_5",
+    "base": "0xe0e95129",
+    "displayName": "Sporecap Seer",
+    "description": "5 pieces of the set: +12 mana, +3% magic damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xcdfaf8a5": 12,
+     "impactValues.0x4bf0438d": 0.03
+    }
+   },
+   {
+    "guid": "067b5cec-2716-4c99-b0e2-8aecac3d98d8",
+    "name": "Set_fenstalker_3",
+    "base": "0xe0e95129",
+    "displayName": "Indigo Fen Stalker",
+    "description": "3 pieces of the set: +8 stamina.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 8
+    }
+   },
+   {
+    "guid": "8cebc4be-d5a2-4e1a-aab1-ec3edc28649b",
+    "name": "Set_fenstalker_5",
+    "base": "0xe0e95129",
+    "displayName": "Indigo Fen Stalker",
+    "description": "5 pieces of the set: +8 stamina, +4% ranged damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 8,
+     "impactValues.0xc0d6755c": 0.04
+    }
+   },
+   {
+    "guid": "1fc771d5-8e0d-4af2-92cf-5d75524a1600",
+    "name": "Set_copperwarden_3",
+    "base": "0xe0e95129",
+    "displayName": "Copper Warden",
+    "description": "3 pieces of the set: +8 stamina.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 8
+    }
+   },
+   {
+    "guid": "0a5d99c3-4063-4ad8-9e68-b7fcf8be6281",
+    "name": "Set_copperwarden_5",
+    "base": "0xe0e95129",
+    "displayName": "Copper Warden",
+    "description": "5 pieces of the set: +8 stamina, +2 stamina recovery, +40s in the Shroud.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 8,
+     "impactValues.0xa22ca171": 2,
+     "impactValues.0xc1ba3f52": 40
+    }
+   },
+   {
+    "guid": "4099d1bc-d7a2-4720-9f04-b47f34f057aa",
+    "name": "Set_mothoracle_3",
+    "base": "0xe0e95129",
+    "displayName": "Lantern-Moth Oracle",
+    "description": "3 pieces of the set: +20 mana.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xcdfaf8a5": 20
+    }
+   },
+   {
+    "guid": "6e716f3c-80f4-47ba-8a70-96a58ae69de5",
+    "name": "Set_mothoracle_5",
+    "base": "0xe0e95129",
+    "displayName": "Lantern-Moth Oracle",
+    "description": "5 pieces of the set: +20 mana, +4% magic damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xcdfaf8a5": 20,
+     "impactValues.0x4bf0438d": 0.04
+    }
+   },
+   {
+    "guid": "3fddb31c-0419-4e42-99c8-d32c5a9dd280",
+    "name": "Set_tuskreaver_3",
+    "base": "0xe0e95129",
+    "displayName": "Tuskreaver",
+    "description": "3 pieces of the set: +2 stamina recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xa22ca171": 2
+    }
+   },
+   {
+    "guid": "61562393-cd02-4cef-b2df-eb27c95b9df7",
+    "name": "Set_tuskreaver_5",
+    "base": "0xe0e95129",
+    "displayName": "Tuskreaver",
+    "description": "5 pieces of the set: +2 stamina recovery, +4% melee damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xa22ca171": 2,
+     "impactValues.0x0f614860": 0.04
+    }
+   },
+   {
+    "guid": "066711b0-e951-4ea9-9635-4dbc1231fd3a",
+    "name": "Set_amberback_3",
+    "base": "0xe0e95129",
+    "displayName": "Amberback Bulwark",
+    "description": "3 pieces of the set: +40 health.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 40
+    }
+   },
+   {
+    "guid": "96f87065-e5aa-4a76-94d6-61d63d39a073",
+    "name": "Set_amberback_5",
+    "base": "0xe0e95129",
+    "displayName": "Amberback Bulwark",
+    "description": "5 pieces of the set: +40 health, +3 health recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 40,
+     "impactValues.0xc24ecbbb": 3
+    }
+   },
+   {
+    "guid": "8b499390-c7b6-4aa3-afcc-1ffa6a0f7135",
+    "name": "Set_harvest_3",
+    "base": "0xe0e95129",
+    "displayName": "Harvest Warden",
+    "description": "3 pieces of the set: +6 stamina.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 6
+    }
+   },
+   {
+    "guid": "87458057-ed37-4a49-a45c-204ce065d012",
+    "name": "Set_harvest_5",
+    "base": "0xe0e95129",
+    "displayName": "Harvest Warden",
+    "description": "5 pieces of the set: +6 stamina, +2 stamina recovery, +30s in the Shroud.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 6,
+     "impactValues.0xa22ca171": 2,
+     "impactValues.0xc1ba3f52": 30
+    }
+   },
+   {
+    "guid": "743a88f1-c3bc-41d9-9556-f95515be71ad",
+    "name": "Set_stonecoil_3",
+    "base": "0xe0e95129",
+    "displayName": "Stonecoil Sentinel",
+    "description": "3 pieces of the set: +50 health.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 50
+    }
+   },
+   {
+    "guid": "0dc75b3e-2e86-44bb-84ba-d661b1f49800",
+    "name": "Set_stonecoil_5",
+    "base": "0xe0e95129",
+    "displayName": "Stonecoil Sentinel",
+    "description": "5 pieces of the set: +50 health, +4 health recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 50,
+     "impactValues.0xc24ecbbb": 4
+    }
+   },
+   {
+    "guid": "a842c727-147d-448e-86ef-c3048fa7f290",
+    "name": "Set_bonepicker_3",
+    "base": "0xe0e95129",
+    "displayName": "Bonepicker",
+    "description": "3 pieces of the set: +3 stamina recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xa22ca171": 3
+    }
+   },
+   {
+    "guid": "6b95f21f-d464-42ff-a58d-ac59c2edc846",
+    "name": "Set_bonepicker_5",
+    "base": "0xe0e95129",
+    "displayName": "Bonepicker",
+    "description": "5 pieces of the set: +3 stamina recovery, +5% melee damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xa22ca171": 3,
+     "impactValues.0x0f614860": 0.05
+    }
+   },
+   {
+    "guid": "21e5f0ef-514c-458b-9c47-c7ff69d9def5",
+    "name": "Set_sunlily_3",
+    "base": "0xe0e95129",
+    "displayName": "Sunlily Augur",
+    "description": "3 pieces of the set: +28 mana.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xcdfaf8a5": 28
+    }
+   },
+   {
+    "guid": "1faecfbc-0c15-4752-bb49-f0d592cf166c",
+    "name": "Set_sunlily_5",
+    "base": "0xe0e95129",
+    "displayName": "Sunlily Augur",
+    "description": "5 pieces of the set: +28 mana, +5% magic damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xcdfaf8a5": 28,
+     "impactValues.0x4bf0438d": 0.05
+    }
+   },
+   {
+    "guid": "4e1bb3bf-7e8b-4c92-83ee-b72aaf8a1a99",
+    "name": "Set_dunewalker_3",
+    "base": "0xe0e95129",
+    "displayName": "Dunewalker",
+    "description": "3 pieces of the set: +10 stamina.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 10
+    }
+   },
+   {
+    "guid": "6f8e4f30-5f53-4d0b-9ef3-09bddd1c70c8",
+    "name": "Set_dunewalker_5",
+    "base": "0xe0e95129",
+    "displayName": "Dunewalker",
+    "description": "5 pieces of the set: +10 stamina, +5% ranged damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 10,
+     "impactValues.0xc0d6755c": 0.05
+    }
+   },
+   {
+    "guid": "c378a4e4-a4fc-4278-82cb-34f5839a6279",
+    "name": "Set_steppewarden_3",
+    "base": "0xe0e95129",
+    "displayName": "Steppe Warden",
+    "description": "3 pieces of the set: +10 stamina.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 10
+    }
+   },
+   {
+    "guid": "0fec999e-9f57-486a-98f2-ddb6e569d558",
+    "name": "Set_steppewarden_5",
+    "base": "0xe0e95129",
+    "displayName": "Steppe Warden",
+    "description": "5 pieces of the set: +10 stamina, +3 stamina recovery, +50s in the Shroud.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 10,
+     "impactValues.0xa22ca171": 3,
+     "impactValues.0xc1ba3f52": 50
+    }
+   },
+   {
+    "guid": "cf9ca853-4a86-4a3e-99de-376a10d57d8a",
+    "name": "Set_emberforged_3",
+    "base": "0xe0e95129",
+    "displayName": "Emberforged Bastion",
+    "description": "3 pieces of the set: +65 health.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 65
+    }
+   },
+   {
+    "guid": "fd26924c-cb8e-4f2f-8f94-f6cfa99c1ac4",
+    "name": "Set_emberforged_5",
+    "base": "0xe0e95129",
+    "displayName": "Emberforged Bastion",
+    "description": "5 pieces of the set: +65 health, +5 health recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 65,
+     "impactValues.0xc24ecbbb": 5
+    }
+   },
+   {
+    "guid": "5b7e96e6-4e36-44d0-a6d6-1b1ba790818f",
+    "name": "Set_dunesting_3",
+    "base": "0xe0e95129",
+    "displayName": "Dunesting Reaver",
+    "description": "3 pieces of the set: +3 stamina recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xa22ca171": 3
+    }
+   },
+   {
+    "guid": "576d9478-8838-451f-8084-e0b41b710cf9",
+    "name": "Set_dunesting_5",
+    "base": "0xe0e95129",
+    "displayName": "Dunesting Reaver",
+    "description": "5 pieces of the set: +3 stamina recovery, +6% melee damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xa22ca171": 3,
+     "impactValues.0x0f614860": 0.06
+    }
+   },
+   {
+    "guid": "bbf3b6a7-16de-4529-8d67-c4319f053039",
+    "name": "Set_lapis_3",
+    "base": "0xe0e95129",
+    "displayName": "Lapis Stargazer",
+    "description": "3 pieces of the set: +40 mana.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xcdfaf8a5": 40
+    }
+   },
+   {
+    "guid": "ebfea1c3-4228-49ac-8ee2-ca0254a8a15f",
+    "name": "Set_lapis_5",
+    "base": "0xe0e95129",
+    "displayName": "Lapis Stargazer",
+    "description": "5 pieces of the set: +40 mana, +6% magic damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xcdfaf8a5": 40,
+     "impactValues.0x4bf0438d": 0.06
+    }
+   },
+   {
+    "guid": "4f880ef7-5a71-4990-a5dd-a32f69e9e415",
+    "name": "Set_viper_3",
+    "base": "0xe0e95129",
+    "displayName": "Sunscale Viper",
+    "description": "3 pieces of the set: +12 stamina.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 12
+    }
+   },
+   {
+    "guid": "dc20bd61-51f5-49cf-9a3c-100e31866751",
+    "name": "Set_viper_5",
+    "base": "0xe0e95129",
+    "displayName": "Sunscale Viper",
+    "description": "5 pieces of the set: +12 stamina, +6% ranged damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 12,
+     "impactValues.0xc0d6755c": 0.06
+    }
+   },
+   {
+    "guid": "f0dd178e-124f-4d2a-a33c-fc1c7c8e137f",
+    "name": "Set_oasis_3",
+    "base": "0xe0e95129",
+    "displayName": "Oasis Warden",
+    "description": "3 pieces of the set: +12 stamina.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 12
+    }
+   },
+   {
+    "guid": "e77bc4ab-4b67-48f9-9c8d-bba3712828da",
+    "name": "Set_oasis_5",
+    "base": "0xe0e95129",
+    "displayName": "Oasis Warden",
+    "description": "5 pieces of the set: +12 stamina, +3 stamina recovery, +60s in the Shroud.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 12,
+     "impactValues.0xa22ca171": 3,
+     "impactValues.0xc1ba3f52": 60
+    }
+   },
+   {
+    "guid": "2b6119b3-b9e3-4c5b-883d-041f59e95378",
+    "name": "Set_glacierheart_3",
+    "base": "0xe0e95129",
+    "displayName": "Glacierheart Warden",
+    "description": "3 pieces of the set: +95 health.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 95
+    }
+   },
+   {
+    "guid": "0970fdf5-3e63-4865-b7d2-9c870bfaecf9",
+    "name": "Set_glacierheart_5",
+    "base": "0xe0e95129",
+    "displayName": "Glacierheart Warden",
+    "description": "5 pieces of the set: +95 health, +7 health recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 95,
+     "impactValues.0xc24ecbbb": 7
+    }
+   },
+   {
+    "guid": "cb3227c1-b762-4ed7-a73f-6e26cc59745a",
+    "name": "Set_nightglass_3",
+    "base": "0xe0e95129",
+    "displayName": "Nightglass Headsman",
+    "description": "3 pieces of the set: +4 stamina recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xa22ca171": 4
+    }
+   },
+   {
+    "guid": "2c477649-dd1b-4fbe-9905-f11d692e8a40",
+    "name": "Set_nightglass_5",
+    "base": "0xe0e95129",
+    "displayName": "Nightglass Headsman",
+    "description": "5 pieces of the set: +4 stamina recovery, +8% melee damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xa22ca171": 4,
+     "impactValues.0x0f614860": 0.08
+    }
+   },
+   {
+    "guid": "52794f2f-8159-47d8-b093-71cc3ac68fdf",
+    "name": "Set_aurora_3",
+    "base": "0xe0e95129",
+    "displayName": "Aurora Cantor",
+    "description": "3 pieces of the set: +60 mana.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xcdfaf8a5": 60
+    }
+   },
+   {
+    "guid": "0fda1e39-cd86-46d2-9fed-9cee05e881f5",
+    "name": "Set_aurora_5",
+    "base": "0xe0e95129",
+    "displayName": "Aurora Cantor",
+    "description": "5 pieces of the set: +60 mana, +8% magic damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xcdfaf8a5": 60,
+     "impactValues.0x4bf0438d": 0.08
+    }
+   },
+   {
+    "guid": "f0489d96-3b35-403c-ac89-829279782271",
+    "name": "Set_silverhart_3",
+    "base": "0xe0e95129",
+    "displayName": "Silverhart Strider",
+    "description": "3 pieces of the set: +16 stamina.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 16
+    }
+   },
+   {
+    "guid": "b464847e-52d0-41fd-b4ea-34ee7f8f41dd",
+    "name": "Set_silverhart_5",
+    "base": "0xe0e95129",
+    "displayName": "Silverhart Strider",
+    "description": "5 pieces of the set: +16 stamina, +8% ranged damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 16,
+     "impactValues.0xc0d6755c": 0.08
+    }
+   },
+   {
+    "guid": "f17e200a-2b42-42f0-845e-b3425922c1cd",
+    "name": "Set_snowdrift_3",
+    "base": "0xe0e95129",
+    "displayName": "Snowdrift Warden",
+    "description": "3 pieces of the set: +16 stamina.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 16
+    }
+   },
+   {
+    "guid": "a33c2cb5-9059-4a68-be8c-b23a161efb2f",
+    "name": "Set_snowdrift_5",
+    "base": "0xe0e95129",
+    "displayName": "Snowdrift Warden",
+    "description": "5 pieces of the set: +16 stamina, +4 stamina recovery, +75s in the Shroud.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 16,
+     "impactValues.0xa22ca171": 4,
+     "impactValues.0xc1ba3f52": 75
+    }
+   },
+   {
+    "guid": "852d22db-8664-4325-998e-625be1af7d13",
+    "name": "Set_regent_3",
+    "base": "0xe0e95129",
+    "displayName": "Drowned Regent",
+    "description": "3 pieces of the set: +130 health.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 130
+    }
+   },
+   {
+    "guid": "c34b4926-9049-41bd-afe5-7dcd1b386613",
+    "name": "Set_regent_5",
+    "base": "0xe0e95129",
+    "displayName": "Drowned Regent",
+    "description": "5 pieces of the set: +130 health, +9 health recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 130,
+     "impactValues.0xc24ecbbb": 9
+    }
+   },
+   {
+    "guid": "bf433262-7ff7-490f-8d57-e193ebf0f94d",
+    "name": "Set_lanternjaw_3",
+    "base": "0xe0e95129",
+    "displayName": "Lanternjaw Reaver",
+    "description": "3 pieces of the set: +5 stamina recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xa22ca171": 5
+    }
+   },
+   {
+    "guid": "e60e2679-7483-43f1-8168-162362d68575",
+    "name": "Set_lanternjaw_5",
+    "base": "0xe0e95129",
+    "displayName": "Lanternjaw Reaver",
+    "description": "5 pieces of the set: +5 stamina recovery, +10% melee damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xa22ca171": 5,
+     "impactValues.0x0f614860": 0.1
+    }
+   },
+   {
+    "guid": "5b1ec5c8-4cb0-4b97-b581-2deb0a3995b9",
+    "name": "Set_moonjelly_3",
+    "base": "0xe0e95129",
+    "displayName": "Moonjelly Tidesinger",
+    "description": "3 pieces of the set: +80 mana.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xcdfaf8a5": 80
+    }
+   },
+   {
+    "guid": "666d920d-c2a6-4e02-8dd8-e3b0a62cf67a",
+    "name": "Set_moonjelly_5",
+    "base": "0xe0e95129",
+    "displayName": "Moonjelly Tidesinger",
+    "description": "5 pieces of the set: +80 mana, +10% magic damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xcdfaf8a5": 80,
+     "impactValues.0x4bf0438d": 0.1
+    }
+   },
+   {
+    "guid": "303ee7fe-9f32-4b1c-ac3f-d4d79200b793",
+    "name": "Set_glasswing_3",
+    "base": "0xe0e95129",
+    "displayName": "Glasswing Skirmisher",
+    "description": "3 pieces of the set: +20 stamina.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 20
+    }
+   },
+   {
+    "guid": "c08d126f-3633-4d01-b1a6-66199827187b",
+    "name": "Set_glasswing_5",
+    "base": "0xe0e95129",
+    "displayName": "Glasswing Skirmisher",
+    "description": "5 pieces of the set: +20 stamina, +10% ranged damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 20,
+     "impactValues.0xc0d6755c": 0.1
+    }
+   },
+   {
+    "guid": "cff9f89e-6c28-4a9a-9ec7-cd71836fe500",
+    "name": "Set_lilypad_3",
+    "base": "0xe0e95129",
+    "displayName": "Lilypad Warden",
+    "description": "3 pieces of the set: +20 stamina.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 20
+    }
+   },
+   {
+    "guid": "7c22efa0-0658-4949-8dea-345cefed18d8",
+    "name": "Set_lilypad_5",
+    "base": "0xe0e95129",
+    "displayName": "Lilypad Warden",
+    "description": "5 pieces of the set: +20 stamina, +5 stamina recovery, +90s in the Shroud.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 20,
+     "impactValues.0xa22ca171": 5,
+     "impactValues.0xc1ba3f52": 90
+    }
+   },
+   {
+    "guid": "076f57cd-8df7-46b3-b273-682eb088cb5d",
+    "name": "Set_eclipse_3",
+    "base": "0xe0e95129",
+    "displayName": "Eclipse Duelist",
+    "description": "3 pieces of the set: +80 mana.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xcdfaf8a5": 80
+    }
+   },
+   {
+    "guid": "91aa6fe4-003b-4be0-ac67-90717cd3c928",
+    "name": "Set_eclipse_5",
+    "base": "0xe0e95129",
+    "displayName": "Eclipse Duelist",
+    "description": "5 pieces of the set: +80 mana, +8% melee damage, +8% magic damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0xcdfaf8a5": 80,
+     "impactValues.0x0f614860": 0.08,
+     "impactValues.0x4bf0438d": 0.08
+    }
+   },
+   {
+    "guid": "eb22a99b-43e5-4d4a-9e57-4ea020529493",
+    "name": "Set_kintsugi_3",
+    "base": "0xe0e95129",
+    "displayName": "Kintsugi Saint",
+    "description": "3 pieces of the set: +130 health.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 130
+    }
+   },
+   {
+    "guid": "055fbcaf-3ec0-47d0-9d11-4aebf1087c4c",
+    "name": "Set_kintsugi_5",
+    "base": "0xe0e95129",
+    "displayName": "Kintsugi Saint",
+    "description": "5 pieces of the set: +130 health, +9 health recovery, +8 mana recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 130,
+     "impactValues.0xc24ecbbb": 9,
+     "impactValues.0x4e133b42": 8
+    }
+   },
+   {
+    "guid": "236e2acd-66dd-49b1-bd4f-79734f8eabfe",
+    "name": "Set_springjaw_3",
+    "base": "0xe0e95129",
+    "displayName": "Springjaw Trapper",
+    "description": "3 pieces of the set: +20 stamina.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 20
+    }
+   },
+   {
+    "guid": "f5628be8-9e3e-4293-885a-21e3e5de1e29",
+    "name": "Set_springjaw_5",
+    "base": "0xe0e95129",
+    "displayName": "Springjaw Trapper",
+    "description": "5 pieces of the set: +20 stamina, +8% melee damage, +8% ranged damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 20,
+     "impactValues.0x0f614860": 0.08,
+     "impactValues.0xc0d6755c": 0.08
+    }
+   },
+   {
+    "guid": "d97206d6-9689-4fa2-88f9-955331f70201",
+    "name": "Set_stormcrown_3",
+    "base": "0xe0e95129",
+    "displayName": "Stormcrown Warden",
+    "description": "3 pieces of the set: +20 stamina.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 20
+    }
+   },
+   {
+    "guid": "15eaf11a-2553-4c7c-9df9-6f201d98d8d3",
+    "name": "Set_stormcrown_5",
+    "base": "0xe0e95129",
+    "displayName": "Stormcrown Warden",
+    "description": "5 pieces of the set: +20 stamina, +8% ranged damage, +8% magic damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 20,
+     "impactValues.0xc0d6755c": 0.08,
+     "impactValues.0x4bf0438d": 0.08
+    }
+   }
+  ]
+ }
+}

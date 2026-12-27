@@ -1,0 +1,10 @@
+{
+  "id": "gear-effects",
+  "name": "Gear Effects",
+  "version": "0.3.0",
+  "apiVersion": "0.2",
+  "entryAssembly": "GearEffects.dll",
+  "side": "both",
+  "clients": "mod",
+  "description": "Set bonuses for the Embervale Armory's armour, and embers, spores, fireflies, lights and swing trails on its weapons and armour. Strength: subtle, normal or flashy. Command /gearfx."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "rare_probe",
+  "name": "Rarity and loot dump",
+  "version": "0.1.0",
+  "capabilities": ["export"],
+  "description": "Read-only: writes the rarity fields of every item and the game's loot resources.",
+  "authors": ["EMF contributors"]
+}

@@ -1,0 +1,28 @@
+"""Blender (headless): the Storm Crown's staff, made anew: burnt ash wood, a tight coil of bronze under a cup of cloud scrolls; three forged prongs hold a ball of storm, lightning leaps from it to their
+points; real feathers in fans behind each prong. Size, ball, prongs and grip as before. -> storm_n/shape/glb/staff.glb"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from wild import *  # noqa
+begin_(); S.p = NS(S1=p.GOLD, S2=p.HAFT, S3=p.HIDE)
+q = np.linspace(-.615, .310, 74); a = np.linspace(0, TAU, 15); rr = .0140 + .0007 * np.sin(q * 19) + .0005 * np.sin(q * 47); sw = .0022 * np.sin(q * 6) * (np.abs(q) > .10); G = np.stack([np.outer(rr, np.cos(a)) + sw[:, None], np.outer(rr, np.sin(a)), np.repeat(q[:, None], 15, 1)], -1); face(G, uvs(p.HAFT, .02 + .96 * a[None] / TAU, np.linspace(.02, .98, 74)[:, None]), G - np.stack([sw, 0 * q, q], -1)[:, None], "pole")
+wound(-.105, .105, .0160, 1.0, p.HIDE, p.BRONZE, .0165, .0018, 0, 14); [collar([(.0145, zc - .0085), (.0195, zc - .0072), (.0220, zc - .0030), (.0220, zc + .0030), (.0195, zc + .0072), (.0145, zc + .0085)], seg=18) for zc in (-.110, .110)]
+for zc in (-.42, -.23, .185): collar([(.0145, zc - .0130), (.0185, zc - .0115), (.0185, zc - .0070), (.0222, zc - .0045), (.0234, zc), (.0222, zc + .0045), (.0185, zc + .0070), (.0185, zc + .0115), (.0145, zc + .0130)], place=p.BRONZE, seg=18); [rivet(np.array([math.cos(A), math.sin(A), 0]) * .0230 + Z_ * zc, (math.cos(A), math.sin(A), 0), .0026, p.STEEL, 7) for A in np.linspace(0, TAU, 7)[:-1]]
+collar([(0, -.7800), (.0040, -.7600), (.0075, -.7400), (.0105, -.7150), (.0135, -.6950), (.0135, -.6900), (.0185, -.6830), (.0212, -.6720), (.0212, -.6620), (.0185, -.6540), (.0170, -.6500), (.0190, -.6440), (.0190, -.6180), (.0210, -.6140), (.0210, -.6080), (.0145, -.6020)], place=p.BRONZE, seg=18)
+# ---- the coil, square wire wound tight between two plates
+t = np.linspace(0, TAU * 13, 13 * 16 + 1); zc = .300 + .168 * t / t[-1]; L = np.stack([.0218 * np.cos(t), .0218 * np.sin(t), zc], -1); o = np.stack([np.cos(t), np.sin(t), 0 * t], -1); sweep(L, o, Z_ + 0 * L, cham(.30, .30), .0052, .0050, p.GOLD, "coil", hard=False); lathe([(.0168, .292), (.0168, .474)], p.HAFT, seg=14); [collar([(.0145, z_ - .0055), (.0280, z_ - .0045), (.0300, z_), (.0280, z_ + .0045), (.0145, z_ + .0055)], place=p.BRONZE, seg=20) for z_ in (.290, .478)]
+collar([(.0180, .480), (.0300, .486), (.0420, .494), (.0490, .503), (.0510, .511), (.0480, .517), (.0400, .518), (.0330, .513), (.0180, .510)], place=p.BRONZE, seg=28); collar([(.0170, .506), (.0150, .530), (.0130, .552), (.0150, .566), (.0230, .578), (.0290, .592), (.0300, .604), (.0270, .612), (.0200, .610), (0, .604)], place=p.BRONZE, seg=20); c = np.array([0, 0, .735]); v = np.linspace(-np.pi / 2, np.pi / 2, 25); lathe([(max(.0620 * math.cos(x), 0), .0620 * math.sin(x)) for x in v], p.CORE, c, Z_, 40, "storm"); hoop_ = np.linspace(0, TAU, 33)
+tips = []
+for i in range(3):
+    g = TAU * i / 3 + math.pi / 2; d = np.array([math.cos(g), math.sin(g), 0]); s = np.cross(Z_, d); m = np.linspace(0, 1, 34); L = d * ip(m, [0, .22, .50, .74, .90, 1], [.034, .102, .128, .104, .074, .060])[:, None] + Z_ * ip(m, [0, .22, .50, .74, .90, 1], [.500, .580, .735, .860, .950, 1.000])[:, None]
+    for _ in range(5): L[1:-1] = .5 * L[1:-1] + .25 * (L[:-2] + L[2:])
+    T = unit(np.gradient(L, axis=0)); o = np.cross(s, T); o *= np.sign((o @ d))[:, None]; wx = .0125 * ip(m, [0, .06, .3, .7, .86, .90, 1], [1.35, 1.15, 1.0, .85, .62, .70, .03]); wy = .0118 * ip(m, [0, .06, .3, .7, .86, 1], [1.3, 1.1, 1.05, .85, .62, .03]); sec = [(-1, -.55), (-1, .15), (-.55, .55), (-.18, .72), (0, 1.12), (.18, .72), (.55, .55), (1, .15), (1, -.55), (.6, -1), (-.6, -1)]; sweep(L, s + 0 * L, o, sec, wx, wy, p.BRONZE, "prong")
+    for j0 in (4, 13, 22): j = np.array([j0 - .7, j0 - .45, j0 + .45, j0 + .7]); I = lambda M: np.stack([np.interp(j, np.arange(34), M[:, b]) for b in range(3)], -1); gr = np.array([.0003, .0024, .0024, .0003]); sweep(I(L), s + np.zeros((4, 3)), unit(I(o)), cham(.35, .35), np.interp(j, np.arange(34), wx) * 1.0 + gr, np.interp(j, np.arange(34), wy) * 1.06 + gr, p.GOLD, "band")
+    tips.append(L[-3]); scroll(L[2] + d * .012 - Z_ * .004, s, Z_, .026, .0075, 1, p.STEEL, 1.35) if 0 else None
+    for r_, (js, L0, W0, nm, el) in enumerate((((3, 5, 7, 9, 11, 13), .178, .0205, p.WING, .95), ((3, 5, 7, 9, 11), .108, .0175, p.FAN, .80))):
+        for x in (1, -1):
+            for e, j in enumerate(js): f = e / (len(js) - 1); plume(L[j] + d * (.006 + .004 * r_) + s * x * (.006 + .003 * r_), d * (.62 + .10 * r_) + Z_ * (el - .75 * f) + s * x * (.62 - .30 * f), np.cross(d, Z_) * x * .5 + d * .4 - Z_ * .55, (L0 - .055 * f) * (1 + .06 * math.sin(e * 2.1 + i)), W0 * (1 - .18 * f), nm, i * 40 + j + 100 * r_ + 7 * (x > 0), .28, True)
+    bolt(c + (d * .92 + Z_ * .35) * .060, L[20] - o[20] * wy[20] * .8, .011, 80 + i, .0026, 8, 2); bolt(c + (d * .55 + s * .4 + Z_ * .75) * .061, L[27] - o[27] * wy[27] * .8, .013, 180 + i, .0021, 9, 2); bolt(c + (d * .85 - s * .3 - Z_ * .55) * .060, L[8] - o[8] * wy[8] * .8, .010, 280 + i, .0020, 7, 1)
+for i in range(3): bolt(tips[i], tips[(i + 1) % 3], .016, 90 + i, .0027, 10, 3, Z_ * .014)
+for i in range(3):                                                   # clouds of steel between the prongs' feet
+    g = TAU * (i + .5) / 3 + math.pi / 2; d = np.array([math.cos(g), math.sin(g), 0]); s = np.cross(Z_, d); [scroll(d * .052 + Z_ * .520 + s * x * .020, d, Z_, .0215, .0074, x, p.STEEL, 1.3) for x in (1, -1)]; lathe([(.0105, -.002), (.0120, .003), (.0085, .008), (0, .0095)], p.STEEL, d * .050 + Z_ * .536, d, 14, "boss")
+save(os.path.join(SETS, "storm_n", "shape"), "staff")

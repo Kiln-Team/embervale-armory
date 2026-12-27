@@ -1,0 +1,8 @@
+{
+  "id": "chain_write",
+  "name": "Chain write check",
+  "version": "0.1.0",
+  "capabilities": ["export"],
+  "description": "Export run only: a copy of the chain dagger's model in memory gets make_mod's chain_scale values; the copy's chain record is written out as text.",
+  "authors": ["EMF contributors"]
+}

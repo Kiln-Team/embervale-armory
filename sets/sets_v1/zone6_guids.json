@@ -1,0 +1,74 @@
+{
+ "clamshield": {
+  "item": "740ad176-537f-42d1-8fab-5cab0ab44081",
+  "name": "292f8e15-c0e4-462a-84d1-c1d47423d322",
+  "desc": "d64e3c44-517b-4650-8399-36b0cf70324c",
+  "recipe": "bf1222ba-34b8-45c5-892e-f849d13ae9f6",
+  "visual": "40d20edb-e1d9-4be9-b8f6-b44fc9d0b22f",
+  "model": "b366cd25-1b6a-4a60-a742-61a4886b6510",
+  "material": "6a7750d9-1895-43c1-a7df-ae03397ec1c7"
+ },
+ "anchormace": {
+  "item": "c79ccf7b-9380-4c9a-8258-1a4f8a2b2719",
+  "name": "75fbbe1e-49a5-47eb-bdd5-6c0b18ebcb70",
+  "desc": "f51da5cf-3ef1-4096-b999-29fa7ba1ea2b",
+  "recipe": "b34085ed-2b7a-401c-9487-54be74c15eda",
+  "visual": "fff8b590-0069-4dd9-921e-04e9207b42b3",
+  "model": "21c6d585-b86b-44a9-a439-8885edf7e510",
+  "material": "eb8032a6-8c38-4c79-b687-71fc38a94883"
+ },
+ "sawfish": {
+  "item": "33008049-5eae-4a49-99e9-bb3fc3afa39f",
+  "name": "dd028338-4797-4323-9498-05981fedf9e5",
+  "desc": "cc188588-e360-45c7-828b-e3e4e4d4d270",
+  "recipe": "a818ae58-3124-443a-9f05-506c5b8fa152",
+  "visual": "08126aa8-6f8a-4bcb-9a0b-7c20fc7d8ef9",
+  "model": "d1e17a3e-a057-4576-810e-e195bd6172d9",
+  "material": "c33b8c6b-58d2-4bd6-9535-b88f62d753cb"
+ },
+ "gaff": {
+  "item": "ca809dca-cc06-4a84-8ac2-38c28df53ef7",
+  "name": "a7eb86d4-e7c9-4c20-b769-c5909ab1ac9a",
+  "desc": "5b794c6c-9714-478a-81ef-379dc351030c",
+  "recipe": "47cc8da2-2d08-4cd6-bdfb-f17289bf4bbf",
+  "visual": "9f01845b-45b8-43ae-9bf3-d7fa35a314eb",
+  "model": "d57c0648-a4fc-434e-b9a9-56613a328a0d",
+  "material": "156ebeba-ca1e-4b50-8acf-630912de6d66"
+ },
+ "jellystaff": {
+  "item": "87da9722-8e49-4627-a121-18329753d7c0",
+  "name": "f0933feb-ffb9-419f-ae92-033c13e00562",
+  "desc": "c1d0f27f-8de0-4282-a9ee-8ebe793231c7",
+  "recipe": "5e7915b7-61c1-4d55-a638-0961f9639e1c",
+  "visual": "60feddc0-903f-4156-b98c-f025e8ec8503",
+  "model": "e59d3ae9-ca79-41b5-bb40-dd68bd326d09",
+  "material": "f92d70e1-9a56-484b-bf6e-c0b4a7cf41c8"
+ },
+ "coralwand": {
+  "item": "3936f5ce-f25c-4fd6-a7e5-79857cd7c827",
+  "name": "bce58f97-b595-46d8-a30d-ec00ed4e1136",
+  "desc": "50f2cf9e-ecdd-4b59-b8be-dc97dafbaa42",
+  "recipe": "8e2ecd0a-56b7-47a1-ab18-7db3d916b9ce",
+  "visual": "cfb87313-620e-42e7-8896-f94fbca8b8b1",
+  "model": "8e96e29a-432e-4d10-8ac4-e119897656c8",
+  "material": "2425f2eb-e57e-4d9f-9914-7025ba77112c"
+ },
+ "wingbow": {
+  "item": "77ef076e-0b8d-4b54-8d5d-1f6be86c3a65",
+  "name": "a067029a-7175-43a9-82a1-21c6f3fd4c7a",
+  "desc": "c23757cf-9a18-4863-81bb-ebcfec09e9f2",
+  "recipe": "5bd3b692-56ba-4bdc-9064-39b961ecdfb1",
+  "visual": "1922e86c-9781-4350-bf4b-b082bd68396a",
+  "model": "d19e477e-fd76-46cb-b8fb-ed4f043def88",
+  "material": "19d03bd0-ea66-4a90-afa6-a2541845f756"
+ },
+ "darner": {
+  "item": "11f2af8c-49d8-4d54-a2fb-5d4113a9c628",
+  "name": "ab75a703-5af0-4361-bdc4-aff3a99c97c2",
+  "desc": "382f1be3-84b1-4750-9dfa-29bfd6cef761",
+  "recipe": "9cd24ffa-7b73-41bb-9d18-44421a8ac9be",
+  "visual": "51e6d13a-545e-43b9-b5f6-8d30d2e09cf6",
+  "model": "a3cbb09d-a9e9-4471-9291-529ef1b6d9b7",
+  "material": "3c60bbca-745b-470b-bd89-589a0651b0f7"
+ }
+}

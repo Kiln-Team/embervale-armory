@@ -1,0 +1,1 @@
+{"fields": [{"leaves": 1, "all": 1, "own": 1, "wd": 1.35, "ln": 1.1, "under": false}, {"cover": 1, "hang": 1, "step": 0.0125, "where": "(z>.15)&(z<.50)&~((z>.37)&(y<.02))&(c.max(1)-c.min(1)<30)&(c.max(1)<130)", "axis": [0.153, 0.062], "length": 0.030, "flow": [0, 0, -1], "outw": 0, "top": 0, "lift": 0.2, "wd": 0.8, "reach": 0.012, "cross": 0}], "tint": [1.0, 0.92, 0.82]}

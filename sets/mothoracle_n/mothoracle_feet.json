@@ -1,0 +1,1 @@
+{"fields": [{"rows": [0, 1], "closed": 1, "mirror": 1, "layers": 4, "step": [0.0125, 0.01], "ln": 1.0, "wd": 0.8, "crest": 0.19, "crest_at": 0.008, "wisps": 0.25, "hem": 0.4, "round": 0, "smooth": 3, "sink": 0.005, "lift": 1.2, "crest_step": 0.01, "under": true, "under_in": 0.01}], "tint": [1.27, 1.26, 1.24], "only_near": 1}

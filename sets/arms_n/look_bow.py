@@ -1,0 +1,5 @@
+# what the bows share: horn with streaks, wood with long grain, cord. HORN, WOOD_C: colours. Run inside paint_a.py
+hr, ha, ro = K_["TUSK"], K_["HAFT"], K_["ROPE"]; aim = np.where(np.abs(pos[..., 1]) + np.abs(pos[..., 2]) > 0, pos[..., 2], 0)
+if hr.any(): g1 = n2(u * 9 + .8 * noise(.03, 0), v * 2.2, 0); g2 = n2(u * 34, v * 6, 1); t = np.clip(.40 + .60 * (g1 - .5) + .22 * (g2 - .5) + .6 * (small - .5) + .30 * e - .4 * hollow, 0, 1); lay(ramp(t, HORN), hr); h -= hr * .00005 * g2; tone(hr, .24 + .18 * (small - .5)); used(hr, HORN[3], .6)
+if ha.any(): gr = n2(u * 26, v * 7.0, 0); g2 = n2(u * 7 + .5 * noise(.04, 1), v * 3.4, 1); lay(ramp(np.clip(.46 + .42 * (gr - .5) + .50 * (g2 - .5) + .3 * (small - .5), 0, 1), WOOD_C), ha); h -= ha * .00018 * gr; tone(ha, .42); used(ha, WOOD_C[3], .45)
+if ro.any(): tw = u * 3 + v * 1.6 / .018; f = np.abs(np.modf(tw)[0] * 2 - 1); fib = n2(u * 30 + tw * 2, v * 260, 1); lay(ramp(np.clip(.60 - .45 * f ** 2.5 + .35 * (fib - .5) + .4 * (small - .5), 0, 1), ROPE_C), ro); h += ro * (.0006 * (1 - f ** 2) + .0001 * fib); tone(ro, .78); used(ro, ROPE_C[3], .4)

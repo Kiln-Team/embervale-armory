@@ -1,0 +1,4 @@
+{
+  "id": "gear-dresser", "name": "Gear dresser", "version": "0.0.1", "apiVersion": "0.2", "entryAssembly": "GearDresser.dll", "side": "both", "clients": "mod",
+  "description": "Test only: /dress puts set pieces straight on the player, /pose moves and turns them, so pictures need no keys."
+}

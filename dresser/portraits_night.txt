@@ -1,0 +1,5 @@
+N Stormcrown Mask,Harness,Bracers,Leggings,Talons Cloak HighestPoint
+N Tidesinger Bell,Robe,Sleeves,Trousers,Slippers Cloak SlowMoon
+N Emberforged Helm,Cuirass,Gauntlets,Legplates,Sabatons Cloak LastShift
+N Cantor Hood,Robe,Sleeves,Trousers,Boots Cloak Evensong
+N Sporecap Hat,Robe,Bracers,Leggings,Greaves Cloak VeiledLady

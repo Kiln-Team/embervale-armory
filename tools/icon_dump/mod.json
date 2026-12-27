@@ -1,0 +1,8 @@
+{
+  "id": "icon_dump",
+  "name": "Icon dump",
+  "version": "0.1.0",
+  "capabilities": ["export"],
+  "description": "Read-only: writes the records of weapon and armour items and the models of a few sample items.",
+  "authors": ["EMF contributors"]
+}

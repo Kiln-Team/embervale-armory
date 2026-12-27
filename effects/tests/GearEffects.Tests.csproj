@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Tests without the game: dotnet run -c Release (exit code 0 = all passed). Reads the Kiln assemblies of KilnHost, no more. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <DebugType>none</DebugType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <KilnHost Condition="'$(KilnHost)' == ''">$(KILN_HOST)</KilnHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\src\Core\*.cs;..\src\Messages.cs" LinkBase="src" />
+    <Reference Include="Kiln.Api"><HintPath>$(KilnHost)\Kiln.Api.dll</HintPath></Reference>
+    <Reference Include="Kiln.Network"><HintPath>$(KilnHost)\Kiln.Network.dll</HintPath></Reference>
+    <Reference Include="Kiln.Vfx"><HintPath>$(KilnHost)\Kiln.Vfx.dll</HintPath></Reference>
+    <Reference Include="Kiln.Blocks"><HintPath>$(KilnHost)\Kiln.Blocks.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

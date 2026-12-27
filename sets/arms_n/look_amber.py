@@ -1,0 +1,20 @@
+# amber: honey, darker in the depth, with a wasp caught in it, bubbles, a cloudy veil; steel faces dented by use. Run inside paint_a.py
+from PIL import ImageDraw, ImageFilter
+ch, am, st_, ha = K_["CHITIN"], K_["AMBER"], K_["STEEL"], K_["HAFT"]
+src_ = open(os.path.join(ME, "look_wing.py"), encoding="utf8").read(); exec(src_[src_.index("if ch.any():"):src_.index("if am.any():")])
+def wasp():
+    """seen from the side, 1 = its body, .5 = its wings; -1..1 across"""
+    n = 900; im = Image.new("L", (n, n)); d = ImageDraw.Draw(im); X = lambda P: [((x + 1) * n / 2, (1 - y) * n / 2) for x, y in P]; t = np.linspace(0, 6.284, 40)
+    def el(x, y, a, b, r, f): c, s = np.cos(r), np.sin(r); d.polygon(X([(x + a * np.cos(q) * c - b * np.sin(q) * s, y + a * np.cos(q) * s + b * np.sin(q) * c) for q in t]), fill=f)
+    el(.10, .40, .46, .13, .62, 125); el(.24, .30, .40, .10, .30, 140)
+    for a, b in (((-.12, .12), (.38, .66)), ((-.10, .12), (.52, .48)), ((-.08, .10), (.58, .34)), ((.10, .32), (.30, .66)), ((.14, .26), (.48, .40))): d.line(X([a, b]), fill=185, width=8)
+    [el(.12 + .13 * i, .00 - .055 * i - .012 * i * i, .115 - .010 * i, .165 - .022 * i, -.45 - .10 * i, 255) for i in range(5)]; el(-.02, .04, .06, .045, -.3, 255); el(-.18, .06, .17, .135, .1, 255); el(-.42, .02, .105, .120, .2, 255); d.line(X([(.70, -.48), (.80, -.62)]), fill=255, width=8)
+    for P in ([(-.24, -.04), (-.36, -.24), (-.30, -.46), (-.40, -.56)], [(-.16, -.05), (-.14, -.28), (-.02, -.46), (-.06, -.60)], [(-.08, -.03), (.10, -.24), (.16, -.46), (.28, -.56)], [(-.48, .10), (-.62, .22), (-.80, .16)], [(-.46, .12), (-.56, .32), (-.74, .34)]): d.line(X(P), fill=255, width=13, joint="curve")
+    return np.asarray(im.filter(ImageFilter.GaussianBlur(2.5)), np.float32) / 255
+if am.any():
+    sx = np.sign(pos[..., 0]); a_, b_2 = -(pos[..., 1] + .003) / .043, (pos[..., 2] - .622) / .049; W0 = wasp(); smp = lambda x, y: nd.map_coordinates(W0, [(1 - y) * 450, (x + 1) * 450], order=1, cval=0)
+    side = am * (np.abs(nor[..., 0]) > .8); bug = smp(a_, b_2) * side; bug = np.where(bug < .75, np.minimum(bug * 1.15, .74), bug); shd = nd.gaussian_filter(np.maximum(smp(a_ + .10 , b_2 + .12), .7 * smp(a_ + .16, b_2 + .20)), 2) * side; body, wing_ = st(bug, .72, .95), st(bug, .15, .33) * st(bug, .95, .72); strp = st(np.sin(a_ * -26 + b_2 * -14), -.1, .4) * (a_ > .02) * body
+    cl = fbm(.036, 1, 4); veil = st(np.abs(fbm(.05, 0, 3) - .5 + .8 * (pos[..., 2] - .62)), .020, .003); fd, fid = cells(.034, 12, 2, am); t = np.clip(.52 + .75 * (cl - .5) + .18 * (fid - .5) + .30 * e + .15 * st(edge, .1, .6) - .25 * (big - .5), 0, 1); c = ramp(t, ["3a0e02", "8a3806", "d07810", "f4b030", "ffe08c"]); c = lerp(c, hexa("ffe6a0"), veil * .22); c = lerp(c, c * .32, shd * .7 * (1 - body)); c = lerp(c, lerp(c, hexa("fff2cc"), .45 + 0 * h), wing_ * .9); c = lerp(c, hexa("1a0a04"), body * .96); c = lerp(c, hexa("8a4a0c"), strp * .75)
+    bb = cells(.0072, 33, 2, am); r_b = .20 + .16 * bb[1]; in_b = (bb[1] > .62); rim_b = line(bb[0][..., 0] - r_b, .045) * in_b; c = lerp(c, hexa("fff4cc"), rim_b * .7 * (1 - body)); c = lerp(c, hexa("fffae8"), line(bb[0][..., 0] - .06, .05) * in_b * .3 * (1 - body)); lay(c, am); tone(am, .07 + .10 * e); emi += (am * (.10 + .62 * t ** 1.5) * (1 - .93 * body) * (1 - .45 * shd) * (1 + .3 * rim_b))[..., None] * np.array([1.35, .56, .07], np.float32) * .62
+if st_.any(): dc, di = cells(.0125, 51, 2, st_); fc_ = st_ * st(np.abs(nor[..., 1]), .75, .95); dent = np.clip(1 - (dc[..., 0] / (.20 + .30 * di)) ** 2, 0, 1) * (di > .35); h -= fc_ * .00060 * dent; lin = lerp(lin, lin * .62, fc_ * dent * .5); bright = fc_ * st(fbm(.03, 1, 3), .42, .60); lin = lerp(lin, hexa("d8dde2"), bright * .4); rou = rou - .10 * bright; chip = st_ * st(e, .1, .4) * st(noise(.007, 1), .62, .78); h -= .0004 * chip
+if ha.any(): gr = n2(u * 24, v * 3.0, 0); g2 = n2(u * 8, v * 1.6, 1); lay(ramp(np.clip(.42 + .40 * (gr - .5) + .55 * (g2 - .5) + .4 * (small - .5), 0, 1), ["180c08", "3e2216", "6a4028", "a07048"]), ha); h -= ha * .00022 * gr; tone(ha, .52); used(ha, "c89a6c", .45)

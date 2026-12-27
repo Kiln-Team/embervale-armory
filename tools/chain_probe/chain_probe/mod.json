@@ -1,0 +1,8 @@
+{
+  "id": "chain_probe",
+  "name": "Chain probe",
+  "version": "0.1.0",
+  "capabilities": ["export"],
+  "description": "Read-only: writes the chain record of every render model that has one.",
+  "authors": ["EMF contributors"]
+}

@@ -1,0 +1,740 @@
+{
+  // Which item shows which effects. Reload in the game with /gearfx reload (file in the mod's folder: kiln/mods/gear-effects/data).
+  // An item is known by its debug name: one of "families" and then its key here, alone or with an ending such as _Kindled;
+  // else by one of its "names"; else by one of its "guids". "pair": true shows the HandR effects in the left hand too.
+  //
+  // An effect: "block" is one of blocks/gear_effects.json. "at" is metres in the weapon's own frame, as in its glTF (grip at the
+  // origin, y along the weapon, z towards the cutting edge) and turns with the hand; "world" is metres along the world's axes.
+  // "role": always, swing (only in a swing, from speed "from" to "full" m/s) or rest (goes out in a swing).
+  // "color" tints, "count", "size" and "brightness" (particles and light) are factors; the light itself is in the block.
+  // The places were measured from the weapons' glow maps (texels above linear light 1.0), not guessed.
+  // Two-hand weapons and the bow hang on HandL, all others on HandR (the default), as in the game's own looks.
+  "families": ["Weapon_Set_", "Weapon_Trial_", "Weapon_MaceTrial_", "Weapon_AxeTrial_", "Armor_Set_", "Armor_Trial_", "Weapon_Flameguard_", "Armor_Flameguard_"],
+  // a piece whose debug name ends in _Kindled: its own effects times these, or times the item's own "kindled"
+  "kindled": { "count": 2.4, "size": 1.35, "brightness": 2.0 },
+  "items": {
+    // ---- the Flameguard's: a starter's set, so little fires only
+    "MorningStar": {
+      "effects": [
+        { "id": "coal", "block": "ember_fire", "at": [0, 0.83, 0], "count": 0.5, "size": 0.6, "brightness": 0.6 },
+        { "id": "trail", "block": "trail_fire", "at": [0, 0.83, 0], "role": "swing", "count": 0.6 }
+      ]
+    },
+    "Flail": {
+      // as the CagedEmber's: the coal hangs on a chain the mod cannot follow
+      "effects": [
+        { "id": "coal", "block": "ember_fire", "at": [0, 0.5, 0], "world": [0, -0.47, 0], "role": "rest", "from": 3, "full": 7, "count": 0.5, "size": 0.7, "brightness": 0.6 },
+        { "id": "trail", "block": "trail_fire", "at": [0, 0.97, 0], "role": "swing", "from": 3, "full": 8, "count": 0.6 }
+      ]
+    },
+    "Scythe": {
+      "effects": [
+        { "id": "edge", "block": "rune_embers", "slot": "HandL", "at": [0, 1.58, 0.45], "count": 0.6, "size": 0.7 },
+        { "id": "trail", "block": "trail_fire", "slot": "HandL", "at": [0, 1.55, 0.6], "role": "swing", "count": 0.6 }
+      ]
+    },
+    "Helmet": {
+      "effects": [
+        { "id": "crest", "block": "rune_embers", "slot": "Head", "world": [0, 0.2, 0], "count": 0.4, "size": 0.6 }
+      ]
+    },
+    "CagedEmber": {
+      "guids": ["a90a4321-fc49-4598-b8ae-28726f56487f", "cbe1bcc1-61a0-4920-8020-b0b4f5155490"],
+      // the coal hangs on a chain the mod cannot follow: under the handle's end while still, thrown out straight in a swing
+      "effects": [
+        { "id": "coal", "block": "ember_fire", "at": [0, 0.5, 0], "world": [0, -0.47, 0], "role": "rest", "from": 3, "full": 7 },
+        { "id": "coal_swing", "block": "ember_fire_dark", "at": [0, 0.97, 0], "role": "swing", "from": 3, "full": 7 },
+        { "id": "trail", "block": "trail_fire", "at": [0, 0.97, 0], "role": "swing", "from": 3, "full": 8 }
+      ]
+    },
+    "ArmillarySun": {
+      "guids": ["57d1e55a-3ff9-4ab3-b867-80af172a6b60", "2ecab2bb-5781-4791-9882-df9ec1f72cab"],
+      "effects": [
+        { "id": "orb", "block": "sun_fire", "slot": "HandL", "at": [0, 0.87, 0] },
+        { "id": "trail", "block": "trail_gold", "slot": "HandL", "at": [0, 0.9, 0], "role": "swing" }
+      ]
+    },
+    "ZenithTalon": {
+      "guids": ["2e8d3f2b-4590-412d-91b6-e76fd658ec00", "02de53f3-a9fb-4d6c-a27c-2762ecd8aa85"],
+      "effects": [
+        { "id": "orb", "block": "sun_fire", "slot": "HandL", "at": [0.03, 0.98, 0], "count": 0.7, "size": 0.7, "brightness": 0.8 },
+        { "id": "trail", "block": "trail_gold", "slot": "HandL", "at": [0, 0.85, 0.3], "role": "swing", "count": 0.7 },
+        { "id": "trail_back", "block": "trail_gold", "slot": "HandL", "at": [0, 0.85, -0.3], "role": "swing", "count": 0.7 }
+      ]
+    },
+    "ZenithSun": {
+      "guids": ["ba6dbcb8-01df-4dbc-a501-c68c3fb13504", "04d7579b-3aa4-4201-b378-237ba373abcc"],
+      "effects": [
+        { "id": "motes", "block": "sun_motes", "slot": "ArmL", "at": [0.16, -0.1, -0.18] }
+      ]
+    },
+    "TwinHowler": {
+      "guids": ["ab050907-390b-48c4-927d-ec25b35d8b9e", "cb8f6c6c-d24c-401a-81c8-a86e63714750"],
+      "effects": [
+        { "id": "edge", "block": "edge_fire", "slot": "HandL", "at": [0, 0.98, 0.42] },
+        { "id": "edge_back", "block": "edge_fire", "slot": "HandL", "at": [0, 0.98, -0.42] },
+        { "id": "trail", "block": "trail_fire", "slot": "HandL", "at": [0, 1.0, 0.42], "role": "swing" },
+        { "id": "trail_back", "block": "trail_fire", "slot": "HandL", "at": [0, 1.0, -0.42], "role": "swing" }
+      ]
+    },
+    "HowlerAxe": {
+      "guids": ["c071dfd9-ad74-4aea-bba0-445060339d71", "5037e255-a670-46f4-b8b7-1fe867e29202"],
+      "effects": [
+        { "id": "edge", "block": "edge_fire", "at": [0, 0.42, 0.19], "count": 0.8, "size": 0.8 },
+        { "id": "trail", "block": "trail_fire", "at": [0, 0.44, 0.19], "role": "swing" }
+      ]
+    },
+    "FangBack": {
+      "guids": ["1ef740bf-fb86-49ff-bc2a-6225295e49ab", "b29409bd-d6c9-4fde-8c18-7fc24ec6406e"],
+      "effects": [
+        { "id": "runes", "block": "rune_embers", "at": [0, 0.48, 0.02] },
+        { "id": "trail", "block": "trail_fire", "at": [0, 0.7, 0.03], "role": "swing", "count": 0.8 }
+      ]
+    },
+    "VeiledLady": {
+      "guids": ["7eb89e26-aea0-4545-8e32-1502875d26c5", "5c503d99-a3e2-4528-86bc-48e06d573e13"],
+      "effects": [
+        { "id": "veil", "block": "spore_veil", "at": [0, 0.48, 0] },
+        { "id": "trail", "block": "trail_spore", "at": [0, 0.6, 0], "role": "swing", "from": 2, "full": 5 }
+      ]
+    },
+    "SporeVial": {
+      "guids": ["d57b082e-11d0-4f78-8730-6fe078a4cfd5", "7453c592-b84b-42cd-a185-c4baa296c7dc"],
+      "effects": [
+        { "id": "vial", "block": "spore_vial", "at": [0, 0.44, 0] },
+        { "id": "trail", "block": "trail_spore", "at": [0, 0.44, 0], "role": "swing", "from": 2, "full": 5, "size": 0.7 }
+      ]
+    },
+    "GillHook": {
+      "guids": ["be7a9e25-6e7a-4651-920c-119cbf05449f", "2691fe9b-62d8-4eb7-ac46-7bd6dd377c41"],
+      "effects": [
+        { "id": "gills", "block": "spore_vial", "at": [0, 0.12, -0.03], "count": 0.5, "size": 0.7, "brightness": 0.6 },
+        { "id": "trail", "block": "trail_spore", "at": [0, 0.28, 0], "role": "swing", "size": 0.6 }
+      ]
+    },
+    "HeartwoodStag": {
+      "guids": ["732b494b-8667-47da-9a5b-fbcdf01b07de", "83c51a24-d3fc-4892-9da6-46b498553019"],
+      // the bow is held in the left hand (runs 21 and 22)
+      "effects": [
+        { "id": "fireflies", "block": "fireflies", "slot": "HandL", "at": [0, 0, 0.02] },
+        { "id": "hollows", "block": "heart_glow", "slot": "HandL", "at": [0, 0, 0.02] }
+      ]
+    },
+    "ThornmotherClaw": {
+      "guids": ["eb7b51fb-445d-4ff9-8480-997024e3ae64", "58098ba0-bb05-42b4-a710-5cc127cc9ebf"],
+      "effects": [
+        { "id": "fireflies", "block": "fireflies", "at": [0, 0.35, 0.3], "size": 0.9, "count": 0.8 },
+        { "id": "trail", "block": "trail_green", "at": [0, 0.42, 0.42], "role": "swing" }
+      ]
+    },
+    "AntlerHatchet": {
+      "guids": ["c1fb0fce-0ff6-40ad-b2df-f5b8c106c008", "5f0d6a71-e72d-4a6d-9121-ce44ef087516"],
+      "effects": [
+        { "id": "motes", "block": "fireflies", "at": [0, 0.4, 0.1], "count": 0.35, "size": 0.7, "brightness": 0.5 },
+        { "id": "trail", "block": "trail_green", "at": [0, 0.41, 0.1], "role": "swing", "count": 0.6 }
+      ]
+    },
+    // the thrown stack: the hand is empty until the throw, so nothing hovers there
+    "AntlerHatchets": {
+      "guids": ["cf47fd28-8885-451a-a575-decdccc930c2"],
+      "effects": [
+        { "id": "trail", "block": "trail_green", "at": [0, 0.41, 0.1], "role": "swing", "count": 0.6 }
+      ]
+    },
+
+    // ---- armour, ready for later. No item has these yet: look at them with /gearfx force HaloHelmet and so on, then give the real
+    // piece's debug name in "names". Head: turn [90, 0, 0] stands a ring upright behind the face, [0, 0, 90] lays it flat; Chest: y is
+    // the way from shoulder to shoulder (runs 24 and 25). SmokeCloak's place is a guess.
+    "NoonLionHelm": {
+      "guids": ["ec79c614-ac6f-4bdf-b91a-253a375a9cd8"],
+      "effects": [ { "id": "corona", "block": "sun_corona", "slot": "Head", "world": [0, 0.08, 0], "turn": [90, 0, 0], "size": 1.3 } ]
+    },
+    "GreenwoodHood": {
+      "guids": ["6ad1b214-7b6e-4132-a170-e1d2ca53b8ba"],
+      "effects": [ { "id": "fireflies", "block": "fireflies", "slot": "Head", "world": [0, 0.25, 0], "size": 1.2, "count": 1.2 } ]
+    },
+    // the pairs: the same places in each hand
+    "HowlerAxes": {
+      "guids": ["4f1f7750-a523-4966-b0d7-838455d47078"], "pair": true,
+      "effects": [
+        { "id": "edge", "block": "edge_fire", "at": [0, 0.42, 0.19], "count": 0.6, "size": 0.8 },
+        { "id": "trail", "block": "trail_fire", "at": [0, 0.44, 0.19], "role": "swing", "count": 0.7 }
+      ]
+    },
+    "ThornmotherClaws": {
+      "guids": ["53ea1a40-fb75-4154-8eb5-ccab0e4f5f29"], "pair": true,
+      "effects": [
+        { "id": "fireflies", "block": "fireflies", "at": [0, 0.35, 0.3], "size": 0.8, "count": 0.5 },
+        { "id": "trail", "block": "trail_green", "at": [0, 0.42, 0.42], "role": "swing", "count": 0.7 }
+      ]
+    },
+    "SporecapHat": {
+      "guids": ["d06f112e-ec58-456f-8e25-80b2990b5130"],
+      "kindled": { "count": 1.3, "size": 1.1, "brightness": 0.8 },   // it hangs before the face: more spores, not more light
+      "effects": [
+        { "id": "spores", "block": "spore_veil", "slot": "Head", "world": [0, 0.12, 0], "size": 1.3 },
+        { "id": "motes", "block": "spore_vial", "slot": "Head", "world": [0, 0.3, 0], "count": 0.6, "brightness": 0.5 }
+      ]
+    },
+    // chaff in the evening sun round the straw hat
+    // small lights that follow the oracle about
+    "MothOracleHood": {
+      "guids": ["30bd70c5-d952-4975-9987-022ba7d462cc"],
+      "effects": [ { "id": "motes", "block": "fireflies", "slot": "Head", "world": [0, 0.25, 0], "color": "#ffc860", "size": 0.9, "count": 0.8 } ]
+    },
+    "LampInTheReeds": {
+      "guids": ["6dbf4d37-f094-49e1-899e-2a4e06afc4c6"],
+      "effects": [ { "id": "motes", "block": "fireflies", "at": [0, 0.65, 0], "color": "#ffc860", "size": 0.6, "count": 0.8 } ]
+    },
+    "Cocoon": {
+      "guids": ["b01f7055-aeed-4bb1-88ed-08ce1e6ec4cd"],
+      "effects": [ { "id": "motes", "block": "fireflies", "at": [0, 0.42, 0], "color": "#ffc860", "size": 0.4, "count": 0.5 } ]
+    },
+    // the sick light that leaks from the tuskreaver's tusks
+    "TuskreaverHelm": {
+      "guids": ["0edcc3a2-714a-4c3f-acf0-89d724cc9e8e"],
+      "effects": [ { "id": "motes", "block": "fireflies", "slot": "Head", "world": [0, 0.1, 0], "color": "#a050f0", "size": 0.7, "count": 0.6 } ]
+    },
+    "TwinTusk": {
+      "guids": ["0014c2c6-f540-489b-a7ef-e5be696a2acf"],
+      "effects": [
+        { "id": "motes", "block": "fireflies", "slot": "HandL", "at": [0, 0.92, 0], "color": "#a050f0", "count": 0.8 },
+        { "id": "trail", "block": "trail_gold", "slot": "HandL", "at": [0, 1.0, 0.30], "role": "swing", "color": "#a050f0" }
+      ]
+    },
+    "Gristle": {
+      "guids": ["b71e7a48-c43a-4214-aab2-48dd9433f26e"],
+      "effects": [ { "id": "trail", "block": "trail_gold", "at": [0, 0.40, 0.09], "role": "swing", "color": "#a050f0", "count": 0.8 } ]
+    },
+    // glow dust in the seams of the fen stalker's clothes
+    "FenstalkerHood": {
+      "guids": ["7cdc4031-4fa0-4f6c-96e7-a5ce8d6bf363"],
+      "effects": [ { "id": "dust", "block": "fireflies", "slot": "Head", "world": [0, 0.2, 0], "color": "#58d8e8", "size": 0.8, "count": 0.8, "brightness": 0.8 } ]
+    },
+    "Reedsong": {
+      "guids": ["3659574a-7719-486c-8ab6-050314a8e386"],
+      "effects": [ { "id": "dust", "block": "fireflies", "slot": "HandL", "at": [0, 0, 0.02], "color": "#58d8e8", "count": 0.8 } ]
+    },
+    "FenFang": {
+      "guids": ["8a72823b-862a-4970-a073-998659c56950"],
+      "effects": [ { "id": "trail", "block": "trail_gold", "slot": "HandR", "at": [0, 0.30, 0], "role": "swing", "color": "#58d8e8", "count": 0.7 } ]
+    },
+    "FenFangs": {
+      "guids": ["54b93fbc-44f1-4325-8840-98d23bd75a42"], "pair": true,
+      "effects": [ { "id": "trail", "block": "trail_gold", "at": [0, 0.30, 0], "role": "swing", "color": "#58d8e8", "count": 0.7 } ]
+    },
+    "AmberbackHelm": {
+      "guids": ["16eea597-a139-45b8-93f5-c3c23d9d1554"],
+      "effects": [ { "id": "dust", "block": "sun_motes", "slot": "Head", "world": [0, 0.15, 0], "color": "#ff9a2e", "size": 1.0, "count": 0.7, "brightness": 0.6 } ]
+    },
+    "Wingcase": {
+      "guids": ["c3d02ef6-b776-4d4d-88f8-ee5356e71135"],
+      "effects": [ { "id": "motes", "block": "sun_motes", "slot": "ArmL", "at": [0.20, 0.0, -0.165], "color": "#ff9a2e", "count": 0.7 } ]
+    },
+    "AmberHammer": {
+      "guids": ["592d2e40-7384-443a-8dd9-cdac1b85fa7c"],
+      "effects": [ { "id": "trail", "block": "trail_gold", "slot": "HandR", "at": [0, 0.62, 0], "role": "swing", "color": "#ff9a2e" } ]
+    },
+    "HarvestHat": {
+      "guids": ["bf22e437-2fb7-470c-bdfe-60361905895d"],
+      "effects": [ { "id": "chaff", "block": "sun_motes", "slot": "Head", "world": [0, 0.15, 0], "size": 1.1, "count": 0.6, "brightness": 0.35 } ]
+    },
+    "CopperWardenHat": {
+      "guids": ["4aab5480-79d5-465c-9515-d75fec03ca33"],
+      "effects": [ { "id": "chaff", "block": "sun_motes", "slot": "Head", "world": [0, 0.15, 0], "size": 1.1, "count": 0.7, "brightness": 0.4 } ]
+    },
+    "WolfskinPelt": {
+      "guids": ["a03805fa-7d01-4521-8146-95cc43304066"],
+      "effects": [ { "id": "embers", "block": "rune_embers", "slot": "Head", "world": [0, 0.24, 0], "size": 1.2 } ]
+    },
+    // ---- zone 3
+    // the light in the old shells
+    "StonecoilHelm": {
+      "guids": ["f0c06977-a163-4aaf-acb3-d17d18aaf7b9"],
+      "effects": [
+        { "id": "motes", "block": "fireflies", "slot": "Head", "world": [0, 0.15, 0], "color": "#40e8b0", "size": 0.8, "count": 0.7 }
+      ]
+    },
+    "OldSea": {
+      "guids": ["8759ac48-e8bc-4ccd-9029-01fc57de2d38"],
+      "effects": [
+        { "id": "motes", "block": "sun_motes", "slot": "ArmL", "at": [0.2, -0.1, -0.165], "color": "#40e8b0", "count": 0.8 }
+      ]
+    },
+    "CagedHeart": {
+      "guids": ["b9729e72-5898-4a44-b66c-d79ed6dc8a2c"],
+      "effects": [
+        { "id": "heart", "block": "fireflies", "at": [0, 0.56, 0], "color": "#40e8b0", "size": 0.4, "count": 0.6 },
+        { "id": "trail", "block": "trail_gold", "at": [0, 0.6, 0], "role": "swing", "color": "#40e8b0" }
+      ]
+    },
+    // embers in the vulture's eyes and along its blades
+    "BonepickerHelm": {
+      "guids": ["f55822ce-68eb-4f64-af87-38f2efe33a6f"],
+      "effects": [
+        { "id": "embers", "block": "rune_embers", "slot": "Head", "world": [0, 0.18, 0], "size": 1.0, "count": 0.8 }
+      ]
+    },
+    "CarrionWing": {
+      "guids": ["7f37c839-233e-4e99-a980-c2338418667d"],
+      "effects": [
+        { "id": "embers", "block": "rune_embers", "slot": "HandL", "at": [0, 1.1, 0.05] },
+        { "id": "trail", "block": "trail_fire", "slot": "HandL", "at": [0, 1.25, 0.16], "role": "swing" }
+      ]
+    },
+    "LastRites": {
+      "guids": ["260190a7-0e91-41be-8b38-870f27247834"],
+      "effects": [
+        { "id": "trail", "block": "trail_fire", "at": [0, 0.55, 0.08], "role": "swing", "count": 0.8 }
+      ]
+    },
+    // pollen in the sun round the augur
+    "SunlilyHood": {
+      "guids": ["c9d07a92-3a6e-4262-a21b-f5640b62cdc2"],
+      "effects": [
+        { "id": "pollen", "block": "sun_motes", "slot": "Head", "world": [0, 0.2, 0], "color": "#ffd880", "size": 1.1, "count": 0.9, "brightness": 0.6 }
+      ]
+    },
+    "Noonflower": {
+      "guids": ["8a3ffa7e-9d29-4b7f-adc9-ddc8df5386d7"],
+      "effects": [
+        { "id": "pollen", "block": "sun_motes", "at": [0, 0.68, 0.08], "color": "#ffd880", "size": 0.8 }
+      ]
+    },
+    "FirstLight": {
+      "guids": ["bde091e2-236d-4dac-a833-f70dde0c40ac"],
+      "effects": [
+        { "id": "pollen", "block": "fireflies", "at": [0, 0.4, 0], "color": "#ffd070", "size": 0.4, "count": 0.6 }
+      ]
+    },
+    // sand that catches the light
+    "DunewalkerMask": {
+      "guids": ["3d7b5277-419d-4462-9301-e5123c8248da"],
+      "effects": [
+        { "id": "sand", "block": "sun_motes", "slot": "Head", "world": [0, 0.1, 0], "color": "#e8b878", "size": 1.0, "count": 0.6, "brightness": 0.35 }
+      ]
+    },
+    "FarHorizon": {
+      "guids": ["4741a194-3cae-4f02-bd0d-153f224a46c3"],
+      "effects": [
+        { "id": "sand", "block": "fireflies", "slot": "HandL", "at": [0, 0, 0.02], "color": "#ffa030", "count": 0.6, "size": 0.8 }
+      ]
+    },
+    "Sandbite": {
+      "guids": ["8effb884-78b9-4f62-b5b5-81cbcecbce08"],
+      "effects": [
+        { "id": "trail", "block": "trail_gold", "at": [0, 0.36, 0.04], "role": "swing", "color": "#ffa030", "count": 0.7 }
+      ]
+    },
+    "Sandbites": {
+      "guids": ["96c22d2c-aa49-4fe5-8b4c-eb3290b7a441"], "pair": true,
+      "effects": [
+        { "id": "trail", "block": "trail_gold", "at": [0, 0.36, 0.04], "role": "swing", "color": "#ffa030", "count": 0.7 }
+      ]
+    },
+    "SteppeWardenHat": {
+      "guids": ["6eec5ec6-f9c9-4eb8-bfc8-857319167688"],
+      "effects": [
+        { "id": "chaff", "block": "sun_motes", "slot": "Head", "world": [0, 0.15, 0], "size": 1.1, "count": 0.7, "brightness": 0.4 }
+      ]
+    },
+    // ---- zone 4
+    // sparks from the furnace
+    "EmberforgedHelm": {
+      "guids": ["d68fac87-05b4-4edb-90df-3ebff76b3581"],
+      "effects": [
+        { "id": "fire", "block": "rune_embers", "slot": "Head", "world": [0, 0.2, 0], "size": 1.1, "count": 1.3 }
+      ]
+    },
+    "FurnaceDoor": {
+      "guids": ["8946f2ea-aa31-4b29-9c91-5b6484a04b57"],
+      "effects": [
+        { "id": "embers", "block": "rune_embers", "slot": "ArmL", "at": [0.13, 0.05, -0.15], "size": 0.9 }
+      ]
+    },
+    "LastShift": {
+      "guids": ["9715539c-fcc1-4e6d-ad88-d661a771cfce"],
+      "effects": [
+        { "id": "embers", "block": "rune_embers", "at": [0, 0.57, 0.03], "size": 0.8, "count": 0.7 },
+        { "id": "trail", "block": "trail_fire", "at": [0, 0.6, 0.05], "role": "swing" }
+      ]
+    },
+    // venom at the tip of every tail
+    "DunestingHelm": {
+      "guids": ["16a13898-4b11-4bc4-b796-e5bfd90b7749"],
+      "effects": [
+        { "id": "fireflies", "block": "fireflies", "slot": "Head", "world": [0, 0.42, 0], "color": "#ffb020", "size": 0.5, "count": 0.4 }
+      ]
+    },
+    "LongSummer": {
+      "guids": ["564f96d4-8113-4701-9aad-4f4d83d35260"],
+      "effects": [
+        { "id": "venom", "block": "fireflies", "slot": "HandL", "at": [0, 1.3, 0.08], "color": "#ffb020", "size": 0.5, "count": 0.6 },
+        { "id": "trail", "block": "trail_gold", "slot": "HandL", "at": [0, 1.2, 0.05], "role": "swing", "color": "#ffb020" }
+      ]
+    },
+    "OtherHand": {
+      "guids": ["4b62a756-f49b-4a0a-9c22-2a930f6dbfc9"],
+      "effects": [
+        { "id": "trail", "block": "trail_gold", "at": [0, 0.55, 0.03], "role": "swing", "color": "#ffb020", "count": 0.7 }
+      ]
+    },
+    // stars round the stargazer
+    "StargazerHood": {
+      "guids": ["c56149c8-bf80-4894-843a-5b770c49596c"],
+      "effects": [
+        { "id": "stars", "block": "sun_motes", "slot": "Head", "world": [0, 0.2, 0], "color": "#80b8ff", "size": 0.9, "count": 0.9 }
+      ]
+    },
+    "Orrery": {
+      "guids": ["b42a894a-da30-4680-82a3-909b2e650d96"],
+      "effects": [
+        { "id": "stars", "block": "sun_motes", "at": [0, 0.92, 0], "color": "#80b8ff", "size": 0.7 }
+      ]
+    },
+    "FallenStar": {
+      "guids": ["3d258e41-7fe8-4bdc-b983-c8231d69eb41"],
+      "effects": [
+        { "id": "stars", "block": "fireflies", "at": [0, 0.38, 0], "color": "#90c4ff", "size": 0.4, "count": 0.8 }
+      ]
+    },
+    // the serpent's green
+    "SunscaleHood": {
+      "guids": ["a594af11-b2f3-4894-a962-f41500787714"],
+      "effects": [
+        { "id": "motes", "block": "fireflies", "slot": "Head", "world": [0, 0.15, 0], "color": "#90ff40", "size": 0.6, "count": 0.5, "brightness": 0.6 }
+      ]
+    },
+    "TwoMinds": {
+      "guids": ["dd9c764d-c146-4a0f-89c0-197ee77976a3"],
+      "effects": [
+        { "id": "venom", "block": "fireflies", "slot": "HandL", "at": [0, 0, 0.1], "color": "#90ff40", "size": 0.7, "count": 0.6 }
+      ]
+    },
+    "MilkTooth": {
+      "guids": ["642e7878-258e-471f-83e5-2f6c8132481a"],
+      "effects": [
+        { "id": "trail", "block": "trail_green", "at": [0, 0.4, 0.03], "role": "swing", "count": 0.7 }
+      ]
+    },
+    "MilkTeeth": {
+      "guids": ["80ed1abc-7216-43b3-ac26-055a42a4f87f"], "pair": true,
+      "effects": [
+        { "id": "trail", "block": "trail_green", "at": [0, 0.4, 0.03], "role": "swing", "count": 0.7 }
+      ]
+    },
+    // a little spray from the well
+    "OasisWardenTurban": {
+      "guids": ["9f443e8d-418c-4c58-8974-8e533fe5978d"],
+      "effects": [
+        { "id": "spray", "block": "sun_motes", "slot": "Head", "world": [0, 0.15, 0], "color": "#80d8f0", "size": 0.7, "count": 0.5, "brightness": 0.4 }
+      ]
+    },
+    // ---- zone 5
+    // snow that falls off the ice
+    "GlacierheartHelm": {
+      "guids": ["4dcb4693-1d21-4b8b-9dc2-6f4e2868e77b"],
+      "effects": [
+        { "id": "snow", "block": "sun_motes", "slot": "Head", "world": [0, 0.15, 0], "color": "#5078ff", "size": 0.7, "count": 0.8, "brightness": 1.2 }
+      ]
+    },
+    "GlacierheartCuirass": {
+      "guids": ["a1c5ae75-44d0-4cef-a9bc-087fcf36d7d0"],
+      "effects": [
+        { "id": "breath", "block": "shroud_smoke", "slot": "Chest", "at": [0, 0, 0], "color": "#4870ff", "size": 0.6, "count": 0.4, "brightness": 1 }
+      ]
+    },
+    "SomethingBelow": {
+      "guids": ["8c56f6d2-0ed1-4aff-9bc0-e6a7a4ad6a9f"],
+      "effects": [
+        { "id": "snow", "block": "sun_motes", "slot": "ArmL", "at": [0.14, -0.1, -0.15], "color": "#4870ff", "size": 0.8, "count": 0.8, "brightness": 1.2 }
+      ]
+    },
+    "FirstFrost": {
+      "guids": ["3da9cff7-da70-4c98-b6aa-f2c6709b4c05"],
+      "effects": [
+        { "id": "snow", "block": "sun_motes", "at": [0, 0.55, 0], "color": "#4870ff", "size": 0.6, "count": 0.8 },
+        { "id": "trail", "block": "trail_gold", "at": [0, 0.6, 0], "role": "swing", "color": "#70c8ff" }
+      ]
+    },
+    // violet sparks off the glass
+    "NightglassHelm": {
+      "guids": ["6427a1f6-daf8-4cdf-b721-df8f6e06f772"],
+      "effects": [
+        { "id": "sparks", "block": "fireflies", "slot": "Head", "world": [0, 0.32, 0], "color": "#a050ff", "size": 0.5, "count": 0.6 }
+      ]
+    },
+    "LastWord": {
+      "guids": ["5f1dc5d5-b66e-4758-998a-1d34870abd66"],
+      "effects": [
+        { "id": "sparks", "block": "fireflies", "slot": "HandL", "at": [0, 0.5, 0.2], "color": "#a050ff", "size": 0.6, "count": 0.6 },
+        { "id": "trail", "block": "trail_gold", "slot": "HandL", "at": [0, 0.5, 0.28], "role": "swing", "color": "#9040ff" }
+      ]
+    },
+    "SevenYears": {
+      "guids": ["59382684-d701-4830-90d5-962011916ef1"],
+      "effects": [
+        { "id": "trail", "block": "trail_gold", "at": [0, 0.75, 0.03], "role": "swing", "color": "#9040ff", "count": 0.8 }
+      ]
+    },
+    // the northern light sheds a little of itself
+    "CantorHood": {
+      "guids": ["3430b82b-d8bb-4aed-9d5a-ae4233c84e86"],
+      "effects": [
+        { "id": "green", "block": "sun_motes", "slot": "Head", "world": [0, 0.3, 0], "color": "#50ffb0", "size": 1.0, "count": 0.6 },
+        { "id": "violet", "block": "fireflies", "slot": "Head", "world": [0, 0.42, 0], "color": "#b070ff", "size": 0.6, "count": 0.5 }
+      ]
+    },
+    "Evensong": {
+      "guids": ["9cd0b0f7-9e50-4a13-8e28-5b66db27fb1e"],
+      "effects": [
+        { "id": "green", "block": "sun_motes", "at": [0.03, 0.72, 0], "color": "#50ffb0", "size": 0.7, "count": 0.8 },
+        { "id": "violet", "block": "fireflies", "at": [0.03, 0.95, 0], "color": "#b070ff", "size": 0.5, "count": 0.5 }
+      ]
+    },
+    "PerfectPitch": {
+      "guids": ["f83a326f-e926-4004-adeb-db5f27f59581"],
+      "effects": [
+        { "id": "ring", "block": "fireflies", "at": [0, 0.36, 0], "color": "#50a0ff", "size": 0.4, "count": 0.8 }
+      ]
+    },
+    // frost from the antlers
+    "SilverhartHood": {
+      "guids": ["b7f30d53-0800-4851-bc02-74492a8732a4"],
+      "effects": [
+        { "id": "frost", "block": "sun_motes", "slot": "Head", "world": [0, 0.45, 0], "color": "#5078ff", "size": 0.9, "count": 0.6, "brightness": 1.2 }
+      ]
+    },
+    "TwelveTines": {
+      "guids": ["ca5ddd48-cd08-4c0b-a85e-a9dc6fe7085b"],
+      "effects": [
+        { "id": "frost", "block": "fireflies", "slot": "HandL", "at": [0, 0, 0.1], "color": "#5078ff", "size": 0.7, "count": 0.6 }
+      ]
+    },
+    "Silverleaf": {
+      "guids": ["965519eb-a9c4-4bed-98e0-9363d28dfd1d"],
+      "effects": [
+        { "id": "trail", "block": "trail_gold", "at": [0, 0.35, 0.03], "role": "swing", "color": "#90e0ff", "count": 0.7 }
+      ]
+    },
+    "Silverleaves": {
+      "guids": ["4f13cd77-a47a-45da-8b5e-d1959cf8bd9f"], "pair": true,
+      "effects": [
+        { "id": "trail", "block": "trail_gold", "at": [0, 0.35, 0.03], "role": "swing", "color": "#90e0ff", "count": 0.7 }
+      ]
+    },
+    // snow on the cap
+    "SnowdriftCap": {
+      "guids": ["cd03f35d-0516-4d5b-82c0-98475db0f0ce"],
+      "effects": [
+        { "id": "snow", "block": "sun_motes", "slot": "Head", "world": [0, 0.2, 0], "color": "#a0a8ff", "size": 0.8, "count": 0.5, "brightness": 0.8 }
+      ]
+    },
+    // ---- zone 6
+    // light through water, off the king's crown and his door
+    "RegentCrown": {
+      "guids": ["cd4797ba-7e5c-4606-a79b-690a02c39aee"],
+      "effects": [
+        { "id": "motes", "block": "sun_motes", "slot": "Head", "world": [0, 0.34, 0], "color": "#30c0ff", "size": 0.8, "count": 0.6 }
+      ]
+    },
+    "RegentCuirass": {
+      "guids": ["93e3dfa3-2585-4898-9199-0a3ed64df109"],
+      "effects": [
+        { "id": "pearl", "block": "heart_glow", "slot": "Chest", "at": [0, 0, 0], "color": "#40ffe0", "size": 0.7, "brightness": 0.7 }
+      ]
+    },
+    "ShutTheDoor": {
+      "guids": ["740ad176-537f-42d1-8fab-5cab0ab44081"],
+      "effects": [
+        { "id": "motes", "block": "sun_motes", "slot": "ArmL", "at": [0.16, -0.1, -0.3], "color": "#30c0ff", "size": 0.7, "count": 0.7 }
+      ]
+    },
+    "HoldFast": {
+      "guids": ["c79ccf7b-9380-4c9a-8258-1a4f8a2b2719"],
+      "effects": [
+        { "id": "trail", "block": "trail_gold", "at": [0, 0.65, 0], "role": "swing", "color": "#50e0e0" }
+      ]
+    },
+    // the lamp and what gathers round it
+    "LanternjawHelm": {
+      "guids": ["a97ddf30-744c-44ea-a7cd-9a3d88e40473"],
+      "effects": [
+        { "id": "lamp", "block": "fireflies", "slot": "Head", "world": [0, 0.3, 0], "color": "#c0ff40", "size": 0.6, "count": 0.7 }
+      ]
+    },
+    "LongMeal": {
+      "guids": ["33008049-5eae-4a49-99e9-bb3fc3afa39f"],
+      "effects": [
+        { "id": "lights", "block": "fireflies", "slot": "HandL", "at": [0, 0.7, 0], "color": "#c0ff40", "size": 0.6, "count": 0.5 },
+        { "id": "trail", "block": "trail_gold", "slot": "HandL", "at": [0, 0.9, 0], "role": "swing", "color": "#a0ff50" }
+      ]
+    },
+    "Landlubber": {
+      "guids": ["ca809dca-cc06-4a84-8ac2-38c28df53ef7"],
+      "effects": [
+        { "id": "trail", "block": "trail_gold", "at": [0, 0.55, 0.03], "role": "swing", "color": "#a0ff50", "count": 0.8 }
+      ]
+    },
+    // the jelly drifts: rose above, blue below
+    "TidesingerBell": {
+      "guids": ["1ff27fa2-db83-4b5b-9a22-853661ef7a56"],
+      "effects": [
+        { "id": "rose", "block": "fireflies", "slot": "Head", "world": [0, 0.36, 0], "color": "#ff50c0", "size": 0.7, "count": 0.6 },
+        { "id": "blue", "block": "sun_motes", "slot": "Head", "world": [0, 0.1, 0], "color": "#4090ff", "size": 1.0, "count": 0.6, "brightness": 1.2 }
+      ]
+    },
+    "TidesingerRobe": {
+      "guids": ["b050eaef-ac49-446d-af62-2654f590b339"],
+      "effects": [
+        { "id": "blue", "block": "sun_motes", "slot": "Pelvis", "at": [0, 0, 0], "color": "#4080ff", "size": 1.1, "count": 0.5, "brightness": 1.2 }
+      ]
+    },
+    "SlowMoon": {
+      "guids": ["87da9722-8e49-4627-a121-18329753d7c0"],
+      "effects": [
+        { "id": "rose", "block": "fireflies", "at": [0, 0.86, 0], "color": "#ff50c0", "size": 0.6, "count": 0.6 },
+        { "id": "blue", "block": "sun_motes", "at": [0, 0.55, 0], "color": "#4090ff", "size": 0.7, "count": 0.8, "brightness": 1.2 }
+      ]
+    },
+    "TouchNothing": {
+      "guids": ["3936f5ce-f25c-4fd6-a7e5-79857cd7c827"],
+      "effects": [
+        { "id": "spark", "block": "fireflies", "at": [0, 0.32, 0], "color": "#60c0ff", "size": 0.4, "count": 0.8 }
+      ]
+    },
+    // what a wing leaves in the air
+    "GlasswingHarness": {
+      "guids": ["bbf52bfe-2541-47e4-95e7-0448c593087b"],
+      "effects": [
+        { "id": "glint", "block": "fireflies", "slot": "Chest", "at": [0, 0, 0], "color": "#50ffa0", "size": 0.9, "count": 0.5 }
+      ]
+    },
+    "MayflySeason": {
+      "guids": ["77ef076e-0b8d-4b54-8d5d-1f6be86c3a65"],
+      "effects": [
+        { "id": "glint", "block": "fireflies", "slot": "HandL", "at": [0, 0, 0.1], "color": "#50ffa0", "size": 0.7, "count": 0.6 }
+      ]
+    },
+    "DarningNeedle": {
+      "guids": ["11f2af8c-49d8-4d54-a2fb-5d4113a9c628"],
+      "effects": [
+        { "id": "trail", "block": "trail_gold", "at": [0, 0.35, 0.0], "role": "swing", "color": "#60ffa0", "count": 0.7 }
+      ]
+    },
+    "MendedPair": {
+      "guids": ["9588bcc1-8572-47ba-83c4-5af3a86f8d94"], "pair": true,
+      "effects": [
+        { "id": "trail", "block": "trail_gold", "at": [0, 0.35, 0.0], "role": "swing", "color": "#60ffa0", "count": 0.7 }
+      ]
+    },
+    // two of the fireflies got out of the jar
+    "LilypadHat": {
+      "guids": ["ed6fc1ba-4232-4402-a9fe-e6bd2c3b82e5"],
+      "effects": [
+        { "id": "fireflies", "block": "fireflies", "slot": "Head", "world": [0, 0.3, 0], "color": "#ffd050", "size": 0.7, "count": 0.4 }
+      ]
+    },
+    // ---- the endgame: a black sun, mended gold, coals behind teeth, a storm
+    "EclipseHelm": {
+      "guids": ["7c2fb379-2ce5-4720-8bf8-d9c3dd2652e4"],
+      "effects": [
+        { "id": "corona", "block": "sun_motes", "slot": "Head", "world": [0, 0.25, 0], "color": "#ff9040", "size": 0.8, "count": 0.8 }
+      ]
+    },
+    "EclipseCuirass": {
+      "guids": ["97d467b3-36df-4c9e-bc71-9fc0b9f57755"],
+      "effects": [
+        { "id": "sun", "block": "heart_glow", "slot": "Chest", "at": [0, 0, 0], "color": "#ff8030", "size": 0.7, "brightness": 0.7 }
+      ]
+    },
+    "FourMinutes": {
+      "guids": ["580977e3-2617-4610-b53f-a690db6b8976"],
+      "effects": [
+        { "id": "guard", "block": "sun_motes", "at": [0, 0.13, 0], "color": "#ff9040", "size": 0.4, "count": 0.7 },
+        { "id": "trail", "block": "trail_fire", "at": [0, 0.7, 0], "role": "swing" }
+      ]
+    },
+    "HighNoon": {
+      "guids": ["11228e2c-4b89-4eda-8835-441e0c36d06b"],
+      "effects": [
+        { "id": "sun", "block": "sun_motes", "at": [0, 0.27, 0], "color": "#ffa040", "size": 0.5, "count": 0.9 }
+      ]
+    },
+    "KintsugiPlate": {
+      "guids": ["b7a61068-fac5-41c8-afaa-39e37fea508b"],
+      "effects": [
+        { "id": "gold", "block": "sun_motes", "slot": "Chest", "at": [0, 0, 0], "color": "#ffc860", "size": 0.9, "count": 0.5 }
+      ]
+    },
+    "StillAPlate": {
+      "guids": ["c5bfc624-9575-4767-8e1d-3526aa216f9a"],
+      "effects": [
+        { "id": "gold", "block": "sun_motes", "slot": "ArmL", "at": [0.12, 0, -0.1], "color": "#ffc860", "size": 0.8, "count": 0.5 }
+      ]
+    },
+    "SecondRinging": {
+      "guids": ["0ebcc42b-5cea-4cff-adb9-313ff6a3b3eb"],
+      "effects": [
+        { "id": "trail", "block": "trail_gold", "at": [0, 0.55, 0], "role": "swing", "color": "#ffd070" }
+      ]
+    },
+    "SpringjawHelm": {
+      "guids": ["7bee11b3-12c4-4b46-90ff-d432f17c8c77"],
+      "effects": [
+        { "id": "embers", "block": "rune_embers", "slot": "Head", "world": [0, 0.12, 0], "color": "#ff6020", "size": 0.6, "count": 0.5 }
+      ]
+    },
+    "SpringjawHarness": {
+      "guids": ["b7f3848c-e5eb-440a-a5c4-be2f846c9645"],
+      "effects": [
+        { "id": "coals", "block": "rune_embers", "slot": "Chest", "at": [0, 0, 0], "color": "#ff6020", "size": 0.9, "count": 0.8 }
+      ]
+    },
+    "SnapDecision": {
+      "guids": ["28e64c82-2446-4361-8d1f-3615eb0ada31"],
+      "effects": [
+        { "id": "trail", "block": "trail_fire", "at": [0, 0.45, 0], "role": "swing", "count": 0.8 }
+      ]
+    },
+    "UpperAndLower": {
+      "guids": ["178c8444-8b0e-4249-bff6-048178e94569"], "pair": true,
+      "effects": [
+        { "id": "trail", "block": "trail_fire", "at": [0, 0.38, 0], "role": "swing", "count": 0.8 }
+      ]
+    },
+    "StormcrownMask": {
+      "guids": ["1d1e3fe5-76ea-4a4f-bb64-60c2193756ee"],
+      "effects": [
+        { "id": "sparks", "block": "fireflies", "slot": "Head", "world": [0, 0.33, 0], "color": "#60a0ff", "size": 0.6, "count": 0.7 }
+      ]
+    },
+    "StormcrownHarness": {
+      "guids": ["0a86174d-fe7f-4f48-b705-f7bf706a0446"],
+      "effects": [
+        { "id": "storm", "block": "sun_motes", "slot": "Chest", "world": [0, 0.35, 0], "color": "#60a0ff", "size": 1.2, "count": 1.0, "brightness": 1.2 }
+      ]
+    },
+    "CountToThree": {
+      "guids": ["4bd0580e-9549-4da6-ac77-824928734526"],
+      "effects": [
+        { "id": "sparks", "block": "fireflies", "slot": "HandL", "at": [0, 0, 0.12], "color": "#60a0ff", "size": 0.8, "count": 0.8 }
+      ]
+    },
+    "HighestPoint": {
+      "guids": ["7ff97f1f-5320-4c61-a42d-2c76f703c0e2"],
+      "effects": [
+        { "id": "storm", "block": "sun_motes", "at": [0, 0.74, 0], "color": "#60a0ff", "size": 0.7, "count": 1.0, "brightness": 1.3 },
+        { "id": "sparks", "block": "fireflies", "at": [0, 0.9, 0], "color": "#a0d0ff", "size": 0.5, "count": 0.7 }
+      ]
+    },
+    "HaloHelmet": { "effects": [ { "id": "halo", "block": "halo", "slot": "Head", "world": [0, 0.3, 0], "turn": [0, 0, 90] } ] },
+    "ShroudShoulders": {
+      "effects": [
+        { "id": "left", "block": "shroud_smoke", "slot": "Chest", "at": [0, 0.2, 0] },
+        { "id": "right", "block": "shroud_smoke", "slot": "Chest", "at": [0, -0.2, 0] }
+      ]
+    },
+    "SmokeCloak": { "effects": [ { "id": "trail", "block": "cloak_smoke", "slot": "Pelvis" } ] }
+  }
+}

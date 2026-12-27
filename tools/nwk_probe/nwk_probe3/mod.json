@@ -1,0 +1,8 @@
+{
+  "id": "nwk_probe3",
+  "name": "New weapon kinds probe 3",
+  "version": "0.1.0",
+  "capabilities": ["export"],
+  "description": "Read-only: action sequences, item sequence lists, templates of thrown things, projectiles and traps.",
+  "authors": ["EMF contributors"]
+}

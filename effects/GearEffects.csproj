@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Gear Effects: particle effects on our weapons and armour (README.md).
+       Built without Kiln.Sdk: it compiles against the Kiln assemblies of a Kiln runtime, which are only read.
+       KilnHost = the folder with Kiln.Api.dll: the environment variable KILN_HOST by default; an installed game's kiln\host, or the kiln\host folder of an unpacked
+       kiln-runtime-<version>.zip:  dotnet build -c Release -p:KilnHost=<folder> -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AssemblyName>GearEffects</AssemblyName>
+    <RootNamespace>GearEffects</RootNamespace>
+    <DebugType>none</DebugType>  <!-- a debug file, or its path in the DLL, would carry the building PC's folder names -->
+    <PathMap>$(MSBuildProjectDirectory)=/gear-effects</PathMap>
+    <KilnHost Condition="'$(KilnHost)' == ''">$(KILN_HOST)</KilnHost>
+    <!-- The finished mod folder: copy it as it is into <game>\kiln\mods\. -->
+    <ModDist>$(MSBuildProjectDirectory)\dist\gear-effects</ModDist>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Kiln.Api"><HintPath>$(KilnHost)\Kiln.Api.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Abilities"><HintPath>$(KilnHost)\Kiln.Abilities.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Combat"><HintPath>$(KilnHost)\Kiln.Combat.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Creatures"><HintPath>$(KilnHost)\Kiln.Creatures.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Vfx"><HintPath>$(KilnHost)\Kiln.Vfx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Players"><HintPath>$(KilnHost)\Kiln.Players.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Items"><HintPath>$(KilnHost)\Kiln.Items.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Chat"><HintPath>$(KilnHost)\Kiln.Chat.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Client"><HintPath>$(KilnHost)\Kiln.Client.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.World"><HintPath>$(KilnHost)\Kiln.World.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Network"><HintPath>$(KilnHost)\Kiln.Network.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Game"><HintPath>$(KilnHost)\Kiln.Game.dll</HintPath><Private>false</Private></Reference>
+    <None Include="kiln.mod.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="blocks\**" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="vfx\**;shaders\**" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="data\**" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="content\**" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Remove="dist\**;tests\**" />
+    <None Remove="dist\**" />
+  </ItemGroup>
+  <Target Name="CheckKilnHost" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(KilnHost)\Kiln.Api.dll')" Text="No Kiln.Api.dll in '$(KilnHost)'. Pass -p:KilnHost=&lt;folder with Kiln.Api.dll&gt; (a game's kiln\host, or kiln\host of an unpacked kiln-runtime zip)." />
+  </Target>
+  <Target Name="MakeModFolder" AfterTargets="Build">
+    <ItemGroup>
+      <ModBlocks Include="blocks\**" />
+      <ModData Include="data\**" />
+      <ModVfx Include="vfx\**" />
+      <ModShaders Include="shaders\**" />
+      <ModContent Include="content\**" />
+    </ItemGroup>
+    <RemoveDir Directories="$(ModDist)" />
+    <Copy SourceFiles="$(TargetPath);kiln.mod.json" DestinationFolder="$(ModDist)" />
+    <Copy SourceFiles="@(ModBlocks)" DestinationFolder="$(ModDist)\blocks\%(RecursiveDir)" />
+    <Copy SourceFiles="@(ModContent)" DestinationFolder="$(ModDist)\content\%(RecursiveDir)" />
+    <Copy SourceFiles="@(ModData)" DestinationFolder="$(ModDist)\data\%(RecursiveDir)" />
+    <Copy SourceFiles="@(ModVfx)" DestinationFolder="$(ModDist)\vfx\%(RecursiveDir)" />
+    <Copy SourceFiles="@(ModShaders)" DestinationFolder="$(ModDist)\shaders\%(RecursiveDir)" />
+    <Message Importance="high" Text="Mod folder: $(ModDist)" />
+  </Target>
+</Project>

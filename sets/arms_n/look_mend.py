@@ -1,0 +1,13 @@
+# porcelain: milky glaze over a cobalt picture, gold in the cracks, a few hair cracks beside them; roses with veined, thin petals. Run inside paint_a.py
+import mend_n
+po, se, ro, le = (K_[k] for k in ("PORC", "SEAM", "ROSE", "LEAF"))
+if po.any():
+    f_ = os.path.join(HERE, "work", "scene.npy")
+    if not os.path.exists(f_): import mend_scene; np.save(f_, mend_scene.draw())
+    A = np.load(f_).astype(np.float32); y_, z_ = (pos[..., 1] - mend_n.CY) / mend_n.R, (pos[..., 2] - mend_n.CZ) / mend_n.R; n_ = len(A); ink = nd.map_coordinates(nd.gaussian_filter(A, 1.2), [(z_ + 1) / 2 * n_, (y_ + 1) / 2 * n_], order=1, mode="nearest"); front = po * (nor[..., 0] > .25); rr = np.hypot(y_, z_); bk = po * (nor[..., 0] < -.2); ink = ink * front + bk * np.maximum(.85 * line(rr - .93, .006), .7 * line(rr - .90, .0025)); side_ = po * (np.abs(nor[..., 0]) < .25) * (rr < .985)
+    pool = fbm(.020, 1, 3); ink = np.clip(ink * (.80 + .55 * (pool - .5)), 0, 1); base = ramp(np.clip(.55 + .5 * (big - .5) + .25 * (small - .5) - .35 * hollow, 0, 1), ["c4cdd2", "e9ece8", "f8f6ee"]); blue = ramp(ink, ["eef0f0", "8ea6d8", "3658b4", "14246e", "0a1244"]); c = np.where(ink[..., None] > .02, np.minimum(base, blue * (base / hexa("f2f2ee"))), base); bis = ramp(np.clip(.5 + .6 * (small - .5) + .5 * (tiny - .5), 0, 1), ["a89a86", "d8ccb6", "ece2d0"]); c = lerp(c, bis, side_); lay(c, po)
+    hc = np.abs(noise(.110, 0) + .12 * noise(.02, 1) - .56); hair = st(hc, .0022, .0006) * st(noise(.16, 2), .50, .66) * front; lin = lerp(lin, hexa("8a6420"), hair * .7); h -= po * (.00005 * hair); speck = st(noise(.0030, 2), .955, .99) * front * (1 - ink); lin = lerp(lin, hexa("6a5a48"), speck * .5); h += po * .00006 * fbm(.05, 2, 2); tone(po, .10 + .05 * ink + .03 * (small - .5) + .50 * side_)
+if se.any(): lay(ramp(np.clip(.50 + .7 * (small - .5) + .4 * (tiny - .5) + .3 * e - .5 * hollow, 0, 1), ["6a4210", "b07c20", "e4b040", "ffe08a"]), se); h += se * .00010 * (tiny - .5); tone(se, .24 + .22 * (small - .5)); met = np.where(se > 0, .95, met); used(se, "fff0b8", .6)
+if ro.any():
+    s_ = np.abs(u - .5) * 2; vn = n2(s_ * 9 + v * 1.5, v * 1.2, 0); t = np.clip(.16 + .52 * v ** 1.3 + .30 * (vn - .5) * v + .45 * (small - .5) - .45 * hollow + .14 * st(v, .86, 1.0) + .12 * (own_ - .5), 0, 1); lay(ramp(t, ["2a0208", "6e0a18", "b01c2c", "dc4a50", "f29a90"]), ro); h += ro * .00010 * (vn - .5); tone(ro, .48 + .1 * (vn - .5)); used(ro, "f8b8a8", .25)
+if le.any(): s_ = u - .5; rib = np.maximum(line(s_, .03), .5 * line(np.modf(v * 7 - np.abs(s_) * 5 + 9)[0] - .5, .07)); lay(ramp(np.clip(.40 + .7 * (small - .5) + .3 * (big - .5) + .25 * rib, 0, 1), ["0a1c0c", "1c4420", "3a7234", "80a860"]), le); h -= le * .00012 * rib; tone(le, .42); used(le, "9ab878", .25)

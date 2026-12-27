@@ -1,0 +1,8 @@
+{
+  "id": "query_export",
+  "name": "Sets v1 readback",
+  "version": "0.1.0",
+  "capabilities": ["export"],
+  "description": "Read-only: writes what the patched data hold for the set weapons (stage_check.sh, check_readback.py).",
+  "authors": ["EMF contributors"]
+}

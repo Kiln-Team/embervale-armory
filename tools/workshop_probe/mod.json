@@ -1,0 +1,8 @@
+{
+  "id": "workshop_probe",
+  "name": "Workshop probe",
+  "version": "0.1.0",
+  "capabilities": ["export"],
+  "description": "Read-only: writes the workshop registry, the crafting menu's trees, the NPC roster and the templates that carry Crafting.",
+  "authors": ["EMF contributors"]
+}

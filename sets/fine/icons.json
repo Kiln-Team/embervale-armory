@@ -1,0 +1,302 @@
+{
+ "shield": [
+  null,
+  "../weapons_trial/tex/shield",
+  "--tilt 0 --turn 20 --fill 0.94"
+ ],
+ "pick": [
+  null,
+  "../talon_soft/tex/pick",
+  "--fill 1.22"
+ ],
+ "mace": [
+  null,
+  "../armillary_soft/tex/mace",
+  "--fill 1.27"
+ ],
+ "staff": [
+  null,
+  "../weapons_trial/tex/staff",
+  "--fill 1.0"
+ ],
+ "wand": [
+  null,
+  "../weapons_trial/tex/wand",
+  "--fill 1.0"
+ ],
+ "knife": [
+  null,
+  "../weapons_trial/tex/knife",
+  "--fill 1.16"
+ ],
+ "axe": [
+  null,
+  "../wolfaxe_soft/tex/axe",
+  "--fill 0.97"
+ ],
+ "falchion": [
+  null,
+  "../fangback_soft/tex/falchion",
+  "--fill 1.06"
+ ],
+ "flail": [
+  null,
+  "../weapons_trial/tex/flail",
+  "--fill 1.16"
+ ],
+ "greataxe": [
+  null,
+  "../twinhowler_soft/tex/greataxe",
+  "--fill 1.0"
+ ],
+ "bow": [
+  null,
+  "../weapons_trial/tex/bow",
+  "--fill 1.0"
+ ],
+ "sickle": [
+  null,
+  "../weapons_trial/tex/sickle",
+  "--fill 0.97"
+ ],
+ "hatchet": [
+  null,
+  "../antlerhat_soft/tex/hatchet",
+  "--fill 0.96"
+ ],
+ "fenbow": [
+  "fenstalker_f",
+  "bow",
+  "--fill 1.0"
+ ],
+ "fenfang": [
+  "fenstalker_f",
+  "knife",
+  "--fill 1.0"
+ ],
+ "mothstaff": [
+  "mothoracle_f",
+  "staff",
+  "--fill 1.0"
+ ],
+ "mothwand": [
+  "mothoracle_f",
+  "wand",
+  "--fill 1.0"
+ ],
+ "tuskaxe": [
+  "twintusk_f",
+  "greataxe",
+  "--fill 1.0"
+ ],
+ "cleaver": [
+  "gristle_f",
+  "cleaver",
+  "--fill 1.0"
+ ],
+ "wingcase": [
+  "amberback_f",
+  "shield",
+  "--tilt 0 --turn 20 --fill 0.94"
+ ],
+ "amberhammer": [
+  "resin_f",
+  "hammer",
+  "--fill 1.1"
+ ],
+ "coilshield": [
+  "stonecoil_f",
+  "shield",
+  "--tilt 0 --turn 20 --fill 0.94"
+ ],
+ "coilmace": [
+  "caged_f",
+  "mace",
+  "--fill 1.1"
+ ],
+ "glaive": [
+  "carrion_y",
+  "glaive",
+  "--fill 1.0"
+ ],
+ "khopesh": [
+  "rites_y",
+  "khopesh",
+  "--fill 1.06"
+ ],
+ "lilystaff": [
+  "sunlily_f",
+  "staff",
+  "--fill 1.0"
+ ],
+ "lilywand": [
+  "sunlily_f",
+  "wand",
+  "--fill 1.0"
+ ],
+ "dunebow": [
+  "dunewalker_f",
+  "bow",
+  "--fill 1.0"
+ ],
+ "kukri": [
+  "dunewalker_f",
+  "kukri",
+  "--fill 1.0"
+ ],
+ "furnacedoor": [
+  "emberforged_f",
+  "shield",
+  "--tilt 0 --turn 20 --fill 0.94"
+ ],
+ "anvilhammer": [
+  "shift_f",
+  "hammer",
+  "--fill 1.1"
+ ],
+ "stinger": [
+  "summer_f",
+  "stinger",
+  "--fill 1.0"
+ ],
+ "sandclaw": [
+  "dunesting_f",
+  "claw",
+  "--fill 1.06"
+ ],
+ "orrery": [
+  "lapis_f",
+  "staff",
+  "--fill 1.0"
+ ],
+ "starwand": [
+  "lapis_f",
+  "wand",
+  "--fill 1.0"
+ ],
+ "viperbow": [
+  "viper_f",
+  "bow",
+  "--fill 1.0"
+ ],
+ "fang": [
+  "viper_f",
+  "fang",
+  "--fill 1.0"
+ ],
+ "icewall": [
+  "glacierheart_f",
+  "shield",
+  "--tilt 0 --turn 20 --fill 0.94"
+ ],
+ "icemace": [
+  "frost_f",
+  "mace",
+  "--fill 1.1"
+ ],
+ "glassaxe": [
+  "years_f",
+  "axe",
+  "--fill 1.0"
+ ],
+ "glasssword": [
+  "word_f",
+  "sword",
+  "--fill 1.0"
+ ],
+ "chimestaff": [
+  "aurora_f",
+  "staff",
+  "--fill 1.0"
+ ],
+ "tuningfork": [
+  "aurora_f",
+  "wand",
+  "--fill 1.0"
+ ],
+ "antlerbow": [
+  "silverhart_f",
+  "bow",
+  "--fill 1.0"
+ ],
+ "stagknife": [
+  "silverhart_f",
+  "knife",
+  "--fill 1.0"
+ ],
+ "clamshield": [
+  "regent_f",
+  "shield",
+  "--tilt 0 --turn 20 --fill 0.94"
+ ],
+ "anchormace": [
+  "holdfast_f",
+  "mace",
+  "--fill 1.05"
+ ],
+ "sawfish": [
+  "longmeal_f",
+  "sawfish",
+  "--fill 1.0"
+ ],
+ "gaff": [
+  "landlub_f",
+  "gaff",
+  "--fill 1.0"
+ ],
+ "jellystaff": [
+  "moonjelly_f",
+  "staff",
+  "--fill 1.0"
+ ],
+ "coralwand": [
+  "moonjelly_f",
+  "wand",
+  "--fill 1.0"
+ ],
+ "wingbow": [
+  "glasswing_f",
+  "bow",
+  "--fill 1.0"
+ ],
+ "darner": [
+  "glasswing_f",
+  "knife",
+  "--fill 1.0"
+ ],
+ "eclipsesword": [
+  "fourmin_f",
+  "sword",
+  "--fill 1.0"
+ ],
+ "sundial": [
+  "eclipse_f",
+  "wand",
+  "--fill 1.0"
+ ],
+ "mendshield": [
+  "kintsugi_f",
+  "shield",
+  "--tilt 0 --turn 20 --fill 0.94"
+ ],
+ "mendmace": [
+  "ringing_f",
+  "mace",
+  "--fill 1.05"
+ ],
+ "snaphatchet": [
+  "snapdec_f",
+  "hatchet",
+  "--fill 1.0"
+ ],
+ "stormbow": [
+  "stormcrown_f",
+  "bow",
+  "--fill 1.0"
+ ],
+ "stormstaff": [
+  "stormcrown_f",
+  "staff",
+  "--fill 1.0"
+ ]
+}

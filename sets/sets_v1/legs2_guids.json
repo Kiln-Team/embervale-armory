@@ -1,0 +1,26 @@
+{
+ "noonlion": {
+  "model": "86577b93-2775-4039-96a5-0cb17b128d7f",
+  "material": "67df9ec6-755f-4c7e-a7dc-6748d79d1af0"
+ },
+ "greenwood": {
+  "model": "a145bd10-978f-4a2c-bd6d-eedadd97bd16",
+  "material": "98aa9477-4eab-4d27-9375-3e6cb6b39344"
+ },
+ "wolfskin": {
+  "model": "3f62f041-2bfb-439d-9263-df10c6af745e",
+  "material": "058f024b-c38d-4c48-b3e5-9c820b9e5b61"
+ },
+ "sporecap": {
+  "model": "7896c41c-c740-45f9-8797-ce03dd2f21a1",
+  "material": "6d1a242f-4093-429d-8c9e-89031355fde9"
+ },
+ "harvest": {
+  "model": "f2ad59cb-e07a-4e53-b115-a7d496c0372d",
+  "material": "c1633b2f-ac8b-44a3-acd2-c916b37b5d78"
+ },
+ "copperwarden": {
+  "model": "58fe6a4a-8064-4ecf-a06b-ca1df80f1fb7",
+  "material": "c910afe2-c06c-4e19-98d2-71589ce03b10"
+ }
+}

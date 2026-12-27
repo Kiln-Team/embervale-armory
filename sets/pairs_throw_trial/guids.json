@@ -1,0 +1,132 @@
+{
+ "pair_axe": {
+  "item": "4f1f7750-a523-4966-b0d7-838455d47078",
+  "name": "0fa6e6fa-082b-432b-8d2c-cae0753fe983",
+  "desc": "1b8075b2-c3ea-4288-bd5b-289399899754",
+  "recipe": "c079b7a3-b1e5-4f80-8aec-4e51f3c91027",
+  "model_r": "2229ea3d-da30-4f2d-9432-ecabac600242",
+  "model_l": "cb88dc2a-b83a-4e2a-b114-49b8009eff3e",
+  "material": "fe21d6ed-1321-44d0-b8cb-60b80707a155",
+  "visual": "2c908b7e-6ef9-4843-a8f9-7ba52cd2adc1",
+  "visual_r": "92ba8c9a-87b8-4bae-858b-24c3f2eafc18",
+  "visual_l": "6541bd8e-b28b-40f3-ae39-48a11bf64822"
+ },
+ "pair_sickle": {
+  "item": "53ea1a40-fb75-4154-8eb5-ccab0e4f5f29",
+  "name": "ebe605e0-fabb-4a81-b828-dc0abf749efc",
+  "desc": "6b3ad6b3-93d8-400b-8eb5-bcd80ad06022",
+  "recipe": "295643d1-9c05-48d3-b3bb-dc2449b6ca86",
+  "model_r": "0d12a9a9-16a6-4292-93c2-83e8ffcad4e2",
+  "model_l": "2f23d013-f7af-437a-aac9-bb3c7eb29204",
+  "material": "3fa0e3db-ec67-4712-904a-a9533260d217",
+  "visual": "90caa8aa-362b-4774-961b-3daf70388883",
+  "visual_r": "08144594-269b-4505-af10-1fdb4523501f",
+  "visual_l": "d096d106-a4d8-4a59-a900-e9bffdbe79a5"
+ },
+ "hatchet": {
+  "item": "172d2690-634b-4aef-8ca6-56eb5c1942e9",
+  "name": "716c57f8-12d6-43d8-acd0-8ae773faad3f",
+  "desc": "f460e4d6-1d47-475b-a0b5-96c8a70c47d6",
+  "recipe": "95ef306e-4357-4d93-96ff-abed53a997b0",
+  "model": "eca652ac-e448-400b-b5d8-60f01ce786f4",
+  "material": "6159adde-d357-4bd0-b612-43cd92036638",
+  "projectile": "e9376290-0532-47a1-9862-6caa648bfbd7",
+  "vfx": "fa26d55e-7d9a-4cf2-9ce2-afbc81fc4b7f"
+ },
+ "hatchet_plain": {
+  "item": "cf47fd28-8885-451a-a575-decdccc930c2",
+  "name": "bb56ae72-91e7-4bf4-8171-704241fb04ec",
+  "desc": "3b170d03-3571-4251-880a-783c7fdb3086",
+  "recipe": "01e75df5-cfec-4675-8ad1-663b07017ad6",
+  "projectile": "8ced1547-61b1-478a-bf23-b9613d087388"
+ },
+ "seed": {
+  "item": "951ed8fd-63af-4c71-b185-a26946e03865",
+  "name": "58de5d23-590b-4a3a-9b06-109fbda636c8",
+  "desc": "c08225c3-2afe-49a4-b0fd-3158c07dcede",
+  "recipe": "3c516cdf-3f14-4d65-b765-b905255c0436",
+  "model": "8c0e98de-8534-4128-9781-7e4c3a5b1471",
+  "material": "1542a139-37d8-4504-9b71-ddab39473350",
+  "projectile": "c84e411f-abce-4f00-8386-7ff9a39a8938",
+  "zone": "8b033b19-d952-469b-94fe-bcac6889fa46"
+ },
+ "pack": {
+  "id": "5ba0c76f-7528-4ef9-83e7-18eaa07902bc"
+ },
+ "pair_fenfang": {
+  "item": "54b93fbc-44f1-4325-8840-98d23bd75a42",
+  "name": "4244386b-7604-4d35-8501-2fa8cb01a0df",
+  "desc": "516fb32e-6a7f-42e1-987f-4cfbfb8a2517",
+  "recipe": "7af056db-1fa1-4814-8261-1fc7fec4e801",
+  "model_r": "92e9ee52-2720-4332-8e85-446fb3f15865",
+  "model_l": "271d943a-446d-4fda-997d-e272c25d2337",
+  "visual": "676520de-95dd-48b1-a126-910e42809641",
+  "visual_r": "54cd8a0d-343f-45c7-8d8a-a4bd4925a1ab",
+  "visual_l": "832d5589-86d8-42fa-b8f2-23626f29ee24"
+ },
+ "pair_kukri": {
+  "item": "96c22d2c-aa49-4fe5-8b4c-eb3290b7a441",
+  "name": "3ff6e417-776c-4fb0-9617-e05e732a71aa",
+  "desc": "f8b26f0c-5b27-48ad-9429-434c14193c70",
+  "recipe": "3899df12-ec28-44a9-9403-c8fd7cfb16eb",
+  "model_r": "2e1e1008-09b1-4f16-9022-53597498d523",
+  "model_l": "d5f20016-16e6-4614-8a70-f29f4da2cfbd",
+  "visual": "b46dae66-f6e2-4281-a436-2d9896b31e9a",
+  "visual_r": "01ee630c-a8c4-4cbc-9bc1-51671a368178",
+  "visual_l": "261ce3a6-390a-45ba-be55-d6020433f789"
+ },
+ "pair_fang": {
+  "item": "80ed1abc-7216-43b3-ac26-055a42a4f87f",
+  "name": "3b1ec667-9b88-4cb4-b2e4-f47699d85c85",
+  "desc": "c3d13a9f-f05e-45bd-97a8-0b10bee8de45",
+  "recipe": "f8f251b6-cc9f-4b5f-a63d-bc1e1e5273de",
+  "model_r": "96f869b3-5543-4400-bf10-3e266dba7d1b",
+  "model_l": "c10fbd2a-a022-40ff-8d80-16ba63e0a6b8",
+  "visual": "514e19cc-2fd1-4ff2-a201-9acb796872fc",
+  "visual_r": "b6285388-dd7b-4e16-8d34-f77cbd566b39",
+  "visual_l": "d602270f-063e-48e5-8149-664f53286189"
+ },
+ "pair_leaf": {
+  "item": "4f13cd77-a47a-45da-8b5e-d1959cf8bd9f",
+  "name": "8b27ae83-3682-4223-82d2-ab9b808e7e06",
+  "desc": "3085b82b-3876-4699-9fcc-5f7f2e32c8f7",
+  "recipe": "882cac2f-2c4e-40ed-9268-fa394dbf54ca",
+  "model_r": "7f861567-e6e7-4c49-926e-a215600e95e5",
+  "model_l": "ce855e68-6f5f-4470-848b-8bcf84e84105",
+  "visual": "1abdcd67-cc6c-469a-8557-bd150cca0ad4",
+  "visual_r": "ccb34bc1-d5eb-473f-8bbf-363f86d8573f",
+  "visual_l": "0525ac08-bb0a-4b08-8188-43c489be5cc4"
+ },
+ "pair_darner": {
+  "item": "9588bcc1-8572-47ba-83c4-5af3a86f8d94",
+  "name": "170c0552-b2ff-4731-8121-fac540759564",
+  "desc": "a431d2d3-e650-48d8-9d3a-63a81eb8de94",
+  "recipe": "f7d6f36e-cd33-4800-99aa-8d1e17647a11",
+  "model_r": "c22fa83e-7d59-4895-83b6-262fedee0f2b",
+  "model_l": "53a4ed41-32eb-48b9-b7ae-601fc0e4e4c3",
+  "visual": "a29a653e-a2f4-431a-b79d-f94aab454c82",
+  "visual_r": "cabb5737-70d8-4da6-954f-a10bb3c3693c",
+  "visual_l": "7b73da86-3cf7-408b-89e5-bbf0e27d8a4d"
+ },
+ "pair_jaw": {
+  "item": "178c8444-8b0e-4249-bff6-048178e94569",
+  "name": "8eefd9cf-c98f-4ce1-9094-46acc804dd56",
+  "desc": "007c3748-963a-4271-b44d-69fe8d1ba1cf",
+  "recipe": "38db5296-23c0-4c99-9c76-db06689075c1",
+  "model_r": "35d7aec5-57cf-4b3e-9fb4-6dfe42c505fa",
+  "model_l": "e1aa990c-3018-4909-a528-f4f94821af5e",
+  "visual": "102c8184-c51f-4d5e-a8a3-0684edf1d0f4",
+  "visual_r": "54601958-e421-4265-b5fa-f8e24d8baceb",
+  "visual_l": "52f3fb40-551e-4d49-8598-8e2845156ab7"
+ },
+ "jawtrap": {
+  "item": "04b07bc6-a56f-42e9-8dbb-760392e4c72f",
+  "name": "79f07c72-28fe-4933-8f0a-134c07456319",
+  "desc": "0e1c68ea-a882-40b0-b4db-c4754a7a4e53",
+  "recipe": "9d30c611-9805-4d77-9640-f5aabc826302",
+  "model": "44644439-4ea2-4a4e-ae16-24d2ede3794d",
+  "material": "0420dd97-af0a-4507-a012-19498d1c14ec",
+  "projectile": "925a3f42-d381-4e77-8e09-3522a00f33cc",
+  "zone": "9b38855e-88cc-4a5c-b4e0-956c8d4fba99"
+ }
+}

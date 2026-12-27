@@ -1,0 +1,8 @@
+{
+  "id": "workshop_write",
+  "name": "Workshop write test",
+  "version": "0.1.0",
+  "capabilities": ["patch"],
+  "description": "Staged copy only, never the game folder: adds a workshop id of its own with a menu tree, a recipe, an NPC template and a roster entry, to see whether EML writes them.",
+  "authors": ["EMF contributors"]
+}

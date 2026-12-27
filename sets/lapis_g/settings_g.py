@@ -1,0 +1,6 @@
+"""python lapis_g/settings_g.py <set>: the finishing pass's settings for <set>_g: the set's own, with what its gloves want differently (HANDS). Reads and writes fine/settings.json in one go: others write in it too."""
+import copy, json, os, sys
+PLAIN = {"etch_not": [[-.553, .984, .070], [.553, .984, .070]], "border_from": .0195}      # no ornament on the back of the hand: something lies there
+HANDS = {"lapis": {}, "eclipse": PLAIN, "glacierheart": PLAIN, **{s: PLAIN for s in ("emberforged", "amberback", "dunesting", "kintsugi", "regent", "glasswing", "springjaw", "stonecoil", "stormcrown", "tuskreaver", "viper", "dunewalker", "noon_lion")}, "kintsugi": {**PLAIN, "border_from": .030}, "amberback": {**PLAIN, "border_from": .016}}
+s = sys.argv[1]; b = s + "_b" if os.path.isdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", s + "_b")) else s; f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fine", "settings.json"); J = json.load(open(f)); new = {"all": copy.deepcopy(J.get(b, {}).get("all", {})), "hands": {**copy.deepcopy(J.get(b, {}).get("hands", {})), **HANDS.get(s, {})}}
+if J.get(s + "_g") != new: J[s + "_g"] = new; t = f + ".gloves.tmp"; json.dump(J, open(t, "w"), indent=1); os.replace(t, f); print("SETTINGS", s + "_g")

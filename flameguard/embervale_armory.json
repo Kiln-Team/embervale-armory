@@ -1,0 +1,225 @@
+{
+ "id": "emf_embervale_armory",
+ "title": "Embervale Armory",
+ "version": "0.4.0",
+ "out": "mod",
+ "description": "New weapon and armour sets for Embervale, zone by zone. Zone 1: the Flameguard set, made by an Armourer of its own.",
+ "authors": [
+  "EMF contributors"
+ ],
+ "notes": "Zone 1 (Springlands): eight plain Blender models from make_models.py (one shared 4x4 colour texture); the bow is skinned to the game bow's joints with rebind_to_rig --in-place, the flail's links and head ride the swinging chain of the game's chain dagger (chain_scale 1.628 = 20 cm links). GUIDs are fixed once the pack is shared. The hauberk is the game's first Warrior chest with shoulder and breast plates of our own (fit/make_chest_plus.py, rebound to the game's rig); the helm (crest, nose guard), bracers (cuff plates), greaves (knee and hip plates) and boots (shin plates, toe caps) are the game's pieces with plain plates from armour/make_plus.py, rebound the same way. 0.4.0: the shield is a Meshy model (preview 01a2a26e-1cf9-75cc-9d5a-2d454b46b253, refine 01a2a26f-c3ce-77c0-89fb-769c81d8e9f6), laid on our plain shield's place and size with meshy/fit_prop.py, its base colour as the albedo (tex_meshy/shield, 1024); the plain one is shield.glb. The falchion is a Meshy model too: made from three pictures of falchion.glb (multi-image task 01a2a26e-02d2-713d-9ced-0afae1c23a1c, which keeps our proportions), retextured (01a2a271-95b4-7022-b190-c6834b8847eb), fitted the same way (tex_meshy/falchion).",
+ "creatures": [],
+ "props": [
+  {
+   "name": "flameguard_falchion",
+   "glb": "meshy/falchion_fit.glb",
+   "source_model_guid": "9c38c7f0-fd0a-41a6-b91e-9a16287b8f59",
+   "source_model_json": "../export_2026-12-22/models/wpn_sword_01.json",
+   "model_guid": "192c9857-c1cb-4837-8987-ae309a54489c",
+   "keep_origin": true,
+   "scale": 1.0,
+   "material": 0,
+   "texture": {
+    "albedo_dir": "tex_meshy/falchion",
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "0cdb57e5-4046-44ce-aa60-029f6a8ed71c"
+   }
+  },
+  {
+   "name": "flameguard_sickle",
+   "glb": "sickle.glb",
+   "source_model_guid": "9c38c7f0-fd0a-41a6-b91e-9a16287b8f59",
+   "source_model_json": "../export_2026-12-22/models/wpn_sword_01.json",
+   "model_guid": "3c42c635-0dca-4159-a6e5-04dc63c803f0",
+   "keep_origin": true,
+   "scale": 1.0,
+   "material": 0,
+   "texture": {
+    "albedo_dir": "tex",
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "c03518b1-bead-443a-90b7-c6616bb75308"
+   }
+  },
+  {
+   "name": "flameguard_morning_star",
+   "glb": "morning_star.glb",
+   "source_model_guid": "9c38c7f0-fd0a-41a6-b91e-9a16287b8f59",
+   "source_model_json": "../export_2026-12-22/models/wpn_sword_01.json",
+   "model_guid": "2c947d21-80ed-487a-980f-fb3cd7d3f21a",
+   "keep_origin": true,
+   "scale": 1.0,
+   "material": 0,
+   "texture": {
+    "albedo_dir": "tex",
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "a03672e6-44b3-4603-86da-06622c50471a"
+   }
+  },
+  {
+   "name": "flameguard_scythe",
+   "glb": "scythe.glb",
+   "source_model_guid": "9c38c7f0-fd0a-41a6-b91e-9a16287b8f59",
+   "source_model_json": "../export_2026-12-22/models/wpn_sword_01.json",
+   "model_guid": "fa4a44ac-3660-4f4b-86bb-693d57ab5bbd",
+   "keep_origin": true,
+   "scale": 1.0,
+   "material": 0,
+   "texture": {
+    "albedo_dir": "tex",
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "e4ff1279-0b5e-4af5-b3fb-dd11d8ebe7cb"
+   }
+  },
+  {
+   "name": "flameguard_war_pick",
+   "glb": "war_pick.glb",
+   "source_model_guid": "9c38c7f0-fd0a-41a6-b91e-9a16287b8f59",
+   "source_model_json": "../export_2026-12-22/models/wpn_sword_01.json",
+   "model_guid": "a6a64ba0-abbf-4775-9401-c4d9754da686",
+   "keep_origin": true,
+   "scale": 1.0,
+   "material": 0,
+   "texture": {
+    "albedo_dir": "tex",
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "441652ab-da4b-4bb2-a60c-5ab2a2eca693"
+   }
+  },
+  {
+   "name": "flameguard_shield",
+   "glb": "meshy/shield_fit.glb",
+   "source_model_guid": "9c38c7f0-fd0a-41a6-b91e-9a16287b8f59",
+   "source_model_json": "../export_2026-12-22/models/wpn_sword_01.json",
+   "model_guid": "3faae4c0-9d88-4d00-94f1-f7492ba61c1b",
+   "keep_origin": true,
+   "scale": 1.0,
+   "material": 0,
+   "texture": {
+    "albedo_dir": "tex_meshy/shield",
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "7b376f91-c84a-4bd3-ada5-b374ee49bf3d"
+   }
+  },
+  {
+   "name": "flameguard_bow",
+   "glb": "bow_rigged.glb",
+   "hierarchy": "../export_2026-12-22_t1/models/wpn_bow_01.hierarchy.json",
+   "source_model_guid": "cecf1fb9-dc4b-4493-a3c4-2a91479ce819",
+   "source_model_json": "../export_2026-12-22_t1/models/wpn_bow_01.json",
+   "model_guid": "1957feec-657d-4d50-ab76-bb3229f6f084",
+   "texture": {
+    "albedo_dir": "tex",
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "c45f57f2-eaec-43d9-8a96-9d627ce2f937"
+   }
+  },
+  {
+   "name": "flameguard_flail",
+   "game_dump": "../export_chain/models/wpn_dagger_t7_epic_02_chain",
+   "keep_simulation": true,
+   "chain_glb": "flail.glb",
+   "chain_slots": [
+    [
+     -1,
+     0.5,
+     0
+    ],
+    [
+     0.5,
+     0.7,
+     1,
+     0.5
+    ],
+    [
+     0.7,
+     0.9,
+     2,
+     0.5
+    ],
+    [
+     0.9,
+     9,
+     3,
+     0.5
+    ]
+   ],
+   "chain_shift": [
+    0,
+    0.625,
+    0
+   ],
+   "material": 0,
+   "source_model_guid": "c53c8513-9769-42ed-97e5-efd8c567a941",
+   "source_model_json": "../export_chain/models/wpn_dagger_t7_epic_02_chain.json",
+   "model_guid": "3c93b72f-a935-4579-a1c5-d8d6cf903d9f",
+   "texture": {
+    "albedo_dir": "tex",
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "dd680500-dbed-4eec-b026-0829471543f7"
+   },
+   "chain_scale": 1.628
+  },
+  {
+   "name": "flameguard_hauberk",
+   "glb": "../fit/chest_plus_rigged.glb",
+   "hierarchy": "../export_2026-12-22/models/armor_w_ear_tank_01_chest.hierarchy.json",
+   "source_model_guid": "59783085-bfbd-40d9-b546-05d66f2f9204",
+   "source_model_json": "../export_2026-12-22/models/armor_w_ear_tank_01_chest.json",
+   "model_guid": "db229fad-2a51-4e1b-baf1-db6f911a582a"
+  },
+  {
+   "name": "flameguard_helm",
+   "glb": "armour/head_plus_rigged.glb",
+   "hierarchy": "../export_2026-12-23_armor/models/armor_w_ear_tank_01_head.hierarchy.json",
+   "source_model_guid": "a3cfe6ce-757c-4a9a-ac61-2610cf3ed331",
+   "source_model_json": "../export_2026-12-23_armor/models/armor_w_ear_tank_01_head.json",
+   "model_guid": "9a3f3f12-c104-4319-b04b-57c5688347a9"
+  },
+  {
+   "name": "flameguard_bracers",
+   "glb": "armour/hands_plus_rigged.glb",
+   "hierarchy": "../export_2026-12-23_armor/models/armor_w_ear_tank_01_hands.hierarchy.json",
+   "source_model_guid": "26b8d262-3f86-4140-99b6-ffd57358eb7a",
+   "source_model_json": "../export_2026-12-23_armor/models/armor_w_ear_tank_01_hands.json",
+   "model_guid": "fb77311f-d3ef-469a-af9d-d68642f2f10a"
+  },
+  {
+   "name": "flameguard_greaves",
+   "glb": "armour/legs_plus_rigged.glb",
+   "hierarchy": "../export_2026-12-23_armor/models/armor_w_ear_tank_01_legs.hierarchy.json",
+   "source_model_guid": "384fdbe5-5eff-415d-b443-8306eaa36ebd",
+   "source_model_json": "../export_2026-12-23_armor/models/armor_w_ear_tank_01_legs.json",
+   "model_guid": "11e2e6fe-4ee1-42b8-b4c3-d2d686ce5e0d"
+  },
+  {
+   "name": "flameguard_boots",
+   "glb": "armour/feet_plus_rigged.glb",
+   "hierarchy": "../export_2026-12-23_armor/models/armor_w_ear_tank_01_feet.hierarchy.json",
+   "source_model_guid": "346f06b0-ecd8-4e8c-887c-67fc103d5f29",
+   "source_model_json": "../export_2026-12-23_armor/models/armor_w_ear_tank_01_feet.json",
+   "model_guid": "d77f75ae-176c-4559-ac92-ab51a243cc88"
+  }
+ ],
+ "content_scripts": [
+  "embervale_armory.lua"
+ ],
+ "icons": {
+  "falchion": "icons/falchion",
+  "sickle": "icons/sickle",
+  "morning_star": "icons/morning_star",
+  "scythe": "icons/scythe",
+  "war_pick": "icons/war_pick",
+  "shield": "icons/shield",
+  "bow": "icons/bow",
+  "flail": "icons/flail",
+  "ember": "icons/ember"
+ }
+}

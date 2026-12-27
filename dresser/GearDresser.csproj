@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Test-only Kiln mod: dresses, turns and walks the test character by console, no keys. Built like ../effects: against the assemblies of a Kiln
+       runtime, which are only read.   dotnet build -c Release [-p:KilnHost=<folder with Kiln.Api.dll>] -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AssemblyName>GearDresser</AssemblyName>
+    <RootNamespace>GearDresser</RootNamespace>
+    <DebugType>none</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/gear-dresser</PathMap>
+    <!-- KILNX037: VisualSlot.BodyEyeBrow is marked experimental -->
+    <NoWarn>$(NoWarn);KILNX037;KILNX002</NoWarn>
+    <KilnHost Condition="'$(KilnHost)' == ''">$(KILN_HOST)</KilnHost>
+    <ModDist>$(MSBuildProjectDirectory)\dist\gear-dresser</ModDist>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Kiln.Ui"><HintPath>$(KilnHost)\Kiln.Ui.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Map"><HintPath>$(KilnHost)\Kiln.Map.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Vfx"><HintPath>$(KilnHost)\Kiln.Vfx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Creatures"><HintPath>$(KilnHost)\Kiln.Creatures.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Combat"><HintPath>$(KilnHost)\Kiln.Combat.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Abilities"><HintPath>$(KilnHost)\Kiln.Abilities.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Api"><HintPath>$(KilnHost)\Kiln.Api.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Chat"><HintPath>$(KilnHost)\Kiln.Chat.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Items"><HintPath>$(KilnHost)\Kiln.Items.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Players"><HintPath>$(KilnHost)\Kiln.Players.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Camera"><HintPath>$(KilnHost)\Kiln.Camera.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Client"><HintPath>$(KilnHost)\Kiln.Client.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.World"><HintPath>$(KilnHost)\Kiln.World.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Visuals"><HintPath>$(KilnHost)\Kiln.Visuals.dll</HintPath><Private>false</Private></Reference>
+    <Compile Remove="dist\**" />
+    <None Remove="dist\**" />
+  </ItemGroup>
+  <Target Name="MakeModFolder" AfterTargets="Build">
+    <RemoveDir Directories="$(ModDist)" />
+    <Copy SourceFiles="$(TargetPath);kiln.mod.json" DestinationFolder="$(ModDist)" />
+    <Message Importance="high" Text="Mod folder: $(ModDist)" />
+  </Target>
+</Project>

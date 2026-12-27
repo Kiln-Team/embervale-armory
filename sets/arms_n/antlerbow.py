@@ -1,0 +1,25 @@
+"""Blender (headless): the Silverhart's bow, made anew: two antlers with their beams grooved and beaded, tines that curve up to polished points, burrs at the grip, leaves of silver, drops of moonlight.
+Line, size, grip and string as before. -> antlerbow_n/shape/glb/bow.glb"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from late import *  # noqa
+from bows import *  # noqa
+begin_(); S.p = NS(S1=p.GOLD, S2=p.TUSK, S3=p.HIDE); b = Bow([.004, .000, -.012, -.012, .006, .042, .100, .166, .222, .258, .272, .262, .238], [.0150, .0170, .0215, .0225, .0185, .0135, .0095, .0030], [.0165, .0180, .0225, .0235, .0190, .0138, .0096, .0030], .80); q = np.random.default_rng(5)
+def antler(C, R, v0, v1, n=15, seed=0, e0=X_):
+    """a beam or a tine: long grooves that run with it, small beads near the root; v towards 1: polished"""
+    C = np.asarray(C, float); T = unit(np.gradient(C, axis=0)); e = unit(np.cross(T, e0)); f = np.cross(T, e); m = np.linspace(0, 1, len(C)); a = np.linspace(0, TAU, n + 1); v = v0 + (v1 - v0) * m; g = 1 + (.085 * np.sin(a[None] * 5 + 1.6 * np.sin(m * 5 + seed)[:, None] + seed) + .045 * np.sin(a[None] * 3 - m[:, None] * 4)) * np.clip(1.15 - v, .12, 1)[:, None]; G = C[:, None] + (e[:, None] * np.cos(a)[None, :, None] + f[:, None] * np.sin(a)[None, :, None]) * (np.asarray(R)[:, None] * g)[..., None]; face(G, uvs(p.TUSK, .02 + .96 * a[None] / TAU, .02 + .96 * v[:, None]), G - C[:, None], "antler")
+for sd in (1, -1):
+    b.side(sd); y = np.concatenate([np.linspace(.076, .72, 58), np.linspace(.73, .80, 9)]); c, t, e, w, h_ = b.at(y); knot = 1 + sum(.17 * np.exp(-((y - k) / .016) ** 2) for k in (.185, .300, .420, .540, .640)); antler(c, h_ * knot, 0., .95, 16, sd)
+    a = np.linspace(0, TAU, 25); c, t, e, w, h_ = (m[0] for m in b.at(np.array([.122]))); burr = np.stack([c + (e * np.cos(a)[:, None] * h_ + X_ * np.sin(a)[:, None] * w) * 1.10 + t * (.0022 * np.sin(a * 7))[:, None]]) [0]; tn = unit(np.gradient(burr, axis=0)); o = unit(burr - c); r_ = .0085 * (1 + .28 * np.sin(a * 11) + .16 * np.sin(a * 7 + 1)); r_[-1] = r_[0]; sweep(burr, t + 0 * burr, o, RND, r_ * .8, r_, p.TUSK, "burr", caps=False, hard=False)
+    for i, (y0, d, L) in enumerate(((.185, (.10, 1, .55 * sd), .120), (.300, (-.16, 1, .75 * sd), .150), (.420, (.14, 1, .85 * sd), .135), (.540, (-.10, 1, .80 * sd), .105), (.640, (.06, .9, .9 * sd), .075))):
+        c, t, e, w, h_ = (m[0] for m in b.at(np.array([y0]))); d = unit(np.array(d, float)); m = np.linspace(-.06, 1, 15)[:, None]; Q = c + d * L * m + np.array([0, -.35, .55 * sd]) * L * np.maximum(m, 0) ** 2 * .75; k = np.linspace(0, 1, 15); antler(Q, h_ * .86 * ip(k, [0, .10, .22, .6, .9, 1], [1.05, .95, .74, .50, .20, .03]) + .0002, .30, 1.0, 11, i + 2, X_ if abs(d[0]) < .5 else Y_)
+        if i in (0, 1, 2):                                           # a drop on a silver thread, set in a cap
+            P0 = Q[-4]; rad = h_ * .30; an = np.linspace(0, TAU, 13); tt = unit(Q[-3] - Q[-5]); e_ = unit(np.cross(tt, X_)); lp = P0 + (e_ * np.cos(an)[:, None] + np.cross(tt, e_) * np.sin(an)[:, None]) * rad * 1.15; tn = unit(np.gradient(lp, axis=0)); sweep(lp, tt + 0 * lp, unit(lp - P0), RND, np.full(13, .0014), np.full(13, .0014), p.GOLD, "loop", caps=False, hard=False); low = lp[np.argmin(lp[:, 2])]; rope(np.array([low, low - Z_ * .006, low - Z_ * .013]), .0008, 5, p.GOLD); z_ = low - Z_ * .013; lathe([(.0012, .0010), (.0040, -.0010), (.0046, -.0045), (.0036, -.0060)][::-1], p.GOLD, z_, Z_, 10, "cap"); crystal(z_ - Z_ * .0035, -Z_, .024, .0050, 40 + i, False, p.LIGHT)
+    for ys, gr in (([.076, .080, .087, .097, .104, .108], [-.001, .0024, .0036, .0036, .0024, -.0006]), ([.690, .693, .697, .707, .711, .714], [.0002, .0022, .0030, .0030, .0022, .0002])): b.cuff(ys, gr, p.GOLD, [(math.cos(v), math.sin(v)) for v in np.linspace(0, TAU, 19)[:-1]])
+    b.lash(.252, 5, .0019); b.lash(.480, 4, .0017)
+    for x in (1, -1):                                                # a spray of silver leaves, the stalk creeps up the beam
+        ys = np.linspace(.112, .372, 27); c, t, e, w, h_ = b.at(ys); an = 1.571 + .50 * np.sin((ys - .11) * 34); L = c + X_ * (x * np.sin(an) * (w * 1.10 + .0016))[:, None] + e * (np.cos(an) * (h_ * 1.10 + .0016))[:, None]; T1 = unit(np.gradient(L, axis=0)); sweep(L, np.cross(T1, X_), X_ * x + 0 * L, RND, .0018 * np.linspace(1.1, .4, 27), .0018 * np.linspace(1.1, .4, 27), p.GOLD, "stalk", hard=False)
+        for i in range(9):
+            j = 2 + int(i * 2.75); up_ = unit(T1[j]); side = np.cross(X_ * x, up_) * (-1) ** i; d = unit(up_ * .85 + side * .62); ln = .058 - .0028 * i; quill(np.array([L[j] + X_ * x * .0004 + d * ln * k + X_ * x * (.0095 * math.sin(k * 2.2) - .004 * k) for k in (0, .25, .5, .75, 1)]), x, .0135 - .0006 * i, .0017, p.SHELL, .0, 0, i)
+b.grip(p.HIDE, p.GOLD); b.string(.262, .69, p.GOLD); g_m = np.linspace(-.068, .068, 9); tube(bl(np.stack([0 * g_m, g_m, np.full(9, .262 - .012)], -1)), .0040, p.HIDE, "string", 6, 14)
+save(os.path.join(SETS, "antlerbow_n", "shape"), "bow")

@@ -1,0 +1,50 @@
+{
+ "helm": {
+  "item": "cd4797ba-7e5c-4606-a79b-690a02c39aee",
+  "name": "b99d7468-31c6-4360-831b-bdf2c538d9b4",
+  "desc": "8de7e91b-1b01-4e7d-ba38-e5c681ab6f00",
+  "recipe": "27cee6df-3f8e-4019-b6a4-c28b6a1c154d",
+  "model": "652caf67-5752-4d80-869c-f930d99a0cee",
+  "material": "988d4ddc-b588-438c-a010-ee41bc74d6be"
+ },
+ "chest": {
+  "item": "93e3dfa3-2585-4898-9199-0a3ed64df109",
+  "name": "3c9f5896-3724-4477-b6d5-163d4e756122",
+  "desc": "be6bd458-095f-4dda-be2b-a4f519caa3d8",
+  "recipe": "d614d98d-0818-4c04-933f-7684319196e5",
+  "model": "75fbfa69-21dc-47de-8f61-db349ee69243",
+  "material": "4eac5ed5-4cca-466c-9488-b6b85e209f73"
+ },
+ "hands": {
+  "item": "12f86a99-14d5-4a67-9388-1073605fa10b",
+  "name": "2e5f30e5-8bb9-4d3c-90ff-e70a8e9f63c3",
+  "desc": "dfbfc33a-84c8-4fa8-945b-3da2d498197b",
+  "recipe": "3e6b537b-5547-41bc-8e18-b63445fc3979",
+  "model": "8c85c549-50bd-4c26-947c-24b0774ac58f",
+  "material": "ec7c21fd-62aa-4abb-ab3d-4289f7863f1d"
+ },
+ "legs": {
+  "item": "4493e11e-9757-4f41-8de2-aca81787f479",
+  "name": "3f084653-a2c9-46fa-8768-228d91d35c62",
+  "desc": "7adf5210-6c9c-44e0-99b7-bd62bb58fdcd",
+  "recipe": "6cf43366-4218-4f22-a997-abb890d31e3e",
+  "model": "a11aa702-730e-4614-96e8-5c050513ad9b",
+  "material": "3589c36b-11b1-46de-a656-b4c8f2fddd30"
+ },
+ "feet": {
+  "item": "bf249e36-d56b-4bf1-9305-ad0796b416a6",
+  "name": "c1b49ac7-a121-41e3-9f0f-6baab18960d4",
+  "desc": "49269fd9-6657-479a-b4c0-5be2bade80cc",
+  "recipe": "12561b4b-b94e-4194-9286-7c600cf702fa",
+  "model": "877b0fab-bf88-4095-a1d6-9622c4b992c1",
+  "material": "d2f86866-01e0-4198-b2c9-eafe40be70c7"
+ },
+ "cloak": {
+  "item": "7ca2e7eb-8915-4086-b066-3588ad495c7a",
+  "name": "b41cc518-3124-470a-9abc-fd904f77eba5",
+  "desc": "1041ffd2-5487-4875-a0f4-87bce3842a43",
+  "recipe": "32c8f27a-3ba8-4410-933f-d10817c4c576",
+  "model": "966210b1-a755-4124-9670-29b9ae8b94c9",
+  "material": "d031b802-4a6e-4615-89ee-ef604150ccd2"
+ }
+}

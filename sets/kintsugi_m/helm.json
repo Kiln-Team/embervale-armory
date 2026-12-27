@@ -1,0 +1,21 @@
+{
+ "glb": "../kintsugi/meshy/h1_tex/01a2af6d-48c3-73c8-8f4f-cad58f14c2bf.glb",
+ "scale": 0.39,
+ "move": [
+  0,
+  0.01,
+  1.724
+ ],
+ "cut": 1.49,
+ "light": 1.18,
+ "warm": [
+  1.05,
+  1.0,
+  0.93
+ ],
+ "cracks": 0.9,
+ "gold": 0.12,
+ "chest": "../kintsugi/glb/chest_rigged.glb",
+ "cut_front": 1.556,
+ "front_y": 0.0
+}

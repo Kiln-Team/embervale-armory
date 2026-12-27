@@ -1,0 +1,74 @@
+{
+ "icewall": {
+  "item": "8c56f6d2-0ed1-4aff-9bc0-e6a7a4ad6a9f",
+  "name": "83a5f286-6dfb-4328-82f6-c96ae655a14a",
+  "desc": "f0a0a764-e2e7-41cf-a778-0a68726b8266",
+  "recipe": "2f3b2c4e-c4e7-4e78-a2d0-6018297c8bcb",
+  "visual": "ee94f2a6-37a2-4112-a718-1a26d07b293b",
+  "model": "e29323f0-b27f-42bb-bdac-740ca80962bf",
+  "material": "128368c8-53b0-4b47-9e6a-6b39bcd85fa9"
+ },
+ "icemace": {
+  "item": "3da9cff7-da70-4c98-b6aa-f2c6709b4c05",
+  "name": "d8195959-84b2-43ce-b747-e53c3fb1f8a2",
+  "desc": "5df5fc7d-463b-45b0-9ff1-f14559790c73",
+  "recipe": "010d38cc-df62-4c67-ac38-884f68161136",
+  "visual": "c031b1a1-eca4-455d-9b48-9c6b9f0423b5",
+  "model": "b471db11-b140-4f1b-a0fd-7b43a25d4512",
+  "material": "f3a38263-3203-487d-9b4f-0f28e0a4c1b2"
+ },
+ "glassaxe": {
+  "item": "5f1dc5d5-b66e-4758-998a-1d34870abd66",
+  "name": "91d3cf33-6c22-4616-9254-282e9e924cd4",
+  "desc": "31d4857e-6832-430d-b547-0ac6190895ab",
+  "recipe": "fec5c5ae-34f2-43d2-a971-f596cc430279",
+  "visual": "1a81af80-97be-4ecd-84ef-898914b5a591",
+  "model": "e4bb318c-52bb-4eed-8264-aae996c48a21",
+  "material": "7fd29c8e-bc9c-4449-b144-4722507b9e1d"
+ },
+ "glasssword": {
+  "item": "59382684-d701-4830-90d5-962011916ef1",
+  "name": "02d1e2d8-d6ac-42f6-bb50-fe31945b40e2",
+  "desc": "9088a50b-01e7-4df4-869a-eb72f28edf6c",
+  "recipe": "15f7f125-2938-4f79-9c56-26340bd95365",
+  "visual": "5a01462a-871a-4fd2-96af-d79f4b677c8d",
+  "model": "81c002df-cc89-49f4-aa4b-eac7d54a3f0d",
+  "material": "309824ec-8edc-459d-bffc-a89bd264f78e"
+ },
+ "chimestaff": {
+  "item": "9cd0b0f7-9e50-4a13-8e28-5b66db27fb1e",
+  "name": "d2e7718c-c9ba-4f7d-8c8e-caa878d50795",
+  "desc": "6e144b78-20e3-46cd-b979-0e94e10cd4c0",
+  "recipe": "49bdaf70-07b8-4a3d-bab4-67d1e7fb6063",
+  "visual": "60b0f57a-e6e8-434f-87ba-99dab537b332",
+  "model": "45dadc7a-d4ff-40e3-bb8e-13f47c731d1f",
+  "material": "991716fe-f324-4ec7-916f-31f29cdc8c5c"
+ },
+ "tuningfork": {
+  "item": "f83a326f-e926-4004-adeb-db5f27f59581",
+  "name": "0ca9897c-3f9d-40e8-b851-d621738a3c51",
+  "desc": "beda91c8-ca20-44af-ba31-dd22d456740c",
+  "recipe": "5a7f623e-acd7-4bf3-8800-c582a6fbf2a3",
+  "visual": "d1eeee01-2a93-45c5-b776-ecce6da4c32b",
+  "model": "26f0d4ea-639b-47eb-b1b5-95ca616eb505",
+  "material": "73c9e9fe-6e96-4e28-a08b-cf30da62460e"
+ },
+ "antlerbow": {
+  "item": "ca5ddd48-cd08-4c0b-a85e-a9dc6fe7085b",
+  "name": "f3135f85-40bd-4ebc-be0a-b787ce52aa3d",
+  "desc": "69abfefc-7ba2-4817-8da5-b6ee453deacb",
+  "recipe": "71bd012e-86af-4efc-be11-2678c3eb90bd",
+  "visual": "2e197d35-dcda-4eff-95d7-60e6b2f27756",
+  "model": "3429be42-e51a-45cf-afce-01994a283ab3",
+  "material": "d28d2490-1362-41fe-805c-33cf50f26356"
+ },
+ "stagknife": {
+  "item": "965519eb-a9c4-4bed-98e0-9363d28dfd1d",
+  "name": "0e697e12-c906-42ef-9ae3-b39ab218610c",
+  "desc": "564c13d0-df4d-4449-ada2-29d53a0a6d48",
+  "recipe": "42f58e49-1b41-4334-9b05-bf86f7fd0839",
+  "visual": "cf00a24b-8eee-4292-9acb-d05e6e5c5882",
+  "model": "5205cbf8-bf2d-4af3-96bb-ed6e8268f32b",
+  "material": "ad8aa5f9-8269-41ff-9f98-486406172fa8"
+ }
+}

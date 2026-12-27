@@ -1,0 +1,4260 @@
+{
+ "eclipse": {
+  "all": {
+   "inlay": [
+    0.95,
+    0.66,
+    0.24
+   ],
+   "inlay_light": 0.25,
+   "lift": 1.7,
+   "gloss": 0.1,
+   "etch": "scroll",
+   "etch_size": 0.15,
+   "brocade": "sun",
+   "brocade_size": 0.16,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.62,
+    0.46,
+    0.24
+   ],
+   "etch_tone": 0.4,
+   "etch_gold": 0.85,
+   "tool": "sun",
+   "hem": [
+    "sun",
+    0.61,
+    0.45,
+    0.24
+   ],
+   "clean": [
+    "void"
+   ]
+  },
+  "chest": {
+   "shapes": [
+    {
+     "kind": "rays",
+     "c": [
+      0,
+      1.335
+     ],
+     "n": 28,
+     "in": 0.085,
+     "depth": 0.008
+    },
+    {
+     "kind": "rays",
+     "c": [
+      0,
+      1.335
+     ],
+     "n": 28,
+     "in": 0.06,
+     "depth": 0.008,
+     "side": "back"
+    }
+   ],
+   "etch_not": [
+    [
+     0,
+     1.335,
+     0.064
+    ]
+   ],
+   "cutout": [
+    "tongue",
+    0.05,
+    0.05
+   ]
+  }
+ },
+ "glacierheart": {
+  "all": {
+   "inlay": [
+    0.62,
+    0.86,
+    1.0
+   ],
+   "inlay_light": 0.25,
+   "lift": 1.5,
+   "etch": "snow",
+   "etch_size": 0.125,
+   "etch_tone": 0.85,
+   "brocade": "snow",
+   "brocade_size": 0.13,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.55,
+    0.75,
+    0.92
+   ],
+   "tool": "knot",
+   "hem": [
+    "snow",
+    0.54,
+    0.73,
+    0.9
+   ],
+   "etch_gold": 0.55
+  }
+ },
+ "stonecoil": {
+  "all": {
+   "inlay": [
+    0.24,
+    0.66,
+    0.52
+   ],
+   "inlay_light": 0.05,
+   "lift": 1.2,
+   "etch": "spiral",
+   "etch_size": 0.13,
+   "etch_tone": 0.45,
+   "tool": "spiral",
+   "brocade": "spiral",
+   "brocade_size": 0.14,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.88,
+    0.64,
+    0.36
+   ],
+   "hem": [
+    "spiral",
+    0.86,
+    0.63,
+    0.35
+   ],
+   "etch_gold": 0.6
+  },
+  "mace": {
+   "carve": [
+    "spiral",
+    0.05
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "scallop",
+    0.07,
+    0.03
+   ]
+  }
+ },
+ "fenstalker": {
+  "all": {
+   "tool": "wave",
+   "tool_size": 0.11,
+   "brocade": "wave",
+   "brocade_size": 0.17,
+   "brocade_power": 0.22,
+   "brocade_colour": [
+    0.42,
+    0.74,
+    0.82
+   ],
+   "hem": [
+    "wave",
+    0.41,
+    0.73,
+    0.8
+   ]
+  },
+  "cloak": {
+   "at": 0.3
+  },
+  "chest": {
+   "cutout": [
+    "tongue",
+    0.06,
+    0.055
+   ]
+  },
+  "feet": {
+   "hide": [
+    0.05,
+    0.095,
+    0.12
+   ]
+  }
+ },
+ "mothoracle": {
+  "all": {
+   "tool": "eye",
+   "tool_size": 0.1,
+   "brocade": "eye",
+   "brocade_size": 0.12,
+   "brocade_power": 0.16,
+   "brocade_colour": [
+    0.8,
+    0.86,
+    0.62
+   ],
+   "hem": [
+    "eye",
+    0.78,
+    0.84,
+    0.61
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "scallop",
+    0.085,
+    0.04
+   ]
+  }
+ },
+ "tuskreaver": {
+  "all": {
+   "inlay": [
+    0.1,
+    0.06,
+    0.05
+   ],
+   "lift": 1.15,
+   "etch": "knot",
+   "etch_size": 0.12,
+   "etch_tone": 0.45,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "dents": 1.5,
+   "wear": 1.3,
+   "brocade": "chevron",
+   "brocade_size": 0.13,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.8,
+    0.48,
+    0.3
+   ],
+   "hem": [
+    "chevron",
+    0.78,
+    0.47,
+    0.29
+   ]
+  },
+  "cleaver": {
+   "carve": [
+    "chevron",
+    0.04
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "torn",
+    0.06,
+    0.055
+   ]
+  }
+ },
+ "amberback": {
+  "all": {
+   "inlay": [
+    1.0,
+    0.62,
+    0.16
+   ],
+   "inlay_light": 0.3,
+   "lift": 1.15,
+   "etch": "comb",
+   "etch_size": 0.1,
+   "etch_tone": 0.45,
+   "tool": "comb",
+   "tool_size": 0.09,
+   "brocade": "comb",
+   "brocade_size": 0.12,
+   "brocade_power": 0.18,
+   "brocade_colour": [
+    0.9,
+    0.66,
+    0.3
+   ],
+   "hem": [
+    "comb",
+    0.88,
+    0.65,
+    0.29
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "scallop",
+    0.06,
+    0.026
+   ]
+  }
+ },
+ "sunlily": {
+  "all": {
+   "inlay": [
+    0.98,
+    0.8,
+    0.4
+   ],
+   "lift": 1.1,
+   "etch": "fern",
+   "etch_size": 0.12,
+   "etch_tone": 0.4,
+   "tool": "fern",
+   "brocade": "sun",
+   "brocade_size": 0.14,
+   "brocade_power": 0.75,
+   "brocade_colour": [
+    0.8,
+    0.5,
+    0.12
+   ],
+   "hem": [
+    "sun",
+    0.86,
+    0.56,
+    0.14
+   ],
+   "brocade_true": 1
+  },
+  "chest": {
+   "cutout": [
+    "scallop",
+    0.08,
+    0.045
+   ]
+  },
+  "wand": {
+   "lift": 1.45
+  },
+  "feet": {
+   "hide": [
+    0.42,
+    0.27,
+    0.13
+   ]
+  }
+ },
+ "dunewalker": {
+  "all": {
+   "inlay": [
+    0.2,
+    0.52,
+    0.5
+   ],
+   "lift": 1.15,
+   "etch": "chevron",
+   "etch_size": 0.11,
+   "etch_tone": 0.45,
+   "tool": "plume",
+   "tool_size": 0.12,
+   "brocade": "chevron",
+   "brocade_size": 0.15,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.94,
+    0.78,
+    0.5
+   ],
+   "hem": [
+    "chevron",
+    0.92,
+    0.76,
+    0.49
+   ]
+  },
+  "cloak": {
+   "emblem": 0
+  },
+  "chest": {
+   "cutout": [
+    "point",
+    0.042,
+    0.026
+   ]
+  },
+  "kukri": {
+   "even": 0,
+   "lift": 1.2,
+   "wear": 1.2,
+   "dirt": 0.7,
+   "dents": 0.5,
+   "border_from": 0.027,
+   "etch": "plume",
+   "etch_size": 0.08,
+   "etch_tone": 0.35
+  }
+ },
+ "emberforged": {
+  "all": {
+   "inlay": [
+    1.0,
+    0.42,
+    0.08
+   ],
+   "inlay_light": 0.55,
+   "lift": 1.5,
+   "etch": "flame",
+   "etch_size": 0.15,
+   "etch_tone": 0.45,
+   "dents": 1.4,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "brocade": "flame",
+   "brocade_size": 0.17,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    1.0,
+    0.5,
+    0.18
+   ],
+   "hem": [
+    "flame",
+    0.98,
+    0.49,
+    0.18
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "tongue",
+    0.055,
+    0.06
+   ]
+  }
+ },
+ "dunesting": {
+  "all": {
+   "inlay": [
+    1.0,
+    0.74,
+    0.34
+   ],
+   "inlay_light": 0.15,
+   "lift": 1.2,
+   "etch": "chevron",
+   "etch_size": 0.1,
+   "etch_tone": 0.4,
+   "tool": "chevron",
+   "tool_size": 0.1,
+   "brocade": "sun",
+   "brocade_size": 0.15,
+   "brocade_power": 0.22,
+   "brocade_colour": [
+    0.98,
+    0.8,
+    0.46
+   ],
+   "hem": [
+    "sun",
+    0.96,
+    0.78,
+    0.45
+   ]
+  },
+  "cloak": {
+   "sew": [
+    0.98,
+    0.62,
+    0.22
+   ],
+   "tone": 0.72
+  },
+  "chest": {
+   "cutout": [
+    "point",
+    0.075,
+    0.04
+   ]
+  },
+  "claw": {
+   "even": 0,
+   "lift": 1.2,
+   "wear": 1.1,
+   "dirt": 0.7,
+   "etch": null,
+   "border_from": 9
+  }
+ },
+ "lapis": {
+  "all": {
+   "inlay": [
+    0.96,
+    0.78,
+    0.38
+   ],
+   "inlay_light": 0.15,
+   "lift": 1.2,
+   "etch": "star",
+   "etch_size": 0.12,
+   "etch_tone": 0.5,
+   "tool": "star",
+   "brocade": "star",
+   "brocade_size": 0.15,
+   "brocade_power": 0.3,
+   "brocade_colour": [
+    0.92,
+    0.76,
+    0.4
+   ],
+   "hem": [
+    "star",
+    0.9,
+    0.74,
+    0.39
+   ]
+  },
+  "cloak": {
+   "sew": [
+    0.5,
+    0.66,
+    0.98
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "scallop",
+    0.05,
+    0.022
+   ]
+  }
+ },
+ "viper": {
+  "all": {
+   "inlay": [
+    0.92,
+    0.74,
+    0.24
+   ],
+   "lift": 1.15,
+   "etch": "scroll",
+   "etch_size": 0.11,
+   "etch_tone": 0.4,
+   "tool": "scroll",
+   "tool_size": 0.12,
+   "brocade": "scroll",
+   "brocade_size": 0.15,
+   "brocade_power": 0.18,
+   "brocade_colour": [
+    0.66,
+    0.8,
+    0.34
+   ],
+   "hem": [
+    "scroll",
+    0.65,
+    0.78,
+    0.33
+   ]
+  },
+  "cloak": {
+   "tilt": 40,
+   "low": 1.57
+  },
+  "fang": {
+   "carve": [
+    "scroll",
+    0.045
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "scallop",
+    0.045,
+    0.03
+   ]
+  },
+  "feet": {
+   "hide": [
+    0.055,
+    0.085,
+    0.03
+   ]
+  }
+ },
+ "nightglass": {
+  "all": {
+   "inlay": [
+    0.62,
+    0.34,
+    1.0
+   ],
+   "inlay_light": 0.35,
+   "lift": 1.3,
+   "etch": "scroll",
+   "etch_size": 0.12,
+   "etch_tone": 0.4,
+   "tool": "chevron",
+   "tool_size": 0.1,
+   "brocade": "eye",
+   "brocade_size": 0.13,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.66,
+    0.44,
+    0.96
+   ],
+   "hem": [
+    "eye",
+    0.62,
+    0.4,
+    0.95
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "point",
+    0.06,
+    0.055
+   ]
+  }
+ },
+ "aurora": {
+  "all": {
+   "inlay": [
+    0.55,
+    0.95,
+    0.9
+   ],
+   "inlay_light": 0.3,
+   "lift": 1.2,
+   "tool": "snow",
+   "tool_size": 0.11,
+   "brocade": "snow",
+   "brocade_size": 0.14,
+   "brocade_power": 0.3,
+   "brocade_colour": [
+    0.8,
+    0.95,
+    1.0
+   ],
+   "hem": [
+    "snow",
+    0.78,
+    0.93,
+    0.98
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "point",
+    0.034,
+    0.05
+   ]
+  }
+ },
+ "silverhart": {
+  "all": {
+   "inlay": [
+    0.16,
+    0.36,
+    0.26
+   ],
+   "lift": 1.15,
+   "etch": "fern",
+   "etch_size": 0.12,
+   "etch_tone": 0.45,
+   "tool": "knot",
+   "tool_size": 0.11,
+   "brocade": "fern",
+   "brocade_size": 0.17,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.66,
+    0.82,
+    0.7
+   ],
+   "hem": [
+    "fern",
+    0.65,
+    0.8,
+    0.69
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "tongue",
+    0.05,
+    0.045
+   ]
+  },
+  "knife": {
+   "even": 0,
+   "lift": 1.15,
+   "wear": 1.2,
+   "dirt": 0.6,
+   "dents": 0.5,
+   "border_from": 9,
+   "etch": null
+  },
+  "feet": {
+   "hide": [
+    0.07,
+    0.1,
+    0.085
+   ]
+  }
+ },
+ "regent": {
+  "all": {
+   "inlay": [
+    0.22,
+    0.74,
+    0.7
+   ],
+   "inlay_light": 0.1,
+   "lift": 1.15,
+   "etch": "wave",
+   "etch_size": 0.15,
+   "etch_tone": 0.45,
+   "tool": "wave",
+   "tool_size": 0.11,
+   "brocade": "wave",
+   "brocade_size": 0.17,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.86,
+    0.76,
+    0.44
+   ],
+   "hem": [
+    "wave",
+    0.84,
+    0.74,
+    0.43
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "scallop",
+    0.065,
+    0.03
+   ]
+  }
+ },
+ "lanternjaw": {
+  "all": {
+   "tool": "wave",
+   "tool_size": 0.11,
+   "brocade": "wave",
+   "brocade_size": 0.16,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.44,
+    0.84,
+    0.78
+   ],
+   "hem": [
+    "wave",
+    0.43,
+    0.82,
+    0.76
+   ]
+  },
+  "cloak": {
+   "at": 0.3
+  },
+  "sawfish": {
+   "carve": [
+    "scroll",
+    0.105
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "tongue",
+    0.05,
+    0.06
+   ]
+  }
+ },
+ "moonjelly": {
+  "all": {
+   "inlay": [
+    0.9,
+    0.62,
+    0.95
+   ],
+   "inlay_light": 0.2,
+   "tool": "wave",
+   "brocade": "eye",
+   "brocade_size": 0.15,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.84,
+    0.66,
+    0.98
+   ],
+   "hem": [
+    "eye",
+    0.82,
+    0.65,
+    0.96
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "tongue",
+    0.034,
+    0.06
+   ]
+  }
+ },
+ "glasswing": {
+  "all": {
+   "inlay": [
+    0.9,
+    0.78,
+    0.36
+   ],
+   "lift": 1.15,
+   "etch": "fern",
+   "etch_size": 0.12,
+   "etch_tone": 0.4,
+   "tool": "plume",
+   "tool_size": 0.11,
+   "brocade": "fern",
+   "brocade_size": 0.15,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.7,
+    0.84,
+    0.42
+   ],
+   "hem": [
+    "fern",
+    0.69,
+    0.82,
+    0.41
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "petal",
+    0.055,
+    0.045
+   ]
+  },
+  "knife": {
+   "even": 0,
+   "lift": 1.15,
+   "wear": 1.1,
+   "dirt": 0.6,
+   "dents": 0.3,
+   "border_from": 9,
+   "etch": null
+  },
+  "feet": {
+   "hide": [
+    0.035,
+    0.095,
+    0.065
+   ]
+  }
+ },
+ "kintsugi": {
+  "all": {
+   "inlay": [
+    0.98,
+    0.76,
+    0.32
+   ],
+   "inlay_light": 0.15,
+   "lift": 1.1,
+   "brocade": "scroll",
+   "brocade_size": 0.16,
+   "brocade_power": 0.26,
+   "brocade_colour": [
+    0.94,
+    0.78,
+    0.42
+   ],
+   "hem": [
+    "scroll",
+    0.92,
+    0.76,
+    0.41
+   ],
+   "glaze": [
+    "scroll",
+    0.175,
+    0.1,
+    0.22,
+    0.62
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "point",
+    0.08,
+    0.04
+   ]
+  },
+  "feet": {
+   "hide": [
+    0.05,
+    0.07,
+    0.15
+   ]
+  }
+ },
+ "springjaw": {
+  "all": {
+   "inlay": [
+    0.95,
+    0.36,
+    0.08
+   ],
+   "inlay_light": 0.2,
+   "lift": 1.25,
+   "etch": "chevron",
+   "etch_size": 0.11,
+   "etch_tone": 0.35,
+   "dents": 1.7,
+   "wear": 1.5,
+   "dirt": 1.2,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "brocade": null,
+   "hem": [
+    "chevron",
+    0.93,
+    0.35,
+    0.08
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "torn",
+    0.06,
+    0.055
+   ]
+  }
+ },
+ "stormcrown": {
+  "all": {
+   "inlay": [
+    0.62,
+    0.78,
+    1.0
+   ],
+   "inlay_light": 0.35,
+   "lift": 1.2,
+   "etch": "wave",
+   "etch_size": 0.14,
+   "etch_tone": 0.45,
+   "tool": "chevron",
+   "border_from": 0.052,
+   "brocade": "wave",
+   "brocade_size": 0.17,
+   "brocade_power": 0.26,
+   "brocade_colour": [
+    0.66,
+    0.78,
+    0.98
+   ],
+   "hem": [
+    "wave",
+    0.65,
+    0.76,
+    0.96
+   ]
+  },
+  "cloak": {
+   "at": 0.27
+  },
+  "chest": {
+   "cutout": [
+    "point",
+    0.08,
+    0.045
+   ]
+  },
+  "feet": {
+   "hide": [
+    0.05,
+    0.075,
+    0.16
+   ]
+  }
+ },
+ "steppewarden": {
+  "all": {
+   "tool": "sun",
+   "tool_size": 0.12,
+   "brocade": "chevron",
+   "brocade_size": 0.14,
+   "brocade_power": 0.16,
+   "brocade_colour": null
+  }
+ },
+ "oasis": {
+  "all": {
+   "tool": "fern",
+   "brocade": null
+  },
+  "cloak": {
+   "emblem": 0
+  }
+ },
+ "snowdrift": {
+  "all": {
+   "tool": "snow",
+   "brocade": null
+  },
+  "cloak": {
+   "emblem": 0
+  }
+ },
+ "lilypad": {
+  "all": {
+   "tool": "fern",
+   "brocade": "fern",
+   "brocade_size": 0.16,
+   "brocade_power": 0.14,
+   "brocade_colour": null
+  },
+  "cloak": {
+   "emblem": 0
+  }
+ },
+ "_of": {
+  "twintusk": "tuskreaver",
+  "gristle": "tuskreaver",
+  "resin": "amberback",
+  "caged": "stonecoil",
+  "carrion": "bonepicker",
+  "rites": "bonepicker",
+  "shift": "emberforged",
+  "summer": "dunesting",
+  "frost": "glacierheart",
+  "years": "nightglass",
+  "word": "nightglass",
+  "holdfast": "regent",
+  "longmeal": "lanternjaw",
+  "landlub": "lanternjaw",
+  "fourmin": "eclipse",
+  "ringing": "kintsugi",
+  "snapdec": "springjaw"
+ },
+ "bonepicker": {
+  "all": {
+   "inlay": [
+    0.16,
+    0.09,
+    0.06
+   ],
+   "lift": 1.1,
+   "etch": "knot",
+   "etch_size": 0.09,
+   "etch_tone": 0.45,
+   "tool": "plume",
+   "brocade": null
+  },
+  "glaive": {
+   "even": 0,
+   "lift": 1.2,
+   "wear": 1.2,
+   "dirt": 0.7,
+   "dents": 0.5,
+   "border_from": 0.027,
+   "etch": "plume",
+   "etch_size": 0.1,
+   "etch_tone": 0.35
+  },
+  "khopesh": {
+   "even": 0,
+   "lift": 1.2,
+   "wear": 1.2,
+   "dirt": 0.7,
+   "dents": 0.5
+  }
+ },
+ "noon_lion": {
+  "all": {
+   "by_colour": 1,
+   "inlay": [
+    0.95,
+    0.7,
+    0.28
+   ],
+   "inlay_light": 0.05,
+   "etch": "scroll",
+   "etch_size": 0.13,
+   "etch_tone": 0.45,
+   "brocade": "sun",
+   "border_from": 9,
+   "torso": 0.2,
+   "etch_gold": 0.75
+  },
+  "cloak": {
+   "band": "scroll"
+  },
+  "hands": {
+   "torso": 0.46,
+   "etch_size": 0.1
+  },
+  "feet": {
+   "torso": 0.15
+  },
+  "helm": {
+   "etch_size": 0.1
+  },
+  "chest": {
+   "cutout": [
+    "tongue",
+    0.055,
+    0.045
+   ]
+  }
+ },
+ "wolfskin": {
+  "all": {
+   "by_colour": [
+    [
+     "pelt",
+     0.31,
+     0.31,
+     0.31
+    ],
+    [
+     "pelt",
+     0.42,
+     0.4,
+     0.38
+    ],
+    [
+     "hide",
+     0.42,
+     0.26,
+     0.17
+    ],
+    [
+     "hide",
+     0.3,
+     0.19,
+     0.13
+    ],
+    [
+     "hide",
+     0.17,
+     0.17,
+     0.18
+    ],
+    [
+     "bone",
+     0.75,
+     0.6,
+     0.42
+    ]
+   ],
+   "tool": "knot",
+   "tool_size": 0.11,
+   "border_from": 9,
+   "fur_tone": 1.0
+  },
+  "chest": {
+   "cutout": [
+    "torn",
+    0.06,
+    0.05
+   ]
+  }
+ },
+ "sporecap": {
+  "all": {
+   "by_colour": [
+    [
+     "cloth",
+     0.75,
+     0.7,
+     0.58
+    ],
+    [
+     "cloth",
+     0.55,
+     0.51,
+     0.43
+    ],
+    [
+     "hide",
+     0.42,
+     0.28,
+     0.16
+    ],
+    [
+     "set",
+     0.45,
+     0.72,
+     0.68
+    ],
+    [
+     "set",
+     0.85,
+     0.92,
+     0.88
+    ]
+   ],
+   "brocade": "wave",
+   "brocade_size": 0.17,
+   "brocade_power": 0.25,
+   "brocade_colour": [
+    0.5,
+    0.72,
+    0.66
+   ],
+   "border_from": 9,
+   "stitch": 0
+  },
+  "cap": {
+   "by_colour": [
+    [
+     "cloth",
+     0.62,
+     0.58,
+     0.5
+    ],
+    [
+     "set",
+     0.42,
+     0.52,
+     0.5
+    ],
+    [
+     "set",
+     0.48,
+     0.42,
+     0.34
+    ],
+    [
+     "set",
+     0.72,
+     0.88,
+     0.86
+    ],
+    [
+     "set",
+     0.35,
+     0.45,
+     0.42
+    ]
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "torn",
+    0.07,
+    0.06
+   ]
+  }
+ },
+ "noon_lion_b": {
+  "all": {
+   "inlay": [
+    0.95,
+    0.7,
+    0.28
+   ],
+   "etch": "scroll",
+   "etch_size": 0.1,
+   "etch_tone": 0.45,
+   "etch_gold": 0.75
+  }
+ },
+ "greenwood_b": {
+  "all": {
+   "tool": "fern",
+   "tool_size": 0.11
+  }
+ },
+ "wolfskin_b": {
+  "all": {
+   "tool": "knot",
+   "tool_size": 0.11,
+   "fur_tone": 1.0
+  }
+ },
+ "sporecap_b": {
+  "all": {
+   "stitch": 0
+  }
+ },
+ "greenwoodx": {
+  "all": {
+   "border_from": 9,
+   "stitch": 0,
+   "tool": "fern",
+   "tool_size": 0.09,
+   "dirt": 0.8,
+   "wear": 0.8,
+   "folds": 0,
+   "grime": [
+    0.1,
+    0.09,
+    0.045
+   ]
+  },
+  "chest": {
+   "by_colour": [
+    [
+     "set",
+     0.26,
+     0.32,
+     0.16
+    ],
+    [
+     "set",
+     0.18,
+     0.25,
+     0.11
+    ],
+    [
+     "set",
+     0.36,
+     0.27,
+     0.13
+    ],
+    [
+     "set",
+     0.42,
+     0.5,
+     0.24
+    ],
+    [
+     "set",
+     0.39,
+     0.34,
+     0.15
+    ],
+    [
+     "set",
+     0.42,
+     0.25,
+     0.12
+    ],
+    [
+     "wood",
+     0.47,
+     0.33,
+     0.2
+    ],
+    [
+     "wood",
+     0.65,
+     0.5,
+     0.34
+    ],
+    [
+     "wood",
+     0.55,
+     0.42,
+     0.27
+    ],
+    [
+     "cloth",
+     0.2,
+     0.29,
+     0.27
+    ],
+    [
+     "hide",
+     0.19,
+     0.19,
+     0.19
+    ]
+   ]
+  },
+  "hood": {
+   "by_colour": [
+    [
+     "set",
+     0.35,
+     0.28,
+     0.16
+    ],
+    [
+     "set",
+     0.36,
+     0.32,
+     0.17
+    ],
+    [
+     "set",
+     0.28,
+     0.21,
+     0.13
+    ],
+    [
+     "set",
+     0.32,
+     0.31,
+     0.15
+    ],
+    [
+     "set",
+     0.45,
+     0.37,
+     0.23
+    ],
+    [
+     "hide",
+     0.42,
+     0.26,
+     0.2
+    ],
+    [
+     "bone",
+     0.82,
+     0.71,
+     0.56
+    ],
+    [
+     "bone",
+     0.71,
+     0.58,
+     0.42
+    ],
+    [
+     "bone",
+     0.6,
+     0.45,
+     0.3
+    ],
+    [
+     "shell",
+     0.12,
+     0.12,
+     0.12
+    ],
+    [
+     "shell",
+     0.03,
+     0.03,
+     0.03
+    ]
+   ]
+  }
+ },
+ "harvest_b": {
+  "all": {
+   "kinds": {
+    "S5": "hide"
+   }
+  }
+ },
+ "glasswing_h": {
+  "all": {
+   "inlay": [
+    0.9,
+    0.78,
+    0.36
+   ],
+   "lift": 1.15,
+   "etch": "fern",
+   "etch_size": 0.09,
+   "etch_tone": 0.4,
+   "tool": "plume",
+   "tool_size": 0.11,
+   "brocade": "fern",
+   "brocade_size": 0.15,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.7,
+    0.84,
+    0.42
+   ],
+   "hem": [
+    "fern",
+    0.69,
+    0.82,
+    0.41
+   ]
+  }
+ },
+ "silverhart_h": {
+  "all": {
+   "inlay": [
+    0.16,
+    0.36,
+    0.26
+   ],
+   "lift": 1.05,
+   "etch": "fern",
+   "etch_size": 0.085,
+   "etch_tone": 0.45,
+   "tool": "knot",
+   "tool_size": 0.11,
+   "brocade": "fern",
+   "brocade_size": 0.17,
+   "brocade_power": 0.18,
+   "brocade_colour": [
+    0.66,
+    0.82,
+    0.7
+   ],
+   "hem": [
+    "fern",
+    0.65,
+    0.8,
+    0.69
+   ]
+  }
+ },
+ "nightglass_h": {
+  "all": {
+   "inlay": [
+    0.62,
+    0.34,
+    1.0
+   ],
+   "inlay_light": 0.35,
+   "lift": 1.3,
+   "etch": "scroll",
+   "etch_size": 0.12,
+   "etch_tone": 0.4,
+   "tool": "chevron",
+   "tool_size": 0.1,
+   "brocade": "eye",
+   "brocade_size": 0.13,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.66,
+    0.44,
+    0.96
+   ],
+   "hem": [
+    "eye",
+    0.62,
+    0.4,
+    0.95
+   ]
+  }
+ },
+ "emberforged_h": {
+  "all": {
+   "inlay": [
+    1.0,
+    0.42,
+    0.08
+   ],
+   "inlay_light": 0.55,
+   "lift": 1.5,
+   "etch": "flame",
+   "etch_size": 0.15,
+   "etch_tone": 0.45,
+   "dents": 1.4,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "brocade": "flame",
+   "brocade_size": 0.17,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    1.0,
+    0.5,
+    0.18
+   ],
+   "hem": [
+    "flame",
+    0.98,
+    0.49,
+    0.18
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "tongue",
+    0.055,
+    0.06
+   ]
+  }
+ },
+ "lilypad_b": {
+  "all": {
+   "kinds": {
+    "S3": "hide"
+   }
+  },
+  "feet": {
+   "folds": 0.15
+  }
+ },
+ "steppewarden_b": {
+  "feet": {
+   "folds": 0.15
+  }
+ },
+ "oasis_b": {
+  "feet": {
+   "folds": 0.15
+  }
+ },
+ "snowdrift_b": {
+  "feet": {
+   "folds": 0.15
+  }
+ },
+ "silverhart_h2": {
+  "all": {
+   "inlay": [
+    0.16,
+    0.36,
+    0.26
+   ],
+   "lift": 1.05,
+   "etch": "fern",
+   "etch_size": 0.085,
+   "etch_tone": 0.45,
+   "tool": "knot",
+   "tool_size": 0.11,
+   "brocade": "fern",
+   "brocade_size": 0.17,
+   "brocade_power": 0.18,
+   "brocade_colour": [
+    0.66,
+    0.82,
+    0.7
+   ],
+   "hem": [
+    "fern",
+    0.65,
+    0.8,
+    0.69
+   ]
+  }
+ },
+ "emberforged_h2": {
+  "all": {
+   "inlay": [
+    1.0,
+    0.42,
+    0.08
+   ],
+   "inlay_light": 0.55,
+   "lift": 1.5,
+   "etch": "flame",
+   "etch_size": 0.15,
+   "etch_tone": 0.45,
+   "dents": 1.4,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "brocade": "flame",
+   "brocade_size": 0.17,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    1.0,
+    0.5,
+    0.18
+   ],
+   "hem": [
+    "flame",
+    0.98,
+    0.49,
+    0.18
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "tongue",
+    0.055,
+    0.06
+   ]
+  }
+ },
+ "eclipse_t": {
+  "all": {
+   "inlay": [
+    0.95,
+    0.66,
+    0.24
+   ],
+   "inlay_light": 0.25,
+   "lift": 1.7,
+   "gloss": 0.1,
+   "etch": "scroll",
+   "etch_size": 0.15,
+   "brocade": "sun",
+   "brocade_size": 0.16,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.62,
+    0.46,
+    0.24
+   ],
+   "etch_tone": 0.4,
+   "etch_gold": 0.85,
+   "tool": "sun",
+   "hem": [
+    "sun",
+    0.61,
+    0.45,
+    0.24
+   ],
+   "clean": [
+    "void"
+   ]
+  }
+ },
+ "kintsugi_t": {
+  "all": {
+   "inlay": [
+    0.98,
+    0.76,
+    0.32
+   ],
+   "inlay_light": 0.15,
+   "lift": 1.1,
+   "brocade": "scroll",
+   "brocade_size": 0.16,
+   "brocade_power": 0.26,
+   "brocade_colour": [
+    0.94,
+    0.78,
+    0.42
+   ],
+   "hem": [
+    "scroll",
+    0.92,
+    0.76,
+    0.41
+   ],
+   "glaze": [
+    "scroll",
+    0.175,
+    0.1,
+    0.22,
+    0.62
+   ]
+  },
+  "feet": {
+   "hide": [
+    0.05,
+    0.07,
+    0.15
+   ]
+  }
+ },
+ "regent_t": {
+  "all": {
+   "inlay": [
+    0.22,
+    0.74,
+    0.7
+   ],
+   "inlay_light": 0.1,
+   "lift": 1.15,
+   "etch": "wave",
+   "etch_size": 0.15,
+   "etch_tone": 0.45,
+   "tool": "wave",
+   "tool_size": 0.11,
+   "brocade": "wave",
+   "brocade_size": 0.17,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.86,
+    0.76,
+    0.44
+   ],
+   "hem": [
+    "wave",
+    0.84,
+    0.74,
+    0.43
+   ]
+  }
+ },
+ "lanternjaw_t": {
+  "all": {
+   "tool": "wave",
+   "tool_size": 0.11,
+   "brocade": "wave",
+   "brocade_size": 0.16,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.44,
+    0.84,
+    0.78
+   ],
+   "hem": [
+    "wave",
+    0.43,
+    0.82,
+    0.76
+   ]
+  }
+ },
+ "stormcrown_t": {
+  "all": {
+   "inlay": [
+    0.62,
+    0.78,
+    1.0
+   ],
+   "inlay_light": 0.35,
+   "lift": 1.2,
+   "etch": "wave",
+   "etch_size": 0.14,
+   "etch_tone": 0.45,
+   "tool": "chevron",
+   "border_from": 0.052,
+   "brocade": "wave",
+   "brocade_size": 0.17,
+   "brocade_power": 0.26,
+   "brocade_colour": [
+    0.66,
+    0.78,
+    0.98
+   ],
+   "hem": [
+    "wave",
+    0.65,
+    0.76,
+    0.96
+   ]
+  },
+  "feet": {
+   "hide": [
+    0.05,
+    0.075,
+    0.16
+   ]
+  }
+ },
+ "springjaw_t": {
+  "all": {
+   "inlay": [
+    0.95,
+    0.36,
+    0.08
+   ],
+   "inlay_light": 0.2,
+   "lift": 1.25,
+   "etch": "chevron",
+   "etch_size": 0.11,
+   "etch_tone": 0.35,
+   "dents": 1.7,
+   "wear": 1.5,
+   "dirt": 1.2,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "brocade": null,
+   "hem": [
+    "chevron",
+    0.93,
+    0.35,
+    0.08
+   ]
+  }
+ },
+ "moonjelly_t": {
+  "all": {
+   "inlay": [
+    0.9,
+    0.62,
+    0.95
+   ],
+   "inlay_light": 0.2,
+   "tool": "wave",
+   "brocade": "eye",
+   "brocade_size": 0.15,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.84,
+    0.66,
+    0.98
+   ],
+   "hem": [
+    "eye",
+    0.82,
+    0.65,
+    0.96
+   ]
+  }
+ },
+ "glasswing_h3": {
+  "all": {
+   "inlay": [
+    0.9,
+    0.78,
+    0.36
+   ],
+   "lift": 1.15,
+   "etch": "fern",
+   "etch_size": 0.09,
+   "etch_tone": 0.4,
+   "tool": "plume",
+   "tool_size": 0.11,
+   "brocade": "fern",
+   "brocade_size": 0.15,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.7,
+    0.84,
+    0.42
+   ],
+   "hem": [
+    "fern",
+    0.69,
+    0.82,
+    0.41
+   ]
+  }
+ },
+ "nightglass_h3": {
+  "all": {
+   "inlay": [
+    0.62,
+    0.34,
+    1.0
+   ],
+   "inlay_light": 0.35,
+   "lift": 1.3,
+   "etch": "scroll",
+   "etch_size": 0.12,
+   "etch_tone": 0.4,
+   "tool": "chevron",
+   "tool_size": 0.1,
+   "brocade": "eye",
+   "brocade_size": 0.13,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.66,
+    0.44,
+    0.96
+   ],
+   "hem": [
+    "eye",
+    0.62,
+    0.4,
+    0.95
+   ]
+  }
+ },
+ "silverhart_h3": {
+  "all": {
+   "inlay": [
+    0.16,
+    0.36,
+    0.26
+   ],
+   "lift": 1.05,
+   "etch": "fern",
+   "etch_size": 0.085,
+   "etch_tone": 0.45,
+   "tool": "knot",
+   "tool_size": 0.11,
+   "brocade": "fern",
+   "brocade_size": 0.17,
+   "brocade_power": 0.18,
+   "brocade_colour": [
+    0.66,
+    0.82,
+    0.7
+   ],
+   "hem": [
+    "fern",
+    0.65,
+    0.8,
+    0.69
+   ]
+  }
+ },
+ "sunlily_t": {
+  "all": {
+   "inlay": [
+    0.98,
+    0.8,
+    0.4
+   ],
+   "lift": 1.1,
+   "etch": "fern",
+   "etch_size": 0.12,
+   "etch_tone": 0.4,
+   "tool": "fern",
+   "brocade": "sun",
+   "brocade_size": 0.14,
+   "brocade_power": 0.75,
+   "brocade_colour": [
+    0.8,
+    0.5,
+    0.12
+   ],
+   "hem": [
+    "sun",
+    0.86,
+    0.56,
+    0.14
+   ],
+   "brocade_true": 1
+  },
+  "feet": {
+   "hide": [
+    0.42,
+    0.27,
+    0.13
+   ]
+  }
+ },
+ "viper_t": {
+  "all": {
+   "inlay": [
+    0.92,
+    0.74,
+    0.24
+   ],
+   "lift": 1.15,
+   "etch": "scroll",
+   "etch_size": 0.11,
+   "etch_tone": 0.4,
+   "tool": "scroll",
+   "tool_size": 0.12,
+   "brocade": "scroll",
+   "brocade_size": 0.15,
+   "brocade_power": 0.18,
+   "brocade_colour": [
+    0.66,
+    0.8,
+    0.34
+   ],
+   "hem": [
+    "scroll",
+    0.65,
+    0.78,
+    0.33
+   ]
+  },
+  "feet": {
+   "hide": [
+    0.055,
+    0.085,
+    0.03
+   ]
+  }
+ },
+ "glasswing_t": {
+  "all": {
+   "inlay": [
+    0.9,
+    0.78,
+    0.36
+   ],
+   "lift": 1.15,
+   "etch": "fern",
+   "etch_size": 0.12,
+   "etch_tone": 0.4,
+   "tool": "plume",
+   "tool_size": 0.11,
+   "brocade": "fern",
+   "brocade_size": 0.15,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.7,
+    0.84,
+    0.42
+   ],
+   "hem": [
+    "fern",
+    0.69,
+    0.82,
+    0.41
+   ]
+  },
+  "feet": {
+   "hide": [
+    0.035,
+    0.095,
+    0.065
+   ]
+  }
+ },
+ "silverhart_t": {
+  "all": {
+   "inlay": [
+    0.16,
+    0.36,
+    0.26
+   ],
+   "lift": 1.15,
+   "etch": "fern",
+   "etch_size": 0.12,
+   "etch_tone": 0.45,
+   "tool": "knot",
+   "tool_size": 0.11,
+   "brocade": "fern",
+   "brocade_size": 0.17,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.66,
+    0.82,
+    0.7
+   ],
+   "hem": [
+    "fern",
+    0.65,
+    0.8,
+    0.69
+   ]
+  },
+  "feet": {
+   "hide": [
+    0.07,
+    0.1,
+    0.085
+   ]
+  }
+ },
+ "fenstalker_t": {
+  "all": {
+   "tool": "wave",
+   "tool_size": 0.11,
+   "brocade": "wave",
+   "brocade_size": 0.17,
+   "brocade_power": 0.22,
+   "brocade_colour": [
+    0.42,
+    0.74,
+    0.82
+   ],
+   "hem": [
+    "wave",
+    0.41,
+    0.73,
+    0.8
+   ]
+  },
+  "feet": {
+   "hide": [
+    0.05,
+    0.095,
+    0.12
+   ]
+  }
+ },
+ "emberforged_t": {
+  "all": {
+   "inlay": [
+    1.0,
+    0.42,
+    0.08
+   ],
+   "inlay_light": 0.55,
+   "lift": 1.5,
+   "etch": "flame",
+   "etch_size": 0.15,
+   "etch_tone": 0.45,
+   "dents": 1.4,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "brocade": "flame",
+   "brocade_size": 0.17,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    1.0,
+    0.5,
+    0.18
+   ],
+   "hem": [
+    "flame",
+    0.98,
+    0.49,
+    0.18
+   ]
+  }
+ },
+ "glacierheart_t": {
+  "all": {
+   "inlay": [
+    0.62,
+    0.86,
+    1.0
+   ],
+   "inlay_light": 0.25,
+   "lift": 1.5,
+   "etch": "snow",
+   "etch_size": 0.125,
+   "etch_tone": 0.85,
+   "brocade": "snow",
+   "brocade_size": 0.13,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.55,
+    0.75,
+    0.92
+   ],
+   "tool": "knot",
+   "hem": [
+    "snow",
+    0.54,
+    0.73,
+    0.9
+   ],
+   "etch_gold": 0.55
+  }
+ },
+ "nightglass_t": {
+  "all": {
+   "inlay": [
+    0.62,
+    0.34,
+    1.0
+   ],
+   "inlay_light": 0.35,
+   "lift": 1.3,
+   "etch": "scroll",
+   "etch_size": 0.12,
+   "etch_tone": 0.4,
+   "tool": "chevron",
+   "tool_size": 0.1,
+   "brocade": "eye",
+   "brocade_size": 0.13,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.66,
+    0.44,
+    0.96
+   ],
+   "hem": [
+    "eye",
+    0.62,
+    0.4,
+    0.95
+   ]
+  }
+ },
+ "lapis_g": {
+  "all": {
+   "inlay": [
+    0.96,
+    0.78,
+    0.38
+   ],
+   "inlay_light": 0.15,
+   "lift": 1.2,
+   "etch": "star",
+   "etch_size": 0.12,
+   "etch_tone": 0.5,
+   "tool": "star",
+   "brocade": "star",
+   "brocade_size": 0.15,
+   "brocade_power": 0.3,
+   "brocade_colour": [
+    0.92,
+    0.76,
+    0.4
+   ],
+   "hem": [
+    "star",
+    0.9,
+    0.74,
+    0.39
+   ]
+  },
+  "hands": {}
+ },
+ "silverhart_g": {
+  "all": {
+   "inlay": [
+    0.16,
+    0.36,
+    0.26
+   ],
+   "lift": 1.15,
+   "etch": "fern",
+   "etch_size": 0.12,
+   "etch_tone": 0.45,
+   "tool": "knot",
+   "tool_size": 0.11,
+   "brocade": "fern",
+   "brocade_size": 0.17,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.66,
+    0.82,
+    0.7
+   ],
+   "hem": [
+    "fern",
+    0.65,
+    0.8,
+    0.69
+   ]
+  },
+  "hands": {}
+ },
+ "moonjelly_g": {
+  "all": {
+   "inlay": [
+    0.9,
+    0.62,
+    0.95
+   ],
+   "inlay_light": 0.2,
+   "tool": "wave",
+   "brocade": "eye",
+   "brocade_size": 0.15,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.84,
+    0.66,
+    0.98
+   ],
+   "hem": [
+    "eye",
+    0.82,
+    0.65,
+    0.96
+   ]
+  },
+  "hands": {}
+ },
+ "aurora_g": {
+  "all": {
+   "inlay": [
+    0.55,
+    0.95,
+    0.9
+   ],
+   "inlay_light": 0.3,
+   "lift": 1.2,
+   "tool": "snow",
+   "tool_size": 0.11,
+   "brocade": "snow",
+   "brocade_size": 0.14,
+   "brocade_power": 0.3,
+   "brocade_colour": [
+    0.8,
+    0.95,
+    1.0
+   ],
+   "hem": [
+    "snow",
+    0.78,
+    0.93,
+    0.98
+   ]
+  },
+  "hands": {}
+ },
+ "greenwood_g": {
+  "all": {
+   "tool": "fern",
+   "tool_size": 0.11
+  },
+  "hands": {}
+ },
+ "nightglass_g": {
+  "all": {
+   "inlay": [
+    0.62,
+    0.34,
+    1.0
+   ],
+   "inlay_light": 0.35,
+   "lift": 1.3,
+   "etch": "scroll",
+   "etch_size": 0.12,
+   "etch_tone": 0.4,
+   "tool": "chevron",
+   "tool_size": 0.1,
+   "brocade": "eye",
+   "brocade_size": 0.13,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.66,
+    0.44,
+    0.96
+   ],
+   "hem": [
+    "eye",
+    0.62,
+    0.4,
+    0.95
+   ]
+  },
+  "hands": {}
+ },
+ "mothoracle_g": {
+  "all": {
+   "tool": "eye",
+   "tool_size": 0.1,
+   "brocade": "eye",
+   "brocade_size": 0.12,
+   "brocade_power": 0.16,
+   "brocade_colour": [
+    0.8,
+    0.86,
+    0.62
+   ],
+   "hem": [
+    "eye",
+    0.78,
+    0.84,
+    0.61
+   ]
+  },
+  "hands": {}
+ },
+ "sunlily_g": {
+  "all": {
+   "inlay": [
+    0.98,
+    0.8,
+    0.4
+   ],
+   "lift": 1.1,
+   "etch": "fern",
+   "etch_size": 0.12,
+   "etch_tone": 0.4,
+   "tool": "fern",
+   "brocade": "sun",
+   "brocade_size": 0.14,
+   "brocade_power": 0.75,
+   "brocade_colour": [
+    0.8,
+    0.5,
+    0.12
+   ],
+   "hem": [
+    "sun",
+    0.86,
+    0.56,
+    0.14
+   ],
+   "brocade_true": 1
+  },
+  "hands": {}
+ },
+ "fenstalker_g": {
+  "all": {
+   "tool": "wave",
+   "tool_size": 0.11,
+   "brocade": "wave",
+   "brocade_size": 0.17,
+   "brocade_power": 0.22,
+   "brocade_colour": [
+    0.42,
+    0.74,
+    0.82
+   ],
+   "hem": [
+    "wave",
+    0.41,
+    0.73,
+    0.8
+   ]
+  },
+  "hands": {}
+ },
+ "amberback_t": {
+  "all": {
+   "inlay": [
+    1.0,
+    0.62,
+    0.16
+   ],
+   "inlay_light": 0.3,
+   "lift": 1.15,
+   "etch": "comb",
+   "etch_size": 0.1,
+   "etch_tone": 0.45,
+   "tool": "comb",
+   "tool_size": 0.09,
+   "brocade": "comb",
+   "brocade_size": 0.12,
+   "brocade_power": 0.18,
+   "brocade_colour": [
+    0.9,
+    0.66,
+    0.3
+   ],
+   "hem": [
+    "comb",
+    0.88,
+    0.65,
+    0.29
+   ]
+  }
+ },
+ "stonecoil_t": {
+  "all": {
+   "inlay": [
+    0.24,
+    0.66,
+    0.52
+   ],
+   "inlay_light": 0.05,
+   "lift": 1.2,
+   "etch": "spiral",
+   "etch_size": 0.13,
+   "etch_tone": 0.45,
+   "tool": "spiral",
+   "brocade": "spiral",
+   "brocade_size": 0.14,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.88,
+    0.64,
+    0.36
+   ],
+   "hem": [
+    "spiral",
+    0.86,
+    0.63,
+    0.35
+   ],
+   "etch_gold": 0.6
+  }
+ },
+ "tuskreaver_t": {
+  "all": {
+   "inlay": [
+    0.1,
+    0.06,
+    0.05
+   ],
+   "lift": 1.15,
+   "etch": "knot",
+   "etch_size": 0.12,
+   "etch_tone": 0.45,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "dents": 1.5,
+   "wear": 1.3,
+   "brocade": "chevron",
+   "brocade_size": 0.13,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.8,
+    0.48,
+    0.3
+   ],
+   "hem": [
+    "chevron",
+    0.78,
+    0.47,
+    0.29
+   ]
+  }
+ },
+ "aurora_t": {
+  "all": {
+   "inlay": [
+    0.55,
+    0.95,
+    0.9
+   ],
+   "inlay_light": 0.3,
+   "lift": 1.2,
+   "tool": "snow",
+   "tool_size": 0.11,
+   "brocade": "snow",
+   "brocade_size": 0.14,
+   "brocade_power": 0.3,
+   "brocade_colour": [
+    0.8,
+    0.95,
+    1.0
+   ],
+   "hem": [
+    "snow",
+    0.78,
+    0.93,
+    0.98
+   ]
+  }
+ },
+ "lapis_t": {
+  "all": {
+   "inlay": [
+    0.96,
+    0.78,
+    0.38
+   ],
+   "inlay_light": 0.15,
+   "lift": 1.2,
+   "etch": "star",
+   "etch_size": 0.12,
+   "etch_tone": 0.5,
+   "tool": "star",
+   "brocade": "star",
+   "brocade_size": 0.15,
+   "brocade_power": 0.3,
+   "brocade_colour": [
+    0.92,
+    0.76,
+    0.4
+   ],
+   "hem": [
+    "star",
+    0.9,
+    0.74,
+    0.39
+   ]
+  }
+ },
+ "dunesting_t": {
+  "all": {
+   "inlay": [
+    1.0,
+    0.74,
+    0.34
+   ],
+   "inlay_light": 0.15,
+   "lift": 1.2,
+   "etch": "chevron",
+   "etch_size": 0.1,
+   "etch_tone": 0.4,
+   "tool": "chevron",
+   "tool_size": 0.1,
+   "brocade": "sun",
+   "brocade_size": 0.15,
+   "brocade_power": 0.22,
+   "brocade_colour": [
+    0.98,
+    0.8,
+    0.46
+   ],
+   "hem": [
+    "sun",
+    0.96,
+    0.78,
+    0.45
+   ]
+  }
+ },
+ "dunewalker_t": {
+  "all": {
+   "inlay": [
+    0.2,
+    0.52,
+    0.5
+   ],
+   "lift": 1.15,
+   "etch": "chevron",
+   "etch_size": 0.11,
+   "etch_tone": 0.45,
+   "tool": "plume",
+   "tool_size": 0.12,
+   "brocade": "chevron",
+   "brocade_size": 0.15,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.94,
+    0.78,
+    0.5
+   ],
+   "hem": [
+    "chevron",
+    0.92,
+    0.76,
+    0.49
+   ]
+  }
+ },
+ "mothoracle_t": {
+  "all": {
+   "tool": "eye",
+   "tool_size": 0.1,
+   "brocade": "eye",
+   "brocade_size": 0.12,
+   "brocade_power": 0.16,
+   "brocade_colour": [
+    0.8,
+    0.86,
+    0.62
+   ],
+   "hem": [
+    "eye",
+    0.78,
+    0.84,
+    0.61
+   ]
+  }
+ },
+ "sporecap_g": {
+  "all": {
+   "stitch": 0
+  },
+  "hands": {}
+ },
+ "eclipse_g": {
+  "all": {
+   "inlay": [
+    0.95,
+    0.66,
+    0.24
+   ],
+   "inlay_light": 0.25,
+   "lift": 1.7,
+   "gloss": 0.1,
+   "etch": "scroll",
+   "etch_size": 0.15,
+   "brocade": "sun",
+   "brocade_size": 0.16,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.62,
+    0.46,
+    0.24
+   ],
+   "etch_tone": 0.4,
+   "etch_gold": 0.85,
+   "tool": "sun",
+   "hem": [
+    "sun",
+    0.61,
+    0.45,
+    0.24
+   ],
+   "clean": [
+    "void"
+   ]
+  },
+  "hands": {
+   "etch_not": [
+    [
+     -0.553,
+     0.984,
+     0.07
+    ],
+    [
+     0.553,
+     0.984,
+     0.07
+    ]
+   ],
+   "border_from": 0.0195
+  }
+ },
+ "glacierheart_g": {
+  "all": {
+   "inlay": [
+    0.62,
+    0.86,
+    1.0
+   ],
+   "inlay_light": 0.25,
+   "lift": 1.5,
+   "etch": "snow",
+   "etch_size": 0.125,
+   "etch_tone": 0.85,
+   "brocade": "snow",
+   "brocade_size": 0.13,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.55,
+    0.75,
+    0.92
+   ],
+   "tool": "knot",
+   "hem": [
+    "snow",
+    0.54,
+    0.73,
+    0.9
+   ],
+   "etch_gold": 0.55
+  },
+  "hands": {
+   "etch_not": [
+    [
+     -0.553,
+     0.984,
+     0.07
+    ],
+    [
+     0.553,
+     0.984,
+     0.07
+    ]
+   ],
+   "border_from": 0.0195
+  }
+ },
+ "emberforged_g": {
+  "all": {
+   "inlay": [
+    1.0,
+    0.42,
+    0.08
+   ],
+   "inlay_light": 0.55,
+   "lift": 1.5,
+   "etch": "flame",
+   "etch_size": 0.15,
+   "etch_tone": 0.45,
+   "dents": 1.4,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "brocade": "flame",
+   "brocade_size": 0.17,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    1.0,
+    0.5,
+    0.18
+   ],
+   "hem": [
+    "flame",
+    0.98,
+    0.49,
+    0.18
+   ]
+  },
+  "hands": {
+   "etch_not": [
+    [
+     -0.553,
+     0.984,
+     0.07
+    ],
+    [
+     0.553,
+     0.984,
+     0.07
+    ]
+   ],
+   "border_from": 0.0195
+  }
+ },
+ "amberback_g": {
+  "all": {
+   "inlay": [
+    1.0,
+    0.62,
+    0.16
+   ],
+   "inlay_light": 0.3,
+   "lift": 1.15,
+   "etch": "comb",
+   "etch_size": 0.1,
+   "etch_tone": 0.45,
+   "tool": "comb",
+   "tool_size": 0.09,
+   "brocade": "comb",
+   "brocade_size": 0.12,
+   "brocade_power": 0.18,
+   "brocade_colour": [
+    0.9,
+    0.66,
+    0.3
+   ],
+   "hem": [
+    "comb",
+    0.88,
+    0.65,
+    0.29
+   ]
+  },
+  "hands": {
+   "etch_not": [
+    [
+     -0.553,
+     0.984,
+     0.07
+    ],
+    [
+     0.553,
+     0.984,
+     0.07
+    ]
+   ],
+   "border_from": 0.016
+  }
+ },
+ "dunesting_g": {
+  "all": {
+   "inlay": [
+    1.0,
+    0.74,
+    0.34
+   ],
+   "inlay_light": 0.15,
+   "lift": 1.2,
+   "etch": "chevron",
+   "etch_size": 0.1,
+   "etch_tone": 0.4,
+   "tool": "chevron",
+   "tool_size": 0.1,
+   "brocade": "sun",
+   "brocade_size": 0.15,
+   "brocade_power": 0.22,
+   "brocade_colour": [
+    0.98,
+    0.8,
+    0.46
+   ],
+   "hem": [
+    "sun",
+    0.96,
+    0.78,
+    0.45
+   ]
+  },
+  "hands": {
+   "etch_not": [
+    [
+     -0.553,
+     0.984,
+     0.07
+    ],
+    [
+     0.553,
+     0.984,
+     0.07
+    ]
+   ],
+   "border_from": 0.0195
+  }
+ },
+ "kintsugi_g": {
+  "all": {
+   "inlay": [
+    0.98,
+    0.76,
+    0.32
+   ],
+   "inlay_light": 0.15,
+   "lift": 1.1,
+   "brocade": "scroll",
+   "brocade_size": 0.16,
+   "brocade_power": 0.26,
+   "brocade_colour": [
+    0.94,
+    0.78,
+    0.42
+   ],
+   "hem": [
+    "scroll",
+    0.92,
+    0.76,
+    0.41
+   ],
+   "glaze": [
+    "scroll",
+    0.175,
+    0.1,
+    0.22,
+    0.62
+   ]
+  },
+  "hands": {
+   "etch_not": [
+    [
+     -0.553,
+     0.984,
+     0.07
+    ],
+    [
+     0.553,
+     0.984,
+     0.07
+    ]
+   ],
+   "border_from": 0.03
+  }
+ },
+ "lanternjaw_g": {
+  "all": {
+   "tool": "wave",
+   "tool_size": 0.11,
+   "brocade": "wave",
+   "brocade_size": 0.16,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.44,
+    0.84,
+    0.78
+   ],
+   "hem": [
+    "wave",
+    0.43,
+    0.82,
+    0.76
+   ]
+  },
+  "hands": {}
+ },
+ "emberforged_glow_t": {
+  "all": {
+   "inlay": [
+    1.0,
+    0.42,
+    0.08
+   ],
+   "inlay_light": 0.55,
+   "lift": 1.5,
+   "etch": "flame",
+   "etch_size": 0.15,
+   "etch_tone": 0.45,
+   "dents": 1.4,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "brocade": "flame",
+   "brocade_size": 0.17,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    1.0,
+    0.5,
+    0.18
+   ],
+   "hem": [
+    "flame",
+    0.98,
+    0.49,
+    0.18
+   ]
+  }
+ },
+ "glasswing_g": {
+  "all": {
+   "inlay": [
+    0.9,
+    0.78,
+    0.36
+   ],
+   "lift": 1.15,
+   "etch": "fern",
+   "etch_size": 0.12,
+   "etch_tone": 0.4,
+   "tool": "plume",
+   "tool_size": 0.11,
+   "brocade": "fern",
+   "brocade_size": 0.15,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.7,
+    0.84,
+    0.42
+   ],
+   "hem": [
+    "fern",
+    0.69,
+    0.82,
+    0.41
+   ]
+  },
+  "hands": {
+   "etch_not": [
+    [
+     -0.553,
+     0.984,
+     0.07
+    ],
+    [
+     0.553,
+     0.984,
+     0.07
+    ]
+   ],
+   "border_from": 0.0195
+  }
+ },
+ "stormcrown_g": {
+  "all": {
+   "inlay": [
+    0.62,
+    0.78,
+    1.0
+   ],
+   "inlay_light": 0.35,
+   "lift": 1.2,
+   "etch": "wave",
+   "etch_size": 0.14,
+   "etch_tone": 0.45,
+   "tool": "chevron",
+   "border_from": 0.052,
+   "brocade": "wave",
+   "brocade_size": 0.17,
+   "brocade_power": 0.26,
+   "brocade_colour": [
+    0.66,
+    0.78,
+    0.98
+   ],
+   "hem": [
+    "wave",
+    0.65,
+    0.76,
+    0.96
+   ]
+  },
+  "hands": {
+   "etch_not": [
+    [
+     -0.553,
+     0.984,
+     0.07
+    ],
+    [
+     0.553,
+     0.984,
+     0.07
+    ]
+   ],
+   "border_from": 0.0195
+  }
+ },
+ "viper_c": {
+  "all": {
+   "inlay": [
+    0.92,
+    0.74,
+    0.24
+   ],
+   "lift": 1.15,
+   "etch": "scroll",
+   "etch_size": 0.11,
+   "etch_tone": 0.4,
+   "tool": "scroll",
+   "tool_size": 0.12,
+   "brocade": "scroll",
+   "brocade_size": 0.15,
+   "brocade_power": 0.18,
+   "brocade_colour": [
+    0.66,
+    0.8,
+    0.34
+   ],
+   "hem": [
+    "scroll",
+    0.65,
+    0.78,
+    0.33
+   ]
+  },
+  "feet": {
+   "hide": [
+    0.055,
+    0.085,
+    0.03
+   ]
+  }
+ },
+ "lanternjaw_c": {
+  "all": {
+   "tool": "wave",
+   "tool_size": 0.11,
+   "brocade": "wave",
+   "brocade_size": 0.16,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.44,
+    0.84,
+    0.78
+   ],
+   "hem": [
+    "wave",
+    0.43,
+    0.82,
+    0.76
+   ]
+  }
+ },
+ "springjaw_c": {
+  "all": {
+   "inlay": [
+    0.95,
+    0.36,
+    0.08
+   ],
+   "inlay_light": 0.2,
+   "lift": 1.25,
+   "etch": "chevron",
+   "etch_size": 0.11,
+   "etch_tone": 0.35,
+   "dents": 1.7,
+   "wear": 1.5,
+   "dirt": 1.2,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "brocade": null,
+   "hem": [
+    "chevron",
+    0.93,
+    0.35,
+    0.08
+   ]
+  }
+ },
+ "dunesting_c": {
+  "all": {
+   "inlay": [
+    1.0,
+    0.74,
+    0.34
+   ],
+   "inlay_light": 0.15,
+   "lift": 1.2,
+   "etch": "chevron",
+   "etch_size": 0.1,
+   "etch_tone": 0.4,
+   "tool": "chevron",
+   "tool_size": 0.1,
+   "brocade": "sun",
+   "brocade_size": 0.15,
+   "brocade_power": 0.22,
+   "brocade_colour": [
+    0.98,
+    0.8,
+    0.46
+   ],
+   "hem": [
+    "sun",
+    0.96,
+    0.78,
+    0.45
+   ]
+  }
+ },
+ "amberback_c": {
+  "all": {
+   "inlay": [
+    1.0,
+    0.62,
+    0.16
+   ],
+   "inlay_light": 0.3,
+   "lift": 1.15,
+   "etch": "comb",
+   "etch_size": 0.1,
+   "etch_tone": 0.45,
+   "tool": "comb",
+   "tool_size": 0.09,
+   "brocade": "comb",
+   "brocade_size": 0.12,
+   "brocade_power": 0.18,
+   "brocade_colour": [
+    0.9,
+    0.66,
+    0.3
+   ],
+   "hem": [
+    "comb",
+    0.88,
+    0.65,
+    0.29
+   ]
+  }
+ },
+ "stonecoil_c": {
+  "all": {
+   "inlay": [
+    0.24,
+    0.66,
+    0.52
+   ],
+   "inlay_light": 0.05,
+   "lift": 1.2,
+   "etch": "spiral",
+   "etch_size": 0.13,
+   "etch_tone": 0.45,
+   "tool": "spiral",
+   "brocade": "spiral",
+   "brocade_size": 0.14,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.88,
+    0.64,
+    0.36
+   ],
+   "hem": [
+    "spiral",
+    0.86,
+    0.63,
+    0.35
+   ],
+   "etch_gold": 0.6
+  }
+ },
+ "stormcrown_c": {
+  "all": {
+   "inlay": [
+    0.62,
+    0.78,
+    1.0
+   ],
+   "inlay_light": 0.35,
+   "lift": 1.2,
+   "etch": "wave",
+   "etch_size": 0.14,
+   "etch_tone": 0.45,
+   "tool": "chevron",
+   "border_from": 0.052,
+   "brocade": "wave",
+   "brocade_size": 0.17,
+   "brocade_power": 0.26,
+   "brocade_colour": [
+    0.66,
+    0.78,
+    0.98
+   ],
+   "hem": [
+    "wave",
+    0.65,
+    0.76,
+    0.96
+   ]
+  },
+  "feet": {
+   "hide": [
+    0.05,
+    0.075,
+    0.16
+   ]
+  }
+ },
+ "regent_c": {
+  "all": {
+   "inlay": [
+    0.22,
+    0.74,
+    0.7
+   ],
+   "inlay_light": 0.1,
+   "lift": 1.15,
+   "etch": "wave",
+   "etch_size": 0.15,
+   "etch_tone": 0.45,
+   "tool": "wave",
+   "tool_size": 0.11,
+   "brocade": "wave",
+   "brocade_size": 0.17,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.86,
+    0.76,
+    0.44
+   ],
+   "hem": [
+    "wave",
+    0.84,
+    0.74,
+    0.43
+   ]
+  }
+ },
+ "glasswing_c": {
+  "all": {
+   "inlay": [
+    0.9,
+    0.78,
+    0.36
+   ],
+   "lift": 1.15,
+   "etch": "fern",
+   "etch_size": 0.12,
+   "etch_tone": 0.4,
+   "tool": "plume",
+   "tool_size": 0.11,
+   "brocade": "fern",
+   "brocade_size": 0.15,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.7,
+    0.84,
+    0.42
+   ],
+   "hem": [
+    "fern",
+    0.69,
+    0.82,
+    0.41
+   ]
+  },
+  "feet": {
+   "hide": [
+    0.035,
+    0.095,
+    0.065
+   ]
+  }
+ },
+ "nightglass_c": {
+  "all": {
+   "inlay": [
+    0.62,
+    0.34,
+    1.0
+   ],
+   "inlay_light": 0.35,
+   "lift": 1.3,
+   "etch": "scroll",
+   "etch_size": 0.12,
+   "etch_tone": 0.4,
+   "tool": "chevron",
+   "tool_size": 0.1,
+   "brocade": "eye",
+   "brocade_size": 0.13,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.66,
+    0.44,
+    0.96
+   ],
+   "hem": [
+    "eye",
+    0.62,
+    0.4,
+    0.95
+   ]
+  }
+ },
+ "fenstalker_c": {
+  "all": {
+   "tool": "wave",
+   "tool_size": 0.11,
+   "brocade": "wave",
+   "brocade_size": 0.17,
+   "brocade_power": 0.22,
+   "brocade_colour": [
+    0.42,
+    0.74,
+    0.82
+   ],
+   "hem": [
+    "wave",
+    0.41,
+    0.73,
+    0.8
+   ]
+  },
+  "feet": {
+   "hide": [
+    0.05,
+    0.095,
+    0.12
+   ]
+  }
+ },
+ "emberforged_c": {
+  "all": {
+   "inlay": [
+    1.0,
+    0.42,
+    0.08
+   ],
+   "inlay_light": 0.55,
+   "lift": 1.5,
+   "etch": "flame",
+   "etch_size": 0.15,
+   "etch_tone": 0.45,
+   "dents": 1.4,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "brocade": "flame",
+   "brocade_size": 0.17,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    1.0,
+    0.5,
+    0.18
+   ],
+   "hem": [
+    "flame",
+    0.98,
+    0.49,
+    0.18
+   ]
+  }
+ },
+ "regent_g": {
+  "all": {
+   "inlay": [
+    0.22,
+    0.74,
+    0.7
+   ],
+   "inlay_light": 0.1,
+   "lift": 1.15,
+   "etch": "wave",
+   "etch_size": 0.15,
+   "etch_tone": 0.45,
+   "tool": "wave",
+   "tool_size": 0.11,
+   "brocade": "wave",
+   "brocade_size": 0.17,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.86,
+    0.76,
+    0.44
+   ],
+   "hem": [
+    "wave",
+    0.84,
+    0.74,
+    0.43
+   ]
+  },
+  "hands": {
+   "etch_not": [
+    [
+     -0.553,
+     0.984,
+     0.07
+    ],
+    [
+     0.553,
+     0.984,
+     0.07
+    ]
+   ],
+   "border_from": 0.0195
+  }
+ },
+ "springjaw_g": {
+  "all": {
+   "inlay": [
+    0.95,
+    0.36,
+    0.08
+   ],
+   "inlay_light": 0.2,
+   "lift": 1.25,
+   "etch": "chevron",
+   "etch_size": 0.11,
+   "etch_tone": 0.35,
+   "dents": 1.7,
+   "wear": 1.5,
+   "dirt": 1.2,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "brocade": null,
+   "hem": [
+    "chevron",
+    0.93,
+    0.35,
+    0.08
+   ]
+  },
+  "hands": {
+   "etch_not": [
+    [
+     -0.553,
+     0.984,
+     0.07
+    ],
+    [
+     0.553,
+     0.984,
+     0.07
+    ]
+   ],
+   "border_from": 0.0195
+  }
+ },
+ "stonecoil_g": {
+  "all": {
+   "inlay": [
+    0.24,
+    0.66,
+    0.52
+   ],
+   "inlay_light": 0.05,
+   "lift": 1.2,
+   "etch": "spiral",
+   "etch_size": 0.13,
+   "etch_tone": 0.45,
+   "tool": "spiral",
+   "brocade": "spiral",
+   "brocade_size": 0.14,
+   "brocade_power": 0.24,
+   "brocade_colour": [
+    0.88,
+    0.64,
+    0.36
+   ],
+   "hem": [
+    "spiral",
+    0.86,
+    0.63,
+    0.35
+   ],
+   "etch_gold": 0.6
+  },
+  "hands": {
+   "etch_not": [
+    [
+     -0.553,
+     0.984,
+     0.07
+    ],
+    [
+     0.553,
+     0.984,
+     0.07
+    ]
+   ],
+   "border_from": 0.0195
+  }
+ },
+ "tuskreaver_g": {
+  "all": {
+   "inlay": [
+    0.1,
+    0.06,
+    0.05
+   ],
+   "lift": 1.15,
+   "etch": "knot",
+   "etch_size": 0.12,
+   "etch_tone": 0.45,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "dents": 1.5,
+   "wear": 1.3,
+   "brocade": "chevron",
+   "brocade_size": 0.13,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.8,
+    0.48,
+    0.3
+   ],
+   "hem": [
+    "chevron",
+    0.78,
+    0.47,
+    0.29
+   ]
+  },
+  "hands": {
+   "etch_not": [
+    [
+     -0.553,
+     0.984,
+     0.07
+    ],
+    [
+     0.553,
+     0.984,
+     0.07
+    ]
+   ],
+   "border_from": 0.0195
+  }
+ },
+ "dunewalker_g": {
+  "all": {
+   "inlay": [
+    0.2,
+    0.52,
+    0.5
+   ],
+   "lift": 1.15,
+   "etch": "chevron",
+   "etch_size": 0.11,
+   "etch_tone": 0.45,
+   "tool": "plume",
+   "tool_size": 0.12,
+   "brocade": "chevron",
+   "brocade_size": 0.15,
+   "brocade_power": 0.2,
+   "brocade_colour": [
+    0.94,
+    0.78,
+    0.5
+   ],
+   "hem": [
+    "chevron",
+    0.92,
+    0.76,
+    0.49
+   ]
+  },
+  "hands": {
+   "etch_not": [
+    [
+     -0.553,
+     0.984,
+     0.07
+    ],
+    [
+     0.553,
+     0.984,
+     0.07
+    ]
+   ],
+   "border_from": 0.0195
+  }
+ },
+ "noon_lion_g": {
+  "all": {
+   "inlay": [
+    0.95,
+    0.7,
+    0.28
+   ],
+   "etch": "scroll",
+   "etch_size": 0.1,
+   "etch_tone": 0.45,
+   "etch_gold": 0.75
+  },
+  "hands": {
+   "etch_not": [
+    [
+     -0.553,
+     0.984,
+     0.07
+    ],
+    [
+     0.553,
+     0.984,
+     0.07
+    ]
+   ],
+   "border_from": 0.0195
+  }
+ },
+ "viper_g": {
+  "all": {
+   "inlay": [
+    0.92,
+    0.74,
+    0.24
+   ],
+   "lift": 1.15,
+   "etch": "scroll",
+   "etch_size": 0.11,
+   "etch_tone": 0.4,
+   "tool": "scroll",
+   "tool_size": 0.12,
+   "brocade": "scroll",
+   "brocade_size": 0.15,
+   "brocade_power": 0.18,
+   "brocade_colour": [
+    0.66,
+    0.8,
+    0.34
+   ],
+   "hem": [
+    "scroll",
+    0.65,
+    0.78,
+    0.33
+   ]
+  },
+  "hands": {
+   "etch_not": [
+    [
+     -0.553,
+     0.984,
+     0.07
+    ],
+    [
+     0.553,
+     0.984,
+     0.07
+    ]
+   ],
+   "border_from": 0.0195
+  }
+ },
+ "flameguard2": {
+  "all": {
+   "inlay": [
+    0.66,
+    0.42,
+    0.19
+   ],
+   "inlay_light": 0,
+   "lift": 1.35,
+   "old_metal": 0.5,
+   "dents": 2.0,
+   "gloss": -0.05,
+   "wear": 1.15,
+   "stitch": 0.6,
+   "tool": "knot",
+   "tool_size": 0.1
+  },
+  "chest": {
+   "cutout": [
+    "torn",
+    0.055,
+    0.045
+   ]
+  },
+  "helm": {
+   "old_metal": 1.0,
+   "dents": 2.6
+  },
+  "feet": {
+   "old_metal": 0.9,
+   "dents": 2.4
+  },
+  "legs": {
+   "old_metal": 0.8
+  },
+  "hands": {
+   "border_from": 0.0195
+  }
+ },
+ "harvest_l": {
+  "all": {
+   "stitch": 0,
+   "thread": 0.004,
+   "folds": 0.35,
+   "tool": null
+  }
+ },
+ "copperwarden_l": {
+  "all": {
+   "stitch": 0,
+   "thread": 0.004,
+   "folds": 0.35,
+   "tool": null
+  }
+ },
+ "noon_lion_l": {
+  "all": {
+   "stitch": 0,
+   "thread": 0.004,
+   "folds": 0.25,
+   "inlay": [
+    0.95,
+    0.7,
+    0.28
+   ],
+   "inlay_light": 0.05,
+   "etch": "scroll",
+   "etch_size": 0.11,
+   "etch_tone": 0.45,
+   "etch_gold": 0.75,
+   "lift": 1.15
+  }
+ },
+ "greenwood_l": {
+  "all": {
+   "folds": 0.35,
+   "tool": null,
+   "dirt": 0.8
+  }
+ },
+ "wolfskin_l": {
+  "all": {
+   "folds": 0.35,
+   "tool": null,
+   "fur_tone": 1.0
+  }
+ },
+ "sporecap_l": {
+  "all": {
+   "stitch": 0,
+   "thread": 0.004,
+   "folds": 0.35,
+   "dirt": 0.8
+  }
+ },
+ "steppewarden_l": {
+  "all": {
+   "stitch": 0,
+   "thread": 0.0046,
+   "folds": 0.35,
+   "tool": "sun",
+   "tool_size": 0.12
+  }
+ },
+ "oasis_l": {
+  "all": {
+   "stitch": 0,
+   "thread": 0.0036,
+   "folds": 0.35
+  }
+ },
+ "snowdrift_l": {
+  "all": {
+   "stitch": 0,
+   "thread": null,
+   "folds": 0.2,
+   "tool": "snow"
+  }
+ },
+ "lilypad_l": {
+  "all": {
+   "stitch": 0,
+   "thread": 0.0032,
+   "folds": 0.35,
+   "dirt": 0.7
+  }
+ },
+ "copperwarden_n": {
+  "hat": {
+   "engrave": 0,
+   "stitch": 0,
+   "thread": 0,
+   "folds": 0,
+   "tool": null,
+   "old_metal": 0.9,
+   "even": 0,
+   "dents": 0.5,
+   "scratches": 0.6,
+   "wear": 0.8,
+   "dirt": 0.5,
+   "lift": 1.25
+  }
+ },
+ "stormcrown_n": {
+  "all": {
+   "inlay": [
+    0.62,
+    0.78,
+    1.0
+   ],
+   "inlay_light": 0.35,
+   "lift": 1.2,
+   "etch": "wave",
+   "etch_size": 0.14,
+   "etch_tone": 0.45,
+   "tool": "chevron",
+   "border_from": 0.052,
+   "brocade": "wave",
+   "brocade_size": 0.17,
+   "brocade_power": 0.26,
+   "brocade_colour": [
+    0.66,
+    0.78,
+    0.98
+   ],
+   "hem": [
+    "wave",
+    0.65,
+    0.76,
+    0.96
+   ]
+  },
+  "chest": {
+   "cutout": [
+    "point",
+    0.08,
+    0.045
+   ]
+  }
+ },
+ "steppewarden_n": {
+  "hat": {
+   "engrave": 0,
+   "stitch": 0,
+   "thread": 0,
+   "folds": 0,
+   "tool": null,
+   "old_metal": 0.9,
+   "even": 0,
+   "dents": 0.5,
+   "scratches": 0.6,
+   "wear": 0.8,
+   "dirt": 0.5,
+   "lift": 1.25
+  }
+ },
+ "dunewalker_n": {
+  "legs": {
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.0028,
+   "tool": "plume",
+   "tool_size": 0.12,
+   "inlay": [
+    0.2,
+    0.52,
+    0.5
+   ]
+  },
+  "feet": {
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.0036,
+   "tool": "plume",
+   "tool_size": 0.1,
+   "inlay": [
+    0.2,
+    0.52,
+    0.5
+   ],
+   "etch": "chevron",
+   "etch_size": 0.09,
+   "etch_tone": 0.45
+  }
+ },
+ "sunlily_n": {
+  "legs": {
+   "stitch": 0,
+   "folds": 0.4,
+   "thread": 0.0025,
+   "inlay": [
+    0.98,
+    0.8,
+    0.4
+   ],
+   "tool": "fern"
+  },
+  "feet": {
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.0034,
+   "inlay": [
+    0.98,
+    0.8,
+    0.4
+   ],
+   "tool": "fern",
+   "tool_size": 0.1
+  }
+ },
+ "lapis_n": {
+  "legs": {
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.0025,
+   "inlay": [
+    0.96,
+    0.78,
+    0.38
+   ],
+   "tool": "star"
+  },
+  "feet": {
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.0032,
+   "inlay": [
+    0.96,
+    0.78,
+    0.38
+   ],
+   "tool": "star",
+   "tool_size": 0.11
+  }
+ },
+ "glasswing_n": {
+  "legs": {
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.0027,
+   "inlay": [
+    0.9,
+    0.78,
+    0.36
+   ],
+   "tool": "plume",
+   "tool_size": 0.11,
+   "etch": "fern",
+   "etch_size": 0.1,
+   "etch_tone": 0.4
+  },
+  "feet": {
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.0036,
+   "inlay": [
+    0.9,
+    0.78,
+    0.36
+   ],
+   "tool": "plume",
+   "tool_size": 0.1,
+   "etch": "fern",
+   "etch_size": 0.1,
+   "etch_tone": 0.4
+  }
+ },
+ "aurora_n": {
+  "legs": {
+   "inlay": [
+    0.55,
+    0.95,
+    0.9
+   ],
+   "inlay_light": 0.3,
+   "lift": 1.2,
+   "tool": "snow",
+   "tool_size": 0.11,
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.0026
+  },
+  "feet": {
+   "inlay": [
+    0.55,
+    0.95,
+    0.9
+   ],
+   "inlay_light": 0.3,
+   "lift": 1.2,
+   "tool": "snow",
+   "tool_size": 0.11,
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.003
+  }
+ },
+ "moonjelly_n": {
+  "legs": {
+   "inlay": [
+    0.9,
+    0.62,
+    0.95
+   ],
+   "inlay_light": 0.2,
+   "tool": "wave",
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.0026
+  },
+  "feet": {
+   "inlay": [
+    0.9,
+    0.62,
+    0.95
+   ],
+   "inlay_light": 0.2,
+   "tool": "wave",
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.003
+  }
+ },
+ "amberback_n": {
+  "legs": {
+   "inlay": [
+    1.0,
+    0.62,
+    0.16
+   ],
+   "inlay_light": 0.3,
+   "lift": 1.15,
+   "etch": "comb",
+   "etch_size": 0.1,
+   "etch_tone": 0.45,
+   "tool": "comb",
+   "tool_size": 0.09,
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.0026
+  },
+  "feet": {
+   "inlay": [
+    1.0,
+    0.62,
+    0.16
+   ],
+   "inlay_light": 0.3,
+   "lift": 1.15,
+   "etch": "comb",
+   "etch_size": 0.1,
+   "etch_tone": 0.45,
+   "tool": "comb",
+   "tool_size": 0.09,
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.003
+  }
+ },
+ "dunesting_n": {
+  "legs": {
+   "inlay": [
+    1.0,
+    0.74,
+    0.34
+   ],
+   "inlay_light": 0.15,
+   "lift": 1.2,
+   "etch": "chevron",
+   "etch_size": 0.1,
+   "etch_tone": 0.4,
+   "tool": "chevron",
+   "tool_size": 0.1,
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.0026
+  },
+  "feet": {
+   "inlay": [
+    1.0,
+    0.74,
+    0.34
+   ],
+   "inlay_light": 0.15,
+   "lift": 1.2,
+   "etch": "chevron",
+   "etch_size": 0.1,
+   "etch_tone": 0.4,
+   "tool": "chevron",
+   "tool_size": 0.1,
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.003
+  }
+ },
+ "emberforged_n": {
+  "legs": {
+   "inlay": [
+    1.0,
+    0.42,
+    0.08
+   ],
+   "inlay_light": 0.55,
+   "lift": 1.5,
+   "etch": "flame",
+   "etch_size": 0.15,
+   "etch_tone": 0.45,
+   "dents": 1.4,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.0026
+  },
+  "feet": {
+   "inlay": [
+    1.0,
+    0.42,
+    0.08
+   ],
+   "inlay_light": 0.55,
+   "lift": 1.5,
+   "etch": "flame",
+   "etch_size": 0.15,
+   "etch_tone": 0.45,
+   "dents": 1.4,
+   "tool": "knot",
+   "tool_size": 0.1,
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.003
+  }
+ },
+ "viper_n": {
+  "legs": {
+   "inlay": [
+    0.92,
+    0.74,
+    0.24
+   ],
+   "lift": 1.15,
+   "etch": "scroll",
+   "etch_size": 0.11,
+   "etch_tone": 0.4,
+   "tool": "scroll",
+   "tool_size": 0.12,
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.0026
+  },
+  "feet": {
+   "inlay": [
+    0.92,
+    0.74,
+    0.24
+   ],
+   "lift": 1.15,
+   "etch": "scroll",
+   "etch_size": 0.11,
+   "etch_tone": 0.4,
+   "tool": "scroll",
+   "tool_size": 0.12,
+   "stitch": 0,
+   "folds": 0.35,
+   "thread": 0.003
+  }
+ }
+}

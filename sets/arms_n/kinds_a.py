@@ -1,0 +1,3 @@
+"""Where each material lies in the first layout of the round N shields, glass and anchor (x0, y0, x1, y1); paint_a.py reads the material of a surface from it."""
+NAMES = ["ICE", "PANE", "RIMICE", "STEEL", "WOOD", "HIDE", "SHELL", "NACRE", "BRONZE", "GOLD", "TUSK", "LIGHT", "GLASS", "FLAKE", "HAFT", "CLOTH", "CORD", "CORAL", "BARN", "ROPE", "PEARL", "DARK", "IRON", "FAN", "EYE", "ELYTRA", "CHITIN", "WING", "AMBER", "PORC", "SEAM", "ROSE", "LEAF", "CAST", "HEAT", "COAL", "PETAL", "STAMEN", "CORE", "FLANGE"]
+KIND = {n: (.006 + (i % 7) / 7, .006 + (i // 7) / 7, .136 + (i % 7) / 7, .136 + (i // 7) / 7) for i, n in enumerate(NAMES)}

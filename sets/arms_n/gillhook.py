@@ -1,0 +1,23 @@
+"""Blender (headless): the Gill Hook in the chosen look, made finer: a hooked blade graved like the underside of a cap, shelves with glowing gills on its back and for a guard, crossed straps over cloth,
+a puffball, a cord with a bead. Size and grip as before. -> gillhook_n/shape/glb/knife.glb"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from first import *  # noqa
+begin_(); S.p = NS(S1=p.CORD, S2=p.TUSK, S3=p.HIDE); q = np.random.default_rng(4); yz = lambda L: np.array([(0, y, z) for y, z in L], float); n = 46
+E = curve(yz([(-.0150, .096), (-.0165, .110), (-.0225, .1185), (-.0190, .128), (-.0195, .150), (-.0200, .190), (-.0185, .240), (-.0130, .288), (-.0070, .323), (-.0020, .346), (-.0010, .357), (-.0040, .3655), (-.0110, .3705), (-.0200, .3710), (-.0302, .3650)]), n); B = curve(yz([(.0165, .096), (.0172, .110), (.0178, .122), (.0182, .134), (.0185, .160), (.0188, .200), (.0190, .245), (.0194, .290), (.0197, .325), (.0195, .350), (.0170, .368), (.0110, .3810), (.0010, .3885), (-.0130, .3850), (-.0306, .3655)]), n)
+k = np.linspace(0, 1, n); tp = ip(k, [0, .6, .85, 1], [1.08, .95, .72, .07]); blade(E, B, tp, ip(k, [0, .08, .6, .85, 1], [.18, .30, .33, .40, .5]), .80, 0 * k, 2, .0064, .035)
+for zc, L in ((.166, .0265), (.208, .0240), (.249, .0205)): o = np.array([0, 1, .42]); shelf((0, .0165, zc), o, (0, -.42, 1), L, L * .30, L * .62, int(zc * 1000), 1.72, 13, .92, .0018, under=.0021)
+shelf((0, .008, .083), (0, 1, .30), (0, -.30, 1), .0590, .0100, .0150, 1, 1.62, 17, .68, .0026, under=.0026); shelf((0, -.006, .081), (0, -1, .03), (0, .03, 1), .0560, .0095, .0145, 2, 1.62, 17, .70, .0026, under=.0026)
+collar([(.0150, .0580), (.0190, .0600), (.0200, .0640), (.0185, .0690), (.0170, .0760), (.0168, .0860), (.0150, .0930), (.0085, .0975)], (0, .001, 0), 1.16, 20, p.TUSK); a = np.linspace(0, TAU * 3, 55); rope(np.stack([.0200 * np.cos(a), .001 + .0230 * np.sin(a), .0560 + .0036 * a / TAU], -1), .0021, 6, p.CORD)
+# ---- the grip: cloth over the stalk, straps that cross
+m = np.linspace(-.066, .060, 26); ell = lambda z_: (.0172 + .0012 * np.sin(z_ * 40), .0205 + .0012 * np.sin(z_ * 40)); a = np.linspace(0, TAU, 21); rx, ry = ell(m); G = np.stack([rx[:, None] * np.cos(a), .002 + ry[:, None] * np.sin(a), np.broadcast_to(m[:, None], (26, 21))], -1); face(G, uvs(p.CLOTH, .02 + .96 * a[None] / TAU, .02 + .96 * np.linspace(0, 1, 26)[:, None]), G * [1, 1, 0], "cloth")
+for sgn, up_ in ((1, .0012), (-1, .0028)):
+    t = np.linspace(0, 1, 120); an = sgn * t * TAU * 4.5 + (0 if sgn > 0 else np.pi); zz = -.063 + .120 * t; rx, ry = ell(zz); C = np.stack([(rx + up_) * np.cos(an), .002 + (ry + up_) * np.sin(an), zz], -1); T = unit(np.gradient(C, axis=0)); o = unit(np.stack([np.cos(an) / rx, np.sin(an) / ry, 0 * an], -1)); sweep(C, np.cross(o, T), o, cham(.12, .5), np.full(120, .0058), np.full(120, .0011), p.HIDE, "strap")
+for z0 in (-.068, .054): a = np.linspace(0, TAU * 2.2, 50); C = np.stack([.0212 * np.cos(a), .002 + .0245 * np.sin(a), z0 + .0046 * a / TAU], -1); o = unit(np.stack([np.cos(a), np.sin(a), 0 * a], -1)); T = unit(np.gradient(C, axis=0)); sweep(C, np.cross(o, T), o, cham(.12, .5), np.full(50, .0040), np.full(50, .0013), p.HIDE, "band")
+nz, na = 20, 36; t = np.linspace(-np.pi / 2, np.pi / 2, nz); a = np.linspace(0, TAU, na + 1); R = .0228 * np.cos(t)[:, None] * (1 + .03 * np.cos(a[None] * 5)); G = np.stack([R * np.cos(a), .001 + R * np.sin(a), np.broadcast_to(-.0845 + .0205 * np.sin(t)[:, None], R.shape)], -1); face(G, uvs(p.TUSK, .02 + .96 * a[None] / TAU, np.linspace(.02, .98, nz)[:, None]), G - [0, .001, -.0845], "puffball")
+for i in range(22):
+    x = 1 - 2 * (i + .5) / 22; A = i * 2.39996; o = np.array([math.sqrt(1 - x * x) * math.cos(A), math.sqrt(1 - x * x) * math.sin(A), x])
+    if x < .62: lathe([(.0022, -.0006), (.0016, .0009), (0, .0019)], p.CHITIN, np.array([0, .001, -.0845]) + o * [.0226, .0226, .0203], o, 6, "wart")
+turned_([(.0060, -.1100), (.0085, -.1075), (.0085, -.1035), (.0055, -.1010)], p.HIDE, (0, .001, 0), seg=12); K = curve(np.array([(0, .001, -.1055), (.002, -.018, -.1040), (.003, -.040, -.0900), (.002, -.058, -.0640), (0, -.069, -.0400), (0, -.076, -.0230)]), 24); rope(K, .0024, 7, p.CORD); ball((0, -.0735, -.0290), .0098, p.LIGHT, (0, -.4, 1), 16, 9); [lathe([(.0046, -.0016), (.0052, 0), (.0046, .0016)], p.TUSK, (0, y, z_), (0, -.4, 1), 10, "ring") for y, z_ in ((-.0695, -.0392), (-.0775, -.0190))]
+for s in (1, -1): rope(curve(np.array([(0, -.0770, -.0200), (.002 * s, -.0810, -.0120), (.0050 * s, -.0850, -.0030)]), 7), .0017, 6, p.CORD)
+save(os.path.join(SETS, "gillhook_n", "shape"), "knife")

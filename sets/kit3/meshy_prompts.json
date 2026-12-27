@@ -1,0 +1,26 @@
+{
+ "eclipse": {
+  "shape": "A great helm for a knight of the solar eclipse: tall narrow visor with a sharp vertical ridge and two thin slanted eye slits, face plate engraved with radiating sun rays, layered neck lames, a spiked crown along the brow, and standing behind the head a large flat dark disc ringed with wavy flame shaped sun rays. Single closed fantasy helmet, realistic game armor asset, empty inside with an open neck at the bottom, no head, no body, no shoulders, no stand. Dark fantasy, finely sculpted, layered plates, crisp hard edges, engraved borders, small rivets, symmetrical.",
+  "paint": "Blackened steel plates with fine scratches and dark engraving, the ridge, the crown, all rims and the flame rays of the disc in burnished antique gold, the disc itself matte black, the eye slits glowing orange, realistic worn metal"
+ },
+ "glacierheart": {
+  "shape": "A heavy great helm of a frost knight: broad riveted face plate with a narrow horizontal eye slit, breathing holes, a raised nose ridge, thick brow plate with knotwork engraving, fur trim at the neck, a crown of large jagged faceted ice crystals growing from the top and back of the helmet, icicles along the brow. Single closed fantasy helmet, realistic game armor asset, empty inside with an open neck at the bottom, no head, no body, no shoulders, no stand. Dark fantasy, finely sculpted, layered plates, crisp hard edges, engraved borders, small rivets, symmetrical.",
+  "paint": "Dark cold blue-grey forged steel with frost in the recesses and worn bright edges, silver engraved brow, pale grey fur, crystals of translucent pale blue ice with white fractures, the eye slit glowing icy cyan"
+ },
+ "stonecoil": {
+  "shape": "A bronze war helmet of a stone ram warrior: closed corinthian face plate with narrow almond eye openings and a long nose guard, engraved cheek plates, two massive ridged ram horns curling down at the sides like fossil ammonites, a short stiff crest of upright feathers along the top, layered neck guard. Single closed fantasy helmet, realistic game armor asset, empty inside with an open neck at the bottom, no head, no body, no shoulders, no stand. Dark fantasy, finely sculpted, layered plates, crisp hard edges, engraved borders, small rivets, symmetrical.",
+  "paint": "Aged dark bronze with green patina in the recesses and polished edges, ram horns of banded stone in cream, moss green and rust red like ammonite fossils, gold rims, ivory feathers with dark tips"
+ },
+ "amberback": {
+  "shape": "A beetle knight helmet: smooth domed carapace plates like a stag beetle's shell split down the middle, closed visor with a horizontal eye slit and vertical breathing cuts, two large branching stag beetle mandibles rising from the brow as horns, round domed insect eyes of amber at the temples, segmented neck plates. Single closed fantasy helmet, realistic game armor asset, empty inside with an open neck at the bottom, no head, no body, no shoulders, no stand. Dark fantasy, finely sculpted, layered plates, crisp hard edges, engraved borders, small rivets, symmetrical.",
+  "paint": "Glossy dark chestnut brown beetle shell with reddish highlights, borders and visor frame in worn antique brass, the mandible horns dark brown to black, the round temple gems of glowing honey amber"
+ },
+ "dunesting": {
+  "shape": "A scorpion knight helmet: overlapping chitin segments over the skull like a scorpion's back, closed face plate with three small round eye lenses in a row, two small curved pincers framing the jaw, and a long segmented scorpion tail arching from the back of the head up and forward over the top, ending in a sharp curved stinger. Single closed fantasy helmet, realistic game armor asset, empty inside with an open neck at the bottom, no head, no body, no shoulders, no stand. Dark fantasy, finely sculpted, layered plates, crisp hard edges, engraved borders, small rivets, symmetrical.",
+  "paint": "Burnt orange and dark reddish brown glossy chitin with darker edges, thin antique brass rims, black stinger tip, the small round eye lenses glowing amber, sand dust in the recesses"
+ },
+ "aurora": {
+  "shape": "A priestess helmet of the northern lights: a calm silver face mask of a woman with closed eyes and thin tear lines, a smooth fitted hood of fine layered silver plates, an ornate diadem over the brow, and behind the head a tall fan shaped crown of long thin crystal rays joined like a peacock's tail. Single closed fantasy helmet, realistic game armor asset, empty inside with an open neck at the bottom, no head, no body, no shoulders, no stand. Dark fantasy, finely sculpted, layered plates, crisp hard edges, engraved borders, small rivets, symmetrical.",
+  "paint": "Bright brushed silver mask and hood with pale blue enamel in the engraving, diadem set with small ice blue gems, the fan of translucent crystal shading from turquoise through violet to pink, rays with pale glowing edges"
+ }
+}

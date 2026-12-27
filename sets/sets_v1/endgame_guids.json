@@ -1,0 +1,65 @@
+{
+ "eclipsesword": {
+  "item": "580977e3-2617-4610-b53f-a690db6b8976",
+  "name": "60c614c3-485d-4fcc-82e3-e6cde5e3a351",
+  "desc": "c766de93-c7e3-4eb2-a420-cfa6f7bf11cd",
+  "recipe": "dc85477d-4e89-485a-8976-69863433d6ab",
+  "visual": "6d05706d-7d80-4c6c-96fb-ff9a31c025b5",
+  "model": "dd609c2e-49dc-4448-9a62-903d85504a51",
+  "material": "d6585489-30f3-4402-bacb-19a290480b5e"
+ },
+ "sundial": {
+  "item": "11228e2c-4b89-4eda-8835-441e0c36d06b",
+  "name": "6142005d-8dcd-4272-8100-834648655cf1",
+  "desc": "85e5d70b-6782-49d7-a371-175c93346294",
+  "recipe": "4b2e8b1d-2b2f-416e-97e7-d58df760a9bc",
+  "visual": "522aa8a5-597c-4040-ba9b-6c181fc3872d",
+  "model": "dda1af24-d3ae-4ea7-95c2-01d4abe35c7f",
+  "material": "0eb6e75a-0cd4-4116-9a05-e18b94a64dd6"
+ },
+ "mendshield": {
+  "item": "c5bfc624-9575-4767-8e1d-3526aa216f9a",
+  "name": "db73d268-0dc7-47b1-be38-4414291a9b68",
+  "desc": "00052737-5ec2-40b2-8157-d9f2fe765ad9",
+  "recipe": "3107148a-85bb-4f75-a4a4-ee1eed75c235",
+  "visual": "1be974ff-1635-49b8-bf5a-ddd2e9446f48",
+  "model": "022a2a92-9ef0-42f0-b09a-dbbfb607f55b",
+  "material": "67c7f051-ed75-4419-b332-6a82464df884"
+ },
+ "mendmace": {
+  "item": "0ebcc42b-5cea-4cff-adb9-313ff6a3b3eb",
+  "name": "8943527c-0b61-42dd-9332-98cc0a495d66",
+  "desc": "bfa3916e-cace-4ae8-84e2-682f7bab0dc0",
+  "recipe": "fb348ed9-1854-4dec-9a56-4d448cc9f220",
+  "visual": "691c9967-9e92-407e-856c-dde2fc0100c4",
+  "model": "c174cf6e-128a-4f77-8aab-c8bb3531bba9",
+  "material": "d38f2bc5-978e-4bb7-98fe-e891841edecb"
+ },
+ "snaphatchet": {
+  "item": "28e64c82-2446-4361-8d1f-3615eb0ada31",
+  "name": "e766ac54-2d6e-4a21-9514-2cc897dcdfd2",
+  "desc": "5906059a-71f7-4757-be4e-00358b416c4e",
+  "recipe": "fea5b9be-aa20-416f-a5c8-f6263a933c6c",
+  "visual": "fe64721e-647f-45fc-a55b-af1002259d6b",
+  "model": "46f592ed-faf2-4bf4-b6de-3be914223f63",
+  "material": "eef310c5-5a5d-4f9b-8654-3c1b492cd08b"
+ },
+ "stormbow": {
+  "item": "4bd0580e-9549-4da6-ac77-824928734526",
+  "name": "e023e5d0-dfaf-45d2-9e79-9579eeabd4ef",
+  "desc": "9443f802-374f-4063-9b4b-746611ce9beb",
+  "recipe": "bd7e2c93-c95d-40c9-b661-fc3484ce1951",
+  "visual": "9de9f70a-a752-4ff9-90fd-0b92e3040a7d",
+  "model": "4ea27082-89d5-4fca-b7de-e0e60211643b",
+  "material": "081ad57d-1c8d-4ac6-8d9b-e0a49591655e"
+ },
+ "stormstaff": {
+  "item": "7ff97f1f-5320-4c61-a42d-2c76f703c0e2",
+  "name": "150927bb-665d-46de-aa76-1e5f7aaef7bd",
+  "desc": "db39242a-97f9-4c14-9a68-0085a6a2fba2",
+  "recipe": "8ca412bd-2547-44ef-aa1c-248c7d0d63ab",
+  "visual": "49a1fd57-124a-4631-a6a0-1879eb0d38f7",
+  "model": "468204fe-9be1-425e-b02e-ee542d2a03ce",
+  "material": "79e63466-27f3-4925-a04d-5102463de233"
+ }
+}
