@@ -57,7 +57,7 @@ def scan(where, b):
     for what, r in RULES:
         for m in r.finditer(b):
             if m.group().decode("utf-8", "replace") == MAIL: continue
-            secret = what not in ("e-mail address", "user folder", "absolute path")
+            secret = what not in ("user folder", "absolute path")            # an "address" can be the end of name:password@host
             say("%s:%d" % (where, b.count(b"\n", 0, m.start()) + 1), what, b"" if secret else m.group())
 
 
