@@ -11,17 +11,21 @@ import os, re, subprocess, sys
 NAME, MAIL = "matenm", "120199613+matenm@users.noreply.github.com"      # the only author and committer
 LARGEST = 1 << 20                                                       # bytes; sources are smaller
 RULES = [(what, re.compile(p.encode(), f)) for what, p, f in (
-    ("e-mail address", r"[\w.+-]+@[A-Za-z0-9][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b", 0),
+    ("e-mail address", r"(?<![\w.+-])[\w.+-]{1,64}@[A-Za-z0-9][A-Za-z0-9-]{0,62}(?:\.[A-Za-z0-9-]{1,63}){0,8}\.[A-Za-z]{2,}\b", 0),
     ("user folder", r"[A-Za-z]:[\\/]+Users[\\/]|/[A-Za-z]/Users/|(?<![\w.$}])/(?:home|Users)/[\w.-]+", re.I),
-    ("absolute path", r"(?<![A-Za-z0-9])[A-Za-z]:(?:\\{1,2}(?![nrt0\\\"' ])|/(?!/))[\w.$-]{2,}|(?:^|(?<=[\s\"'=(;:]))/[c-z]/[\w.-]{2,}", re.M),
+    ("absolute path", r"(?<![A-Za-z0-9])[A-Za-z]:(?:\\{1,2}(?![nrt0\\\"' ])|/(?!/))[\w.$-]{2,}|(?<![A-Za-z0-9])[C-Zc-z]:\\{1,2}[nrt0][\w.$-]+\\{1,2}[\w.$-]|/mnt/[a-z]/[\w.-]{2,}|(?:^|(?<=[\s\"'=(;:]))/[c-z]/[\w.-]{2,}", re.M),
+    ("Steam id", r"\b7656119\d{10}\b", 0),
+    ("home network address", r"\b(?:192\.168|10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b", 0),
+    ("AI attribution", r"^(?:co-authored-by|claude-session)\s*:|generated with \[?(?:claude|chatgpt|copilot|codex|gemini)", re.I | re.M),
     ("access token", r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|glpat-[\w-]{16,}|npm_[A-Za-z0-9]{30,}|xox[abprs]-[\w-]{10,}|sk-[\w-]{20,}|msy_\w{16,}|A[KS]IA[A-Z0-9]{16}|AIza[\w-]{30,}|eyJ[\w-]{10,}\.eyJ[\w-]{10,}\.[\w-]+)", 0),
     ("webhook address", r"discord(?:app)?\.com/api/webhooks/\d+|hooks\.slack\.com/services/\w+", re.I),
     ("password or key in a setting", r"(?:passw(?:or)?d|passphrase|secret|token|api[_-]?key)[\"']?\s*[:=]\s*(?:[\"'][^\"'\s$<{%]{6,}[\"']|(?=[A-Za-z_.-]*\d)[A-Za-z0-9_+/=-]{16,})", re.I),
-    ("password in an address", r"\b[a-z][a-z0-9+.-]*://[^\s/:@\"']+:[^\s/@\"'$<{]+@", re.I),
+    ("password in an address", r"(?<![a-z0-9+.-])[a-z][a-z0-9+.-]{0,20}://[^\s/:@\"']{1,100}:[^\s/@\"'$<{]{1,200}@", re.I),
     ("private key", r"-{5}BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY", 0),
 )]
 KINDS = re.compile(r"\.(?:kfc|kfc_resources|dat|glb|gltf|fbx|obj|blend\d*|npy|npz|bin|bc\d\w*|dds|ktx2?|exr|dll|exe|pdb|so|zip|7z|rar|gz|mp4|mov|wav|ogg|mp3|log|pem|pfx|p12|key|env|sav)$", re.I)
 ENV = {"release/sw.env"}                                                # settings of the pack, no secrets: its text is checked like any other
+GAME = re.compile(r"(?:^|/)types\.json$|\.(?:emf|snapshot)\.json$", re.I)  # exports of the game's data
 found = []
 
 
@@ -63,13 +67,15 @@ def picture(where, b):
         i = 8
         while i + 8 <= len(b):
             kind = b[i + 4:i + 8]
-            if kind in (b"tEXt", b"zTXt", b"iTXt", b"eXIf", b"tIME"): say(where + ":1", "the picture carries a %s block" % kind.decode())
+            if kind in (b"tEXt", b"zTXt", b"iTXt", b"eXIf", b"tIME", b"caBX"): say(where + ":1", "the picture carries a %s block" % kind.decode())
             i += 12 + int.from_bytes(b[i:i + 4], "big")
+            if kind == b"IEND": break
+        if i < len(b): say(where + ":1", "more data after the end of the picture")
         return True
     if b[:3] == b"\xff\xd8\xff":
         i = 2
         while i + 4 <= len(b) and b[i] == 0xFF and b[i + 1] != 0xDA:
-            if b[i + 1] in (0xE1, 0xED, 0xFE): say(where + ":1", "the picture carries a %s block" % {0xE1: "EXIF/XMP", 0xED: "IPTC", 0xFE: "comment"}[b[i + 1]])
+            if b[i + 1] in (0xE1, 0xEB, 0xED, 0xFE): say(where + ":1", "the picture carries a %s block" % {0xE1: "EXIF/XMP", 0xEB: "C2PA", 0xED: "IPTC", 0xFE: "comment"}[b[i + 1]])
             i += 2 + int.from_bytes(b[i + 2:i + 4], "big")
         return True
     return False
@@ -100,8 +106,10 @@ def file(name, b, note=""):
         if len(b) > 8 << 20: say(where + ":1", "larger than 8 MB")
         return gif(where, b)
     if KINDS.search(name) and name not in ENV: say(where + ":1", "this kind of file does not belong here"); return
-    if len(b) > LARGEST: say(where + ":1", "larger than %d KB" % (LARGEST >> 10))
-    if not picture(where, b) and b"\0" in b[:8192] and b[:2] not in (b"\xff\xfe", b"\xfe\xff"): say(where + ":1", "a binary file")
+    if GAME.search(name): say(where + ":1", "an export of the game's data"); return
+    if len(b) > LARGEST: say(where + ":1", "larger than %d KB" % (LARGEST >> 10)); return
+    if b[:4] in (b"glTF", b"DDS "): say(where + ":1", "a model or texture under another name")
+    if not picture(where, b) and b"\0" in b and b[:2] not in (b"\xff\xfe", b"\xfe\xff"): say(where + ":1", "a binary file")
     scan(where, b)
     if b[:2] in (b"\xff\xfe", b"\xfe\xff"): scan(where, b.decode("utf-16", "replace").encode())
 
