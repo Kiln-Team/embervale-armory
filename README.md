@@ -5,7 +5,7 @@
 Weapon and armour sets for Enshrouded, a mod for the [Kiln](https://github.com/frostdev-ops/kiln) loader: 35 armour sets for all six zones and the end of the game, more than 60 weapons,
 cloaks that move, skirts and charms of real cloth and chain, an Armourer who makes it all, set bonuses, and a power for every full fighting set.
 
-Version 0.24.0 is a beta and **not released yet** ([CHANGELOG.md](CHANGELOG.md)). Who made what: [CREDITS.md](CREDITS.md). Before you change something: [CONTRIBUTING.md](CONTRIBUTING.md).
+**Download:** [Embervale Armory on Nexus Mods](https://www.nexusmods.com/enshrouded/mods/584). Version 0.24.0 is a public beta ([CHANGELOG.md](CHANGELOG.md)). Who made what: [CREDITS.md](CREDITS.md). Before you change something: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The mod has two parts:
 
@@ -34,7 +34,7 @@ The folders of `sets/` keep their short names, because the scripts find each oth
 
 ## Requirements
 
-- Your own copy of Enshrouded (made with build 1326332) and Kiln (0.2.0-dev.33.30 or later; tested in the game up to 33.36)
+- Your own copy of Enshrouded (made with build 1326332) and Kiln (0.2.0-dev.33.30 or later; tested in the game up to 33.39)
 - Blender 5.2, Python 3.13 with Pillow, numpy, scipy and numba (for the scripts that Blender does not run; `pip install --target work/py numpy scipy numba` puts them where the scripts look), OpenCV for one icon
 - .NET SDK 10, LuaJIT, Git Bash on Windows (the shell scripts use `cygpath` and `mklink`)
 - EMF's model tools (`tools/models` of the EMF repository: `make_mod.py`, `encode.py`, `rendermodel.py`, `gltf_in.py`, `blender/*.py`), in a version whose `make_mod.py` knows cloth records, own chains and
