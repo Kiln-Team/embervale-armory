@@ -2,14 +2,14 @@
 
 ![Seven of the sets](docs/media/hero.gif)
 
-Weapon and armour sets for Enshrouded, a mod for the [Kiln](https://github.com/frostdev-ops/kiln) loader: 44 armour sets for all six zones and the end of the game, more than 60 weapons,
+Weapon and armour sets for Enshrouded, a mod for the [Kiln](https://github.com/frostdev-ops/kiln) loader: 35 armour sets for all six zones and the end of the game, more than 60 weapons,
 cloaks that move, skirts and charms of real cloth and chain, an Armourer who makes it all, the Flameguard Forge that makes the Kindled gear, set bonuses, and a power for every full fighting set.
 
-**Download:** [Embervale Armory on Nexus Mods](https://www.nexusmods.com/enshrouded/mods/584). Version 0.26.0, Silk and Steel, is a public beta ([CHANGELOG.md](CHANGELOG.md)). Who made what: [CREDITS.md](CREDITS.md). Before you change something: [CONTRIBUTING.md](CONTRIBUTING.md).
+**Download:** [Embervale Armory on Nexus Mods](https://www.nexusmods.com/enshrouded/mods/584). Version 0.26.0 is a public beta ([CHANGELOG.md](CHANGELOG.md)). **Silk and Steel**, with nine more sets, is an optional download beside it. Who made what: [CREDITS.md](CREDITS.md). Before you change something: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-**Silk and Steel: nine slimmer sets, for women and men.** The Dusk Swallow, the Lady of the Unlit Hour and the Ivory Rook are ours, and their sources are here. Swansong, Dawnwing, Rosethorn, Silkweaver, Foxfire and Thistledown,
+**Silk and Steel, the optional pack: nine slimmer sets, for women and men.** It needs the mod. The Dusk Swallow, the Lady of the Unlit Hour and the Ivory Rook are ours, and their sources are here. Swansong, Dawnwing, Rosethorn, Silkweaver, Foxfire and Thistledown,
 each with a glider, are the work of **James (Felup)**. His models and pictures are in the download only. They are his and **not free to reuse**, and the MIT licence of this repository does not cover them.
-So what you build from these sources has 38 sets: everything but his six.
+So what you build from these sources has 38 sets in one pack: everything but his six. For the download that pack is cut in two, the mod with 35 sets and Silk and Steel.
 
 The mod has two parts:
 

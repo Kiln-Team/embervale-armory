@@ -41,8 +41,6 @@ Remove
   Then delete the two folders above.
 
 Thanks
-  James (Felup) made Swansong, Dawnwing, Rosethorn, Silkweaver, Foxfire and Thistledown with their gliders, for this mod.
-  The models and pictures of these six are his: please do not take them out or use them elsewhere.
   The set powers use effects from GlimmerFX by Frostdev (MIT licence, github.com/frostdev-ops/glimmerfx).
   The licence text is in kiln\mods\gear-effects\vfx\LICENSE-GlimmerFX.txt.
 
@@ -112,21 +110,7 @@ For the end of the journey, level 47 (Kindled: level 50, and 55 with all five up
   - Springjaw Trapper (blades and traps): Snap Decision (blade), Back Away Slowly (thrown trap)
   - Stormcrown Warden (bow and staff): Count to Three (bow), Highest Point (staff)
 
-Silk and Steel: nine slimmer sets, for women and men, level 47 (Kindled: level 50, and 55 with all five upgrades)
-  - Dusk Swallow (close combat): Small Talk (rapier)
-  - Lady of the Unlit Hour (caster): Five to Twelve (staff)
-  - Ivory Rook (tank): Check, Please (sword), Light in the Window (shield)
-
-And six by James (Felup), each with a glider of its own:
-  - Swansong (healer): Swansong Wings
-  - Dawnwing (shield and spell): Dawnwing Glider
-  - Rosethorn (duelist): Rosethorn Glider
-  - Silkweaver (caster): Silkweaver Glider
-  - Foxfire (blade and spell): Foxfire Glider
-  - Thistledown (archer in plate): Thistledown Glider
-
-All nine fit women and men. Where a body needs a shape of its own, the piece has one for each. The capes of Dawnwing,
-Rosethorn, Silkweaver and Thistledown belong to the chest piece: they need no ring slot and stay on while you glide.
+More sets come as optional packs of their own, such as Silk and Steel, on the same page.
 
 
 SET POWERS
@@ -165,20 +149,6 @@ Three armour pieces of a set give a bonus; five give a second one and a power. T
   - Kintsugi Saint: Golden Seam: a killing blow leaves you standing with 35% health, safe for 2 s (every 5 min).
   - Springjaw Trapper: Chain Trap: slaying an enemy deals 175 damage to up to 8 other enemies within 6 m (every 2 s).
   - Stormcrown Warden: Crown Lightning: a critical hit deals 100 damage to up to 4 other enemies within 10 m (every 3
-     s).
-  - Dusk Swallow: Not Yet Summer: slaying an enemy restores 4% health and 25 stamina (every 2 s).
-  - Lady of the Unlit Hour: Lights Out: hitting an enemy below 20% health deals 112 damage to the target and restores
-     20 mana (every 4 s).
-  - Ivory Rook: Castling: being hit restores 2% health and 25 stamina (every 5 s).
-  - Swansong: Swan Song: falling below 35% health restores 25% health to you and friends within 15 m (every 90 s).
-  - Dawnwing: Daybreak: every third hit you block restores 2% health and 15 stamina to you and friends within 12 m
-     (every 6 s).
-  - Rosethorn: First Blood: every third hit deals 50 damage to the target and restores 1% health (every 3 s).
-  - Silkweaver: Eight Legs: every fourth hit deals 38 damage to up to 5 other enemies within 8 m and restores 10 mana
-     (every 3 s).
-  - Foxfire: Nine Tails: a critical hit deals 50 damage to up to 3 other enemies within 6 m and restores 15 stamina
-     (every 3 s).
-  - Thistledown: Gone to Seed: slaying an enemy restores 3% health and 15 mana to you and friends within 15 m (every 3
      s).
 
 
