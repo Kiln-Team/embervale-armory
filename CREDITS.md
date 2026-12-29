@@ -1,6 +1,8 @@
 # Credits
 
-- Models: The weapons of the Noon Lion, Greenwood, Sporecap and Wolfskin sets and seven helms made with Meshy, everything else in Blender.
+- Models: The weapons of the Noon Lion, Greenwood, Sporecap and Wolfskin sets and seven helms made with Meshy, everything else of ours in Blender.
+- The sets Swansong, Dawnwing, Rosethorn, Silkweaver, Foxfire and Thistledown with their gliders, new in Silk and Steel: James (Felup). Thank you! Their models and pictures are his, made for this mod.
+  They are in the download only, not in this repository, and they are not free to reuse.
 - Set power effects (`effects/blocks/power_*.json` and the pictures and shaders that `effects/glimmer.py` copies): GlimmerFX by Frostdev, MIT licence, https://github.com/frostdev-ops/glimmerfx.
   Licence text: `effects/vfx/LICENSE-GlimmerFX.txt`
 - `content/lib/emf_content.lua` and the model tools the pack is built with: the EMF contributors, MIT licence. Licence text: `content/lib/LICENSE-EMF.txt`

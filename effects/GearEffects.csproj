@@ -27,6 +27,7 @@
     <Reference Include="Kiln.Creatures"><HintPath>$(KilnHost)\Kiln.Creatures.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Kiln.Vfx"><HintPath>$(KilnHost)\Kiln.Vfx.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Kiln.Players"><HintPath>$(KilnHost)\Kiln.Players.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kiln.Visuals"><HintPath>$(KilnHost)\Kiln.Visuals.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Kiln.Items"><HintPath>$(KilnHost)\Kiln.Items.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Kiln.Chat"><HintPath>$(KilnHost)\Kiln.Chat.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Kiln.Client"><HintPath>$(KilnHost)\Kiln.Client.dll</HintPath><Private>false</Private></Reference>
@@ -39,7 +40,7 @@
     <None Include="data\**" CopyToOutputDirectory="PreserveNewest" />
     <None Include="content\**" CopyToOutputDirectory="PreserveNewest" />
     <Compile Remove="dist\**;tests\**" />
-    <None Remove="dist\**" />
+    <None Remove="dist\**;tests\**" />  <!-- the tests' folder holds copies of Kiln's files, which the build would take before the installed ones -->
   </ItemGroup>
   <Target Name="CheckKilnHost" BeforeTargets="ResolveAssemblyReferences">
     <Error Condition="!Exists('$(KilnHost)\Kiln.Api.dll')" Text="No Kiln.Api.dll in '$(KilnHost)'. Pass -p:KilnHost=&lt;folder with Kiln.Api.dll&gt; (a game's kiln\host, or kiln\host of an unpacked kiln-runtime zip)." />

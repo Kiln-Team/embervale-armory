@@ -1,0 +1,61 @@
+{
+ "fivetotwelve": {
+  "item": "1036908d-144a-4ac8-90a9-f7774c2770e7",
+  "name": "094cacd1-44d8-4a21-8f36-28f2c14f8c4b",
+  "desc": "8342e3d9-162e-4111-9274-ef4adb15b5f9",
+  "recipe": "b80ee4e9-4449-4126-8df7-41646d14c79d",
+  "visual": "0eb09982-6d89-469e-a68c-569b7969fa77",
+  "model": "3f7002e8-2a0a-4bac-bbd7-5ede3168e3d9",
+  "material": "cc04be80-6d9b-4aca-892f-7cc85d88b45a"
+ },
+ "chest_female": {
+  "model": "37938ea3-517b-45c9-b62f-bd851698759a"
+ },
+ "kindled": {
+  "unlithour_helm": {
+   "item": "5fa62ca2-a9e6-4dd0-a020-fec2a19fa508",
+   "name": "5b530b7b-be06-4c0b-bab0-d637f0d43db6",
+   "recipe": "510beec8-c64f-4f50-a613-7c0f0048a123",
+   "desc": "8529fd1d-6adc-497a-a23c-7da12f698565"
+  },
+  "unlithour_chest": {
+   "item": "ce0c9092-c749-4b2c-acd3-acf01db4c0d2",
+   "name": "2b5bb827-4858-4ef1-b60a-4fdbf75955c8",
+   "recipe": "5aa7f647-786d-4b14-a727-819d9aeff00c",
+   "desc": "3d3cdb8c-d38d-46ba-9979-408a942a52b0"
+  },
+  "unlithour_hands": {
+   "item": "7db75748-5b96-4db6-9133-9996bb5508bc",
+   "name": "5c046fbe-b4be-4079-9b5f-e79d23ff58ab",
+   "recipe": "ae0addf5-a149-4a7f-8d61-7471f17be5b2",
+   "desc": "851bc572-bc14-4df2-b6d8-79f81b31abdd"
+  },
+  "unlithour_legs": {
+   "item": "d6dd4154-8bf6-426d-97f4-5fdd16dbb2f4",
+   "name": "eece1aa6-80e4-4d6d-a49a-9b90da4ffc01",
+   "recipe": "a3bc9fd7-0ae2-4784-9a5e-ca7aa7abe1f1",
+   "desc": "3d4f3c8c-c660-4c1b-8feb-a74507d57bae"
+  },
+  "unlithour_feet": {
+   "item": "e3970fc3-2c9e-4186-926a-6aeaa259f763",
+   "name": "e6f0fac3-d759-42bb-b2e5-9901475ff37b",
+   "recipe": "ca430038-5938-4589-bce3-8fe3a5420db7",
+   "desc": "a02d2248-0861-4e78-808b-058032d61169"
+  },
+  "fivetotwelve": {
+   "item": "002cd4ed-fb85-40eb-a611-af3d4c8d6ab2",
+   "name": "192baf75-89dc-43ac-9d55-39d1b0b5e181",
+   "recipe": "462b16dc-125d-4a58-a2cd-411554449649",
+   "desc": "b8007f32-6185-47ef-bb4f-97593140cfe6"
+  }
+ },
+ "menu": {
+  "unlithour": "67345553-e126-4c2f-b429-ea24414e0ab4",
+  "unlithour_label": "7bc505ce-3176-49dc-9c0e-c93e078a8b86",
+  "forge_unlithour": "e78775ba-df44-5828-8fbe-a64086d9a724"
+ },
+ "bonus": {
+  "unlithour_3": "c6bc168b-db07-410b-95b9-2dd26b0241ce",
+  "unlithour_5": "6d7486ea-ffa8-4b9a-b67d-29b4e41e1548"
+ }
+}

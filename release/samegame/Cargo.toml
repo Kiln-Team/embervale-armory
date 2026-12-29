@@ -1,0 +1,10 @@
+[package]
+name = "samegame"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+# EML's sources in work/eml (or change the path)
+kfc-base = { path = "../../work/eml/crates/kfc-base" }
+[profile.release]
+debug = false
+[workspace]

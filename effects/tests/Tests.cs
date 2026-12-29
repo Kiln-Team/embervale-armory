@@ -22,12 +22,28 @@ Test("3 and 5 pieces of a set reach its tiers; a Kindled piece counts", () =>
     Equal("noonlion 3", Tier(h, c, g, "Armor_Set_WolfskinLeggings", "Armor_Set_WolfskinGreaves"));
     Equal("none", Tier("Armor_Set_NoonLionCloak", h, c, "", "Armor_T1_Warrior_DPS_Boots"));
 });
+Test("a cloak hides as the glide starts and shows 150 ms after it, at once on death or when it comes off", () =>
+{
+    Equal(965966202u, GlideRule.ItemIdOf("24b457b7-1552-45ed-a1e2-4ae2564ac92c"));      // the id the game's own data has for this clasp
+    var r = new GlideRule();
+    Equal(false, r.Step(false, true, true, 0)); Equal(true, r.Step(true, true, true, 10)); Equal(true, r.Hidden); Equal(false, r.Step(true, true, true, 5000));
+    Equal(false, r.Step(false, true, true, 5100)); Equal(false, r.Step(true, true, true, 5120)); Equal(true, r.Hidden);      // a short gap changes nothing
+    Equal(false, r.Step(false, true, true, 5200)); Equal(true, r.Step(false, true, true, 5270)); Equal(false, r.Hidden); Equal(false, r.Step(false, true, true, 5280));
+    r.Step(true, true, true, 6000); Equal(true, r.Step(true, true, false, 6010)); Equal(false, r.Hidden);
+    r = new(); r.Step(true, true, true, 0); Equal(true, r.Step(true, false, true, 10)); Equal(false, r.Hidden);
+    r = new(); Equal(false, r.Step(true, false, true, 0));
+});
+Test("our cloaks are known by name, the Flameguard's too", () =>
+{
+    foreach (var n in new[] { "Armor_Set_NoonLionCloak", "Armor_Set_NoonLionCloak_Kindled", "Armor_Flameguard_Cloak", "Armor_Flameguard_Cloak_Kindled" }) Equal(true, GlideRule.IsCloak(n));
+    foreach (var n in new[] { "Armor_Ring_T1", "", null }) Equal(false, GlideRule.IsCloak(n));
+});
 Test("every set has five pieces that reach both tiers, and every buff is in the data pack", () =>
 {
     using var data = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "data", "sets.json")));
     using var pack = JsonDocument.Parse(File.ReadAllText(Path.Combine(root, "content", "set_bonuses.json")));
     var buffs = pack.RootElement.GetProperty("buffs").GetProperty("add").EnumerateArray().Select(b => b.GetProperty("guid").GetGuid()).ToHashSet();
-    Equal(35, sets.Sets.Count); Equal(70, buffs.Count);
+    Equal(38, sets.Sets.Count); Equal(76, buffs.Count);
     foreach (var s in data.RootElement.GetProperty("sets").EnumerateArray())
     {
         var p = s.GetProperty("pieces").EnumerateArray().Select(x => x.GetString()).ToArray(); var key = s.GetProperty("key").GetString();
@@ -46,7 +62,7 @@ Test("every fighting set has a power, no farmer has one, and every block it play
         .SelectMany(f => JsonDocument.Parse(File.ReadAllText(f), read).RootElement.GetProperty("vfx").EnumerateObject().Select(b => b.Name)).ToHashSet();
     var work = new[] { "harvest", "copperwarden", "steppewarden", "oasis", "snowdrift", "lilypad" };
     foreach (var s in sets.Sets) Equal(!work.Contains(s.Key), powers.ContainsKey(s.Key), s.Key);
-    Equal(29, powers.Count); Equal(29, powers.Values.Select(p => p.Name).Distinct().Count());
+    Equal(32, powers.Count); Equal(32, powers.Values.Select(p => p.Name).Distinct().Count());
     foreach (var p in powers.Values) True(known.Contains(p.Block), $"{p.Set}: no block {p.Block}");
 });
 Test("a kill power goes off on a kill only, and waits for its cooldown", () =>
@@ -61,6 +77,15 @@ Test("each fifth hit counts, and a change of set starts the count anew", () =>
     Equal("....X....X", string.Concat(Enumerable.Range(0, 10).Select(_ => c.OnBlow(p, hit, 0) ? 'X' : '.')));
     for (var i = 0; i < 4; i++) c.OnBlow(p, hit, 0);
     c.OnBlow(p with { Set = "y" }, hit, 0); True(!c.OnBlow(p, hit, 0), "the count of the other set does not go on");
+});
+Test("a killing blow counts as a hit; a power that strikes the target waits for a living one", () =>
+{
+    var kill = new Blow(true, false, 0); var hit = new Blow(false, false, 0.9f);
+    var heal = Pow("\"on\":\"hit\",\"every\":5,\"heal\":0.03"); var c = new PowerClock();
+    Equal("....X....X", string.Concat(Enumerable.Range(0, 10).Select(_ => c.OnBlow(heal, kill, 0) ? 'X' : '.')));
+    var burst = Pow("\"on\":\"hit\",\"every\":3,\"burst\":10"); c = new PowerClock();
+    for (var i = 0; i < 5; i++) True(!c.OnBlow(burst, kill, 0), "nobody left to strike"); True(c.OnBlow(burst, hit, 0), "the next living one"); True(!c.OnBlow(burst, hit, 0), "and the count starts anew");
+    var low = Pow("\"on\":\"hit\",\"below\":0.2,\"heal\":0.05"); True(!new PowerClock().OnBlow(low, kill, 0), "a kill is no hit on a weak enemy");
 });
 Test("a finishing blow wants a target that is low and still alive", () =>
 {
@@ -99,6 +124,30 @@ Test("a power that does nothing or has a wrong number is refused", () =>
         var refused = false; try { Pow(bad); } catch (FormatException) { refused = true; }
         True(refused, bad);
     }
+});
+
+// ---- blocks and parries ----
+Test("a blocked hit sets a tank's power off, a parry only those that wait for a guard", () =>
+{
+    var hurt = Pow("\"on\":\"hurt\",\"burst\":5,\"cooldown\":8"); var c = new PowerClock();
+    True(!c.OnGuard(hurt, true, 0), "a parry is no hit"); True(c.OnGuard(hurt, false, 0), "a blocked hit is"); True(!c.OnHurt(hurt, .5f, true, 7), "one cooldown for both"); True(c.OnHurt(hurt, .5f, true, 8), "ready");
+    var fourth = Pow("\"on\":\"blocked\",\"every\":4,\"burst\":5,\"strikes\":\"near\",\"radius\":5"); c = new PowerClock(); True(fourth.Taken, "nobody is left out of the burst");
+    Equal("...X...X", string.Concat(Enumerable.Range(0, 8).Select(i => c.OnGuard(fourth, i % 2 == 0, i) ? 'X' : '.'))); True(!c.OnHurt(fourth, .5f, true, 9), "an open hit is no block");
+    var parry = Pow("\"on\":\"parry\",\"stamina\":5"); c = new PowerClock(); True(!c.OnGuard(parry, false, 0), "a block is no parry"); True(c.OnGuard(parry, true, 0), "a parry");
+    foreach (var other in new[] { "\"on\":\"low\",\"below\":0.3,\"heal\":0.1,\"cooldown\":60", "\"on\":\"hit\",\"heal\":0.1", "\"on\":\"dying\",\"heal\":0.1,\"cooldown\":60" }) True(!new PowerClock().OnGuard(Pow(other), false, 0), other);
+});
+var guards = GuardTable.Parse(File.ReadAllText(Path.Combine(root, "data", "guards.json")));
+Test("a guard shows its shield's look, else its weapon's, and nothing for what is not ours", () =>
+{
+    Equal("blocked:Weapon_Set_OldSea", guards.LookOf("Weapon_Set_OldSea", "Weapon_Set_Any", false)); Equal("parry:Weapon_Set_OldSea", guards.LookOf("weapon_set_oldsea_Kindled", null, true));
+    Equal("parry:other", guards.LookOf(null, "Weapon_Set_HowlerAxe", true)); Equal("blocked:other", guards.LookOf("", "Weapon_Flameguard_Scythe_Kindled", false));
+    foreach (var (s, w) in new (string?, string?)[] { (null, null), ("Shield_T1_Wood", "Weapon_Set_HowlerAxe"), (null, "Weapon_T5_2H_Daggers") }) Equal(null, guards.LookOf(s, w, false));
+    True(guards.Take(1, false, 0), "first"); True(!guards.Take(1, false, .1), "too soon"); True(guards.Take(1, true, .1), "a parry always"); True(guards.Take(2, false, .1), "somebody else"); True(guards.Take(1, false, .3), "again");
+});
+Test("every guard's look exists, sits where it is told, and has a name of its own beside the powers", () =>
+{
+    foreach (var l in guards.Looks.Values) { True(File.Exists(Path.Combine(root, "blocks", l.Block + ".json")), l.Block); Equal(0.0, l.Up); True(l.Color is null || Control.TryColor(l.Color, out _), l.Color ?? ""); True(l.Set.Length <= 64, l.Set); }
+    Equal(powers.Count + guards.Looks.Count, powers.Concat(guards.Looks).ToDictionary().Count); Equal(2 * guards.Items.Count + 2, guards.Looks.Count);
 });
 
 // ---- which item is which ----
@@ -199,7 +248,7 @@ Test("the installed Kiln reads every copied effect, its files are here, and it e
     var options = (JsonSerializerOptions)typeof(VfxBlock).Assembly.GetType("Kiln.BlockJson", true)!
         .GetProperty("SharedOptions", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)!.GetValue(null)!;
     var files = Directory.GetFiles(Path.Combine(root, "blocks"), "power_*.json");
-    Equal(powers.Values.Select(p => p.Block).Distinct().Count(), files.Length);
+    Equal(powers.Values.Concat(guards.Looks.Values).Select(p => p.Block).Distinct().Count(), files.Length);
     foreach (var f in files)
     {
         var text = File.ReadAllText(f);
@@ -350,6 +399,14 @@ Test("a picture survives the wire, and nonsense is refused", () =>
 });
 
 // ---- the command ----
+Test("a cloak goes where the player wants it, two cloaks and no cloak stay", () =>
+{
+    Equal(true, CloakRule.Moves(false, true, false), "shown, in the second slot"); Equal(false, CloakRule.Moves(true, false, false), "shown, in the first");
+    Equal(true, CloakRule.Moves(true, false, true), "hidden, in the first"); Equal(false, CloakRule.Moves(false, true, true), "hidden, in the second");
+    foreach (var hide in new[] { true, false }) { Equal(false, CloakRule.Moves(true, true, hide), "two"); Equal(false, CloakRule.Moves(false, false, hide), "none"); }
+    var t = new Tuning(); Control.Run(["cloak", "off"], table, t, _ => true); Equal(false, t.Cloak);
+    Throws(() => Control.Run(["cloak", "maybe"], table, t, _ => true));
+});
 Test("/gearfx changes and refuses", () =>
 {
     var t = EffectTable.Parse(tableText);

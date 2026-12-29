@@ -1,0 +1,8 @@
+{
+  "id": "glide_clips",
+  "name": "Glide clips",
+  "version": "0.1.0",
+  "capabilities": ["export"],
+  "description": "Read-only: the player animation clips of the gliding states.",
+  "authors": ["EMF contributors"]
+}

@@ -728,6 +728,25 @@
         { "id": "sparks", "block": "fireflies", "at": [0, 0.9, 0], "color": "#a0d0ff", "size": 0.5, "count": 0.7 }
       ]
     },
+    // five candles that burn cold
+    "FiveToTwelve": {
+      "guids": ["1036908d-144a-4ac8-90a9-f7774c2770e7", "002cd4ed-fb85-40eb-a611-af3d4c8d6ab2"],
+      "effects": [
+        { "id": "flame1", "block": "candle_flame", "at": [0.006, 0.913, 0], "size": 1 },
+        { "id": "flame2", "block": "candle_flame", "at": [0.111, 0.801, 0.055], "size": 0.85 },
+        { "id": "flame3", "block": "candle_flame", "at": [-0.101, 0.747, -0.057], "size": 0.85 },
+        { "id": "flame4", "block": "candle_flame", "at": [-0.223, 0.73, 0.003], "size": 0.85 },
+        { "id": "flame5", "block": "candle_flame", "at": [0.215, 0.653, -0], "size": 0.85 },
+        { "id": "lamp", "block": "candle_lamp", "at": [0.006, 1.117, 0] }
+      ]
+    },
+    // somebody left a light on
+    "LightInTheWindow": {
+      "guids": ["297babe2-e68d-454d-9e48-afd27f189cfd", "faa474ec-fc96-473f-a803-67629f5aa570"],
+      "effects": [
+        { "id": "window", "block": "window_lamp", "slot": "ArmL", "at": [0.319, 0.099, 0] }
+      ]
+    },
     "HaloHelmet": { "effects": [ { "id": "halo", "block": "halo", "slot": "Head", "world": [0, 0.3, 0], "turn": [0, 0, 90] } ] },
     "ShroudShoulders": {
       "effects": [

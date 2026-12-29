@@ -6,8 +6,8 @@ import argparse, os, re, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 D = os.path.dirname(os.path.abspath(__file__)); W, H, FPS = 1920, 1080, 60; BETA = (gear_paths.WORK + "/beta"); GOLD, WHITE = (236, 200, 120), (244, 240, 230)
 ZONES = {1: ("The Springlands", "Level 8"), 2: ("The Revelwood", "Level 13"), 3: ("Nomad Highlands", "Level 18"), 4: ("Kindlewastes", "Level 23"), 5: ("Albaneve Summits", "Level 33"),
-         6: ("Veilwater Basin", "Level 43"), 7: ("The End of the Journey", "Level 47")}
-NAMES = {"Flameguard": "Flameguard|Tank", "NoonLion": "Noon Lion|Tank", "Greenwood": "Greenwood Stalker|Ranger", "Sporecap": "Sporecap Seer|Caster", "Wolfskin": "Wolfskin Berserker|Close combat", "Harvest": "Harvest Warden|Work clothes",
+         6: ("Veilwater Basin", "Level 43"), 7: ("The End of the Journey", "Level 47"), 9: ("Silk and Steel", "Level 47")}
+NAMES = {"Duskswallow": "Dusk Swallow|Quick and light", "Unlithour": "Lady of the Unlit Hour|Caster", "Ivoryrook": "Ivory Rook|Tank", "Flameguard": "Flameguard|Tank", "NoonLion": "Noon Lion|Tank", "Greenwood": "Greenwood Stalker|Ranger", "Sporecap": "Sporecap Seer|Caster", "Wolfskin": "Wolfskin Berserker|Close combat", "Harvest": "Harvest Warden|Work clothes",
          "Amberback": "Amberback Bulwark|Tank", "Fenstalker": "Indigo Fen Stalker|Ranger", "MothOracle": "Lantern-Moth Oracle|Caster", "Tuskreaver": "Tuskreaver|Close combat", "CopperWarden": "Copper Warden|Work clothes",
          "Stonecoil": "Stonecoil Sentinel|Tank", "Dunewalker": "Dunewalker|Ranger", "Sunlily": "Sunlily Augur|Caster", "Bonepicker": "Bonepicker|Close combat", "SteppeWarden": "Steppe Warden|Work clothes",
          "Emberforged": "Emberforged Bastion|Tank", "Sunscale": "Sunscale Viper|Ranger", "Stargazer": "Lapis Stargazer|Caster", "Dunesting": "Dunesting Reaver|Close combat", "OasisWarden": "Oasis Warden|Work clothes",

@@ -957,6 +957,87 @@
      "impactValues.0xc0d6755c": 0.08,
      "impactValues.0x4bf0438d": 0.08
     }
+   },
+   {
+    "guid": "38d3ebd4-59e0-4f79-9400-eda69c7a6f3a",
+    "name": "Set_duskswallow_3",
+    "base": "0xe0e95129",
+    "displayName": "Dusk Swallow",
+    "description": "3 pieces of the set: +20 stamina.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 20
+    }
+   },
+   {
+    "guid": "d49a4085-c4fd-467f-bf14-1ce49b0b44bd",
+    "name": "Set_duskswallow_5",
+    "base": "0xe0e95129",
+    "displayName": "Dusk Swallow",
+    "description": "5 pieces of the set: +20 stamina, +8% melee damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x6fcbc14e": 20,
+     "impactValues.0x0f614860": 0.08
+    }
+   },
+   {
+    "guid": "c6bc168b-db07-410b-95b9-2dd26b0241ce",
+    "name": "Set_unlithour_3",
+    "base": "0xe0e95129",
+    "displayName": "Lady of the Unlit Hour",
+    "description": "3 pieces of the set: +8 mana recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x4e133b42": 8
+    }
+   },
+   {
+    "guid": "6d7486ea-ffa8-4b9a-b67d-29b4e41e1548",
+    "name": "Set_unlithour_5",
+    "base": "0xe0e95129",
+    "displayName": "Lady of the Unlit Hour",
+    "description": "5 pieces of the set: +8 mana recovery, +8% magic damage.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x4e133b42": 8,
+     "impactValues.0x4bf0438d": 0.08
+    }
+   },
+   {
+    "guid": "57b6fe7e-4701-46bc-a403-7e4a0fa4fbf4",
+    "name": "Set_ivoryrook_3",
+    "base": "0xe0e95129",
+    "displayName": "Ivory Rook",
+    "description": "3 pieces of the set: +130 health.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 130
+    }
+   },
+   {
+    "guid": "eb899d39-bd4e-4851-8467-84a8b68aca19",
+    "name": "Set_ivoryrook_5",
+    "base": "0xe0e95129",
+    "displayName": "Ivory Rook",
+    "description": "5 pieces of the set: +130 health, +5 stamina recovery.",
+    "fields": {
+     "impact": "3c0f204c-a465-468c-834e-ff1caae891e6",
+     "hideDurationInUi": true,
+     "defaultLifeTime": 60,
+     "impactValues.0x9d74c0c0": 130,
+     "impactValues.0xa22ca171": 5
+    }
    }
   ]
  }

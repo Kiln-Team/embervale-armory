@@ -40,6 +40,14 @@ local function loca()
 	local collection = game.assets.get_resources_by_type("keen::LocaTagCollectionResource")[1].data
 	local content = game.assets.get_content(game.guid.from_content_hash(collection.keenglishData.hash))
 	keenglish = {collection = collection, data = content:read_data():read_resource("keen::LocaTagCollectionResourceData")}
+	-- the ids, read once: reading them again for every text took minutes in a pack with a thousand items. nil when the
+	-- table is not sorted (then add_text looks through it as it did)
+	local ids = {}
+	for i, tag in ipairs(keenglish.data.tags) do
+		ids[i] = tag.id.value
+		if i > 1 and ids[i] < ids[i - 1] then ids = nil break end
+	end
+	keenglish.ids = ids
 	return keenglish
 end
 
@@ -48,6 +56,22 @@ end
 function M.add_text(id, text)
 	if loader.is_server then return end
 	local tags = loca().data.tags
+	local ids = keenglish.ids
+	if ids then
+		local lo, hi = 1, #ids + 1  -- the first id that is not smaller
+		while lo < hi do
+			local mid = (lo + hi) // 2
+			if ids[mid] < id then lo = mid + 1 else hi = mid end
+		end
+		if ids[lo] == id then
+			local there = tags[lo].text
+			if there == text then return end
+			fail("the loca id 0x%08x is taken by %q", id, there)
+		end
+		table.insert(ids, lo, id)
+		table.insert(tags, lo, {id = {value = id}, text = text, arguments = {}, genericArguments = 0})
+		return
+	end
 	local at = #tags + 1
 	for i, tag in ipairs(tags) do
 		if tag.id.value == id then
@@ -64,6 +88,7 @@ function M.add_prompt_words(words) M.add_text(M.verb_id(words), words) end
 
 -- Writes the text back. Call it once, after your last M.add_* call.
 function M.finish()
+	M._write_knowledge()
 	if loader.is_server or not keenglish then return end
 	local buf = buffer.create()
 	buf:write_resource("keen::LocaTagCollectionResourceData", keenglish.data)
@@ -127,12 +152,85 @@ function M._knowledge_copy(map, from_key, new_key)
 	return true
 end
 
+-- The table as this mod sees it: which place (in the game's own order) holds a key, and the entries still to be
+-- written. Every new entry moves the start of all buckets behind it; done one by one that was up to 16384 writes per
+-- item and recipe (ten minutes in a pack with a thousand of them), so M.finish() writes them all in one pass.
+local gathered = {}
+
+local function gather(which, map)
+	local g = {map = map, place = {}, new = {}, count = #map.entries}
+	for i, k in ipairs(map.keys) do
+		local v = k.id.value
+		if not g.place[v] then g.place[v] = i end
+	end
+	gathered[which] = g
+	return g
+end
+
+local function gather_copy(g, from_key, new_key)
+	local src = g.place[from_key]
+	if not src then return false end
+	if g.place[new_key] then fail("the knowledge id 0x%08x is taken (a GUID used twice?)", new_key) end
+	g.place[new_key] = src  -- a copy of a copy is a copy of the first
+	g.new[#g.new + 1] = {key = new_key, src = src, bucket = (new_key & (g.count - 1)) + 1, order = #g.new}
+	return true
+end
+
+-- Writes the gathered entries: each at the end of its bucket, in the order they came. M.finish() calls it.
+function M._write_knowledge()
+	for _, which in ipairs({"playerKnowledge", "worldKnowledge"}) do
+		local g = gathered[which]
+		if g and #g.new > 0 then
+			local map, new = g.map, g.new
+			table.sort(new, function(a, b)
+				if a.bucket ~= b.bucket then return a.bucket < b.bucket end
+				return a.order < b.order
+			end)
+			-- from the front: `done` entries are in already, all of them before this one
+			local places = {}  -- where the ones that are in stand, by the game's own order (rising)
+			local starts, counts, added = {}, {}, {}
+			for _, x in ipairs(new) do added[x.bucket] = (added[x.bucket] or 0) + 1 end
+			for b = new[1].bucket, g.count do
+				local e = map.entries[b]
+				starts[b], counts[b] = e.start, e.count
+			end
+			for done, x in ipairs(new) do
+				local own = starts[x.bucket] + counts[x.bucket]  -- the last old key of the bucket (0: before the first)
+				local at = own + done
+				local lo, hi = 1, #places + 1  -- how many of those that are in stand before the source
+				while lo < hi do
+					local mid = (lo + hi) // 2
+					if places[mid] < x.src then lo = mid + 1 else hi = mid end
+				end
+				table.insert(map.keys, at, {id = {value = x.key}})
+				table.insert(map.values, at, map.values[x.src + lo - 1])  -- EML inserts a copy
+				map.values[at].id = {id = {value = x.key}}
+				places[#places + 1] = own
+			end
+			local before = 0
+			for b = new[1].bucket, g.count do
+				local n = added[b] or 0
+				if before > 0 then map.entries[b].start = starts[b] + before end
+				if n > 0 then map.entries[b].count = counts[b] + n end
+				before = before + n
+			end
+		end
+		gathered[which] = nil
+	end
+end
+
 M._checked = {}  -- per table: true (checked, fine) or false (laid out otherwise: no entries are added)
 
 -- Copies from_key's entry under new_key in table `which`: true when copied; false and "missing" when from_key has
 -- none, false and "layout" when the table is not laid out as expected (a game update: only the entries are skipped,
 -- with one warning; the "new" mark and item unlocks are what they cost).
 local function copy_knowledge(which, from_key, new_key)
+	local g = gathered[which]
+	if g then
+		if not gather_copy(g, from_key, new_key) then return false, "missing" end
+		return true
+	end
+	if M._checked[which] == false then return false, "layout" end
 	local res = game.assets.get_resources_by_type("keen::GameKnowledgeResource")[1]
 	local map = res and res.data and res.data[which]
 	if M._checked[which] == nil then
@@ -145,7 +243,7 @@ local function copy_knowledge(which, from_key, new_key)
 		end
 	end
 	if not M._checked[which] then return false, "layout" end
-	if not M._knowledge_copy(map, from_key, new_key) then return false, "missing" end
+	if not gather_copy(gather(which, map), from_key, new_key) then return false, "missing" end
 	return true
 end
 
@@ -320,9 +418,17 @@ local ALWAYS_TRUE_QUERY = 2667184195
 
 local function recipe_registry() return game.assets.get_resources_by_type("keen::RecipeRegistryResource")[1].data end
 
+local recipe_at = {}  -- debugName -> its place in the list (new ones come at the end, so it stays)
+
 local function find_recipe(debug_name)
-	for _, r in ipairs(recipe_registry().recipes) do
-		if r.debugName == debug_name then return r end
+	local recipes = recipe_registry().recipes
+	local at = recipe_at[debug_name]
+	if at and recipes[at] and recipes[at].debugName == debug_name then return recipes[at] end
+	for i, r in ipairs(recipes) do
+		if r.debugName == debug_name then
+			recipe_at[debug_name] = i
+			return r
+		end
 	end
 	return nil
 end

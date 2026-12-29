@@ -194,7 +194,7 @@ def light():
     for d, e, col, ang in (((.9, -1.3, 1.5), 3.6, (1, .93, .82), 3), ((-1, 1.2, .8), 2.2, (.85, .92, 1), 8)):
         l = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN")); l.data.energy, l.data.color, l.data.angle = e, col, math.radians(ang); l.rotation_euler = (-Vector(d)).to_track_quat("-Z", "Y").to_euler(); sc.collection.objects.link(l)
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam; cam.data.lens = 75
-    sc.view_settings.view_transform = "AgX"; sc.cycles.samples = 40; sc.cycles.use_denoising = True
+    sc.view_settings.view_transform = "AgX"; sc.cycles.samples = 40; sc.cycles.use_denoising = sc.cycles.denoising_use_gpu = True
 
 
 def shoot(views, target, dist, size=900):

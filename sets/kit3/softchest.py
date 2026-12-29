@@ -4,7 +4,7 @@ chest, whose record has one cloth mesh. Game frame: x across (mirrored from Blen
 import os, sys; sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")); import gear_paths  # noqa: E402
 import copy, json, math, os, sys
 import numpy as np
-ME = os.path.dirname(os.path.abspath(__file__)); GEAR = os.path.normpath(os.path.join(ME, "..", "..")); D = os.path.join(ME, "..", sys.argv[1])
+ME = os.path.dirname(os.path.abspath(__file__)); GEAR = os.path.normpath(os.path.join(ME, "..", "..")); D = os.path.join(ME, "..", sys.argv[1]); NAME = os.path.basename(os.path.normpath(sys.argv[1]))      # a folder elsewhere works, too
 sys.path[:0] = [ME, os.path.join(GEAR, "clothtest"), os.path.join(GEAR, "tools", "cloth_probe"), gear_paths.EMF]
 import chains, encode, gltf_in, make_clothtest as ct, rendermodel as rm  # noqa
 TANK = os.path.join(GEAR, "export_2026-12-22", "models", "armor_w_ear_tank_01_chest")
@@ -28,6 +28,8 @@ def outside(P, N, pin, room=.006):
     return (P.reshape(-1, 3) + (q - P.reshape(-1, 3)) * k[:, None]).reshape(P.shape)
 
 
+TIPS = {}      # sets whose strips in front rise evenly from 0 at the belt to this at the tip, so that they lie back in flight (seen in the game 2026-12-29); any other: 255 after four rows, which hangs like a pole there
+TIP = int(os.environ.get("STRIP_TIP") or TIPS.get(NAME, 0)); OUT = os.environ.get("SOFT_OUT") or os.path.join(D, "soft")      # STRIP_TIP=0: as before; SOFT_OUT: another folder for the results
 z = np.load(os.path.join(D, "work", "chest_soft.npz")); g = {"material": 0, "cloth": 1, "lods": [[] for _ in range(NL)], "pos": [], "nrm": [], "uv": [], "col": [], "skin": []}
 for i in range(int(z["count"])):
     P, N, U, J, W, pin = game(z["P%d" % i]), game(z["N%d" % i]), z["U%d" % i], z["J%d" % i], z["W%d" % i], int(z["pin%d" % i]); P = outside(P, N, pin) if P.shape[1] > 3 else P; R, C = P.shape[:2]; o = len(g["pos"])
@@ -36,7 +38,9 @@ for i in range(int(z["count"])):
         s = 2 if l >= 2 and (R - 1) % 2 == 0 and (C - 1) % 2 == 0 else 1; t = ct.grid_triangles(R, C, s); g["lods"][l] += [tuple(o + x for x in (k[::-1] if out else k)) for k in t]          # the game winds a face against its normal
     n = ct.vertex_normals([tuple(x) for x in q], [tuple(x) for x in (T if out else T[:, ::-1])], 1.0)
     g["pos"] += [tuple(map(float, x)) for x in q]; g["nrm"] += n; g["uv"] += [(float(a), float(1 - b)) for a, b in U.reshape(-1, 2)]
-    g["col"] += [(255, 255, 255, 0 if r < pin else 255 if not pin else max(4, int(float(z["free%d" % i]) * min(255, 255 * (r - pin + 1) / 4)))) for r in range(R) for _ in range(C)]
+    fr = [0 if r < pin else 255 if not pin else max(4, int(float(z["free%d" % i]) * min(255, 255 * (r - pin + 1) / 4))) for r in range(R)]
+    if TIP and pin and P[pin:, :, 2].mean() > 0: fr = [0 if r < pin else max(4, round(TIP * (r - pin + 1) / (R - pin))) for r in range(R)]; print("SOFT front strip, sheet %d: freedom %s" % (i, fr))
+    g["col"] += [(255, 255, 255, a) for a in fr for _ in range(C)]
     g["skin"] += [([int(a) for a, b in zip(j, w) if b > 0], [float(b) for b in w if b > 0]) for j, w in zip(J.reshape(-1, 4), W.reshape(-1, 4))]
 g["tan"] = gltf_in.tangents_from_uv(g["pos"], g["nrm"], g["uv"], g["lods"][0])
 rigid, _ = gltf_in.load_groups(os.path.join(D, "glb", "chest_rigged.glb"), hier)
@@ -51,15 +55,15 @@ for l, t in zip(m["lods"], tank["lods"]): l["pixelSize"] = t["pixelSize"]
 if C_:                                                               # each chain swings clear of four balls: the hips and the thigh on its side
     F = {j: chains.joint_frame(hier, j)[1] for j in (1, 2, 3, 6, 7)}; side = {1 if F[a][0] > 0 else -1: (a, b) for a, b in ((2, 3), (6, 7))}; balls = []
     for i, c in enumerate(C_):
-        c["collider"] = i; c["name"] = sys.argv[1]
+        c["collider"] = i; c["name"] = NAME
         if c["joint"] not in (1, 10):                                    # higher up: one ball in the chest or the shoulder behind it
             o = np.array([0, c["points"][:, 1].mean(), -.02]) if abs(c["points"][0][0]) < .10 else chains.joint_frame(hier, c["joint"])[1]; balls.append([(o, min(.16, float(np.linalg.norm(c["points"] - o, axis=1).min()) - .012), c["joint"])]); continue
         a, b = side[1 if c["points"][0][0] > 0 else -1]; want = [(F[a] * [1, 1, 1], a), (F[a] * .7 + F[b] * .3, a), (F[a] * .35 + F[b] * .65, a), (F[1] - [0, .02, 0], 1)]
         balls.append([(p, min(.16 if j == 1 else .115, float(np.linalg.norm(c["points"] - p, axis=1).min()) - .012), j) for p, j in want])
     m["chain"] = chains.record(C_, balls, hier)
-m["debugName"] = sys.argv[1] + "_chest"; os.makedirs(os.path.join(D, "soft"), exist_ok=True); stem = os.path.join(D, "soft", "chest"); json.dump(m, open(stem + ".json", "w")); open(stem + ".render.bin", "wb").write(blob)
+m["debugName"] = NAME + "_chest"; os.makedirs(OUT, exist_ok=True); stem = os.path.join(OUT, "chest"); json.dump(m, open(stem + ".json", "w")); open(stem + ".render.bin", "wb").write(blob)
 again = [x for x in encode.groups_from_model(rm.load_record(stem + ".json"), blob, raw_palette=True) if x["cloth"]][0]
-rec = ct.record(again, m["skinningMap"], max(tank["cloth"]["meshes"][0]["data"]["simulationInvMasses"]), lambda s, first: (0, 0, 0)); json.dump({"meshes": [rec]}, open(os.path.join(D, "soft", "cloth.json"), "w"))
+rec = ct.record(again, m["skinningMap"], max(tank["cloth"]["meshes"][0]["data"]["simulationInvMasses"]), lambda s, first: (0, 0, 0)); json.dump({"meshes": [rec]}, open(os.path.join(OUT, "cloth.json"), "w"))
 Q = np.array(again["pos"]); print("SOFT %d rigid vertices in %d meshes, cloth: %d vertices, %d particles, %d fixed, %d triangles, box %s %s" % (sum(len(r["pos"]) for r in rigid), len(rigid), len(Q), len(rec["simulationPositions"]), len(rec["skinnedVertexIndices"]), len(g["lods"][0]), Q.min(0).round(3), Q.max(0).round(3)))
 
 

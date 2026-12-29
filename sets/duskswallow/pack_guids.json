@@ -1,0 +1,61 @@
+{
+ "smalltalk": {
+  "item": "530cff77-6f45-4ae5-b5e2-b728e99e6566",
+  "name": "f3608ca6-42bc-4d34-963c-0603e6351174",
+  "desc": "da1c08b2-215a-420d-8a49-47405f73e6fa",
+  "recipe": "4987879f-7d2c-4830-98ca-99bedeb66729",
+  "visual": "4ee918d5-6ffe-4cc6-8996-7b8fbd602aa9",
+  "model": "1bf3d3a2-cc07-437a-b001-f322a52fc5e9",
+  "material": "4bc4726b-b671-48a7-aaf2-46fa7cd9f281"
+ },
+ "chest_female": {
+  "model": "9fc37933-3578-418a-8d87-8d6a84e00d6b"
+ },
+ "kindled": {
+  "duskswallow_helm": {
+   "item": "fd3ced21-0930-4b64-9adc-ddcd95232ee2",
+   "name": "8c32bca9-83f8-4c2b-ad2a-78340b8c394d",
+   "recipe": "7de7d043-70d3-45b7-b4e6-dd0f48dfcbde",
+   "desc": "d00a9efd-b808-49f4-b456-e453c6d39588"
+  },
+  "duskswallow_chest": {
+   "item": "7888103f-a485-447b-9562-60fab5516ed1",
+   "name": "2fb82251-9552-4b5c-bf90-a9b71f9fe242",
+   "recipe": "286f00ca-4d36-4e8c-ae83-0505c2cba967",
+   "desc": "09aeca6d-3ba5-421a-813a-947224c647c8"
+  },
+  "duskswallow_hands": {
+   "item": "0c161e7d-8e13-456c-b882-dcaf52d8caac",
+   "name": "18fb6678-759e-47b0-987e-eb443f494cc4",
+   "recipe": "188c2420-0698-4cbf-a82b-742a534c79b3",
+   "desc": "02fd3d3d-21d6-4a24-a464-f11dff7f191c"
+  },
+  "duskswallow_legs": {
+   "item": "25098e84-0fb5-48eb-9d7c-b45dcb599c0a",
+   "name": "3c4d2b8c-be3c-469b-bcaf-3795497aec1d",
+   "recipe": "f1b7c432-7cd7-4abc-aa55-78179d86d8b8",
+   "desc": "e9b9aa28-7aa6-44c2-a7df-9088d2340778"
+  },
+  "duskswallow_feet": {
+   "item": "74ad80f7-cb13-4365-8ce2-8df7bbd83a5d",
+   "name": "10c94864-2008-4da5-a029-ed40815519f5",
+   "recipe": "bbbda967-ba7d-4fe1-8183-3bfd8b3d594a",
+   "desc": "4aa1eaad-6c6b-46b4-8dd4-65cbe38b6ba3"
+  },
+  "smalltalk": {
+   "item": "44d5fce8-fc4c-4cb0-99ab-8b947163f8fa",
+   "name": "7cdbbf3f-c2c1-4181-b473-a7a2b14c2af2",
+   "recipe": "aabed9a9-c27e-4910-8618-3b2a30db117b",
+   "desc": "8a515430-c9a3-495a-89f5-72183839f365"
+  }
+ },
+ "menu": {
+  "duskswallow": "e3329237-e3cc-41da-a649-f5f237613c4b",
+  "duskswallow_label": "ae6030ad-c5ed-4392-91ca-8079989d827c",
+  "forge_duskswallow": "8b6a0a48-3f6c-5a67-9dcc-05e76dc88b33"
+ },
+ "bonus": {
+  "duskswallow_3": "38d3ebd4-59e0-4f79-9400-eda69c7a6f3a",
+  "duskswallow_5": "d49a4085-c4fd-467f-bf14-1ce49b0b44bd"
+ }
+}

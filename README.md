@@ -2,10 +2,14 @@
 
 ![Seven of the sets](docs/media/hero.gif)
 
-Weapon and armour sets for Enshrouded, a mod for the [Kiln](https://github.com/frostdev-ops/kiln) loader: 35 armour sets for all six zones and the end of the game, more than 60 weapons,
-cloaks that move, skirts and charms of real cloth and chain, an Armourer who makes it all, set bonuses, and a power for every full fighting set.
+Weapon and armour sets for Enshrouded, a mod for the [Kiln](https://github.com/frostdev-ops/kiln) loader: 44 armour sets for all six zones and the end of the game, more than 60 weapons,
+cloaks that move, skirts and charms of real cloth and chain, an Armourer who makes it all, the Flameguard Forge that makes the Kindled gear, set bonuses, and a power for every full fighting set.
 
-**Download:** [Embervale Armory on Nexus Mods](https://www.nexusmods.com/enshrouded/mods/584). Version 0.24.0 is a public beta ([CHANGELOG.md](CHANGELOG.md)). Who made what: [CREDITS.md](CREDITS.md). Before you change something: [CONTRIBUTING.md](CONTRIBUTING.md).
+**Download:** [Embervale Armory on Nexus Mods](https://www.nexusmods.com/enshrouded/mods/584). Version 0.26.0, Silk and Steel, is a public beta ([CHANGELOG.md](CHANGELOG.md)). Who made what: [CREDITS.md](CREDITS.md). Before you change something: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+**Silk and Steel: nine slimmer sets, for women and men.** The Dusk Swallow, the Lady of the Unlit Hour and the Ivory Rook are ours, and their sources are here. Swansong, Dawnwing, Rosethorn, Silkweaver, Foxfire and Thistledown,
+each with a glider, are the work of **James (Felup)**. His models and pictures are in the download only. They are his and **not free to reuse**, and the MIT licence of this repository does not cover them.
+So what you build from these sources has 38 sets: everything but his six.
 
 The mod has two parts:
 
@@ -22,6 +26,10 @@ The mod has two parts:
 | `sets/kit3/` | What the model scripts share: shapes, painting, cloth, swinging parts |
 | `sets/fine/` | The finishing pass: finer surfaces, painting, cloaks, look checks. `settings.json` holds each set's own values |
 | `sets/arms_n/` and the other `*_n` | The newest round of weapons and pieces. `_g` gloves, `_t` and `_c` shoes and coats, `_l` trousers, `_h` heads, `_b` boots, `_v2` and `_soft` pieces with cloth |
+| `sets/duskswallow/`, `unlithour/`, `ivoryrook/` | Our three sets of Silk and Steel, each with everything of its own: `go.sh` (models and pictures), `make.sh` (game files), `pack.py` (names, texts, recipes, bonus and power), a second chest for the female body, fixed GUIDs in `guids.json` and `pack_guids.json` |
+| `sets/pose/` | The body in the game's poses (bow drawn, blow, climbing) and pictures of it without Blender, for the checks |
+| `forge/` | The Flameguard Forge: its model, `forge_content.lua` (item, object, recipe) and `kindling.py`, which moves the Kindled recipes to a workshop of its own (the game holds 512 recipes in one workshop) |
+| `gliders/` | `glide_mark.lua` hides a cloak in flight; the poses of a gliding player, and two export mods for them |
 | `flameguard/` | The first set and the script of the pack that all others are added to (`embervale_armory.lua`, `.json`) |
 | `release/` | From the pack to the download: binary files, levels of detail, smaller textures, the zip. `sw.env` says which finished pieces go in |
 | `content/lib/` | `emf_content.lua`, the helper for new items, by the EMF contributors (MIT) |
@@ -34,9 +42,9 @@ The folders of `sets/` keep their short names, because the scripts find each oth
 
 ## Requirements
 
-- Your own copy of Enshrouded (made with build 1326332) and Kiln (0.2.0-dev.33.30 or later; tested in the game up to 33.39)
+- Your own copy of Enshrouded (made with build 1326332) and Kiln (0.2.0-dev.33.30 or later; tested in the game up to 33.42; blocks and parries need 33.42)
 - Blender 5.2, Python 3.13 with Pillow, numpy, scipy and numba (for the scripts that Blender does not run; `pip install --target work/py numpy scipy numba` puts them where the scripts look), OpenCV for one icon
-- .NET SDK 10, LuaJIT, Git Bash on Windows (the shell scripts use `cygpath` and `mklink`)
+- .NET SDK 10, Lua 5.4 (`gen_pack.py` counts the recipes with it), LuaJIT, Git Bash on Windows (the shell scripts use `cygpath` and `mklink`)
 - EMF's model tools (`tools/models` of the EMF repository: `make_mod.py`, `encode.py`, `rendermodel.py`, `gltf_in.py`, `blender/*.py`), in a version whose `make_mod.py` knows cloth records, own chains and
   float emissive maps, and EML's `emm.exe` 0.2.0
 - For the release steps: node with `meshoptimizer`, and `rdo.exe` built from `release/rdo.cpp` with [bc7enc_rdo](https://github.com/richgel999/bc7enc_rdo), both under `work/lod`
@@ -57,6 +65,7 @@ This repository holds sources only. Two things are missing on purpose:
 | `export_perks/perk_names.tsv` (GUID, tab, name) | `gen_pack.py`, `check_balance.py` | from the output of `tools/perk_probe` |
 | `export_rare/items_all.tsv`, `export_recipes/recipes.csv`, `export_nwk/` | `check_balance.py` | `tools/rare_probe`, `tools/recipe_dump`, `tools/nwk_probe` |
 | `flameguard/armour/game_<chest, feet, hands, head, legs>.glb`, `fit/game_wpn_<bow, staff, wand, sword>_01.glb` | the body to model on, the joints to bind to | the exports, turned into glb with EMF's model tools |
+| `gliders/export/`, `gliders/export_player/` | the player's skeleton and clips while gliding, for the poses | `gliders/glider_dump`, `gliders/glide_clips` |
 | `clothtest/cape_dump/` | the cloth recipe (`make_clothtest.py`) | `tools/gear_dump` |
 
 The date in a folder's name is part of the paths in the scripts, keep it.
@@ -76,6 +85,13 @@ Run everything from the repository's root in Git Bash. `<set>` is a folder in `s
    ```
    The sets of the first two zones have scripts of their own (`make_chest.py`, `make_limbs.py`, `fit.sh`, `two_sets/`). The `*_n` scripts of bonepicker, mothoracle, silverhart, snowdrift, tuskreaver and wolfskin
    work in `$GEAR_WORK/scratch/round_n/fur`: copy the folder's files there first.
+   The three sets of Silk and Steel and the forge have scripts for both steps:
+   ```
+   bash sets/ivoryrook/go.sh helm tex make fine paint               # every piece; the first lines of go.sh and make.sh name the steps
+   bash sets/ivoryrook/make.sh levels soft icons
+   bash forge/make.sh all pictures glb levels icon
+   python forge/turn.py work/forge/work/forge.glb work/forge/work/forge_turned.glb
+   ```
 2. **Finishing and textures.**
    ```
    bash sets/fine/batch.sh "helm chest hands feet legs" regent     # finer surface and paint -> sets/regent_f
@@ -83,7 +99,7 @@ Run everything from the repository's root in Git Bash. `<set>` is a folder in `s
    bash sets/fine/build.sh regent                                   # texture levels, cloth, bag pictures
    bash sets/fine/build_weapons.sh
    ```
-3. **The pack.** `release/sw.env` switches the finished pieces on; without it `gen_pack.py` writes the plain pack of 0.23.4.
+3. **The pack.** `release/sw.env` switches the finished pieces on; without it `gen_pack.py` writes the plain pack of 0.23.4. `GEAR_VERSION` in it adds the forge from 0.25.0 on, the forge's own workshop and our three sets of Silk and Steel from 0.26.0 on.
    ```
    . release/sw.env
    bash sets/sets_v1/build.sh --no-icons                            # sets_v1.json, sets_v1_content.lua, mod/
@@ -101,13 +117,15 @@ Run everything from the repository's root in Git Bash. `<set>` is a folder in `s
    bash release/compact.sh                                          # -> release/mod
    cp -r release/mod release/soft_mod
    python release/lods.py release/soft_mod release/soft_mod all
+   python release/glow.py release/soft_mod                          # settings.txt: glow of armour and weapons on or off
    python release/textures_check.py release/soft_mod
-   python release/make_zip.py soft_mod release                      # -> release/embervale-armory-0.24.0.zip
+   python release/make_zip.py soft_mod release                      # -> release/embervale-armory-<version>.zip
    ```
-   To change a few pieces in an unpacked pack: `release/swap.py`, `release/swap_fine.sh`. The small download is a copy that goes through `lods.py`, `small_normals.py`, `rdo.py` and `small_albedo.py`.
+   To change a few pieces in an unpacked pack: `release/swap.py`, `release/swap_fine.sh`. A finished set or the forge into a pack that is built already: `sets/<set>/add_to_pack.py`, `release/add_prop.py`. Whether two versions give the game the same: `release/versus.lua`, `release/versus_files.py`.
+   Chests one can look into with a raised arm: `release/armhole_check.py` finds them, `release/armhole_mend.py` closes them. The small download is a copy that goes through `lods.py`, `small_normals.py`, `rdo.py` and `small_albedo.py`.
 
 GUIDs are fixed for ever: a saved game knows an item by its GUID. Never change or reuse one, and keep the `*guids.json`, `kindled.json` files.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Other people's parts keep their own licence: `content/lib/LICENSE-EMF.txt`, `effects/vfx/LICENSE-GlimmerFX.txt`. Enshrouded is a game by Keen Games; this mod is not made or supported by them.
+MIT, see [LICENSE](LICENSE). It does not cover the six sets by James (Felup) in the download. Other people's parts keep their own licence: `content/lib/LICENSE-EMF.txt`, `effects/vfx/LICENSE-GlimmerFX.txt`. Enshrouded is a game by Keen Games; this mod is not made or supported by them.

@@ -8,6 +8,8 @@ public sealed class Tuning
 {
     public bool On { get; set; } = true;
     public Strength Strength { get; set; } = Strength.Flashy;
+    /// <summary>The player wears their cloak where it is seen.</summary>
+    public bool Cloak { get; set; } = true;
     /// <summary>Item keys shown on the player's own character whatever it holds.</summary>
     public List<string> Forced { get; } = [];
     /// <summary>Follow the slot frame by frame (PlayAt and Move) in place of the game's own attachment (PlayOn).</summary>
@@ -18,7 +20,7 @@ public sealed class Tuning
 /// for a refusal. The server runs a line on its own copy first (to answer at once), then the player's game runs it.</summary>
 public static class Control
 {
-    public const string Usage = "list | on | off | force <item>|off | strength subtle|normal|flashy | offset <item> <effect> [world] <x> <y> <z> | turn <item> <effect> <x> <y> <z> | " +
+    public const string Usage = "list | on | off | cloak on|off | force <item>|off | strength subtle|normal|flashy | offset <item> <effect> [world] <x> <y> <z> | turn <item> <effect> <x> <y> <z> | " +
                                 "slot <item> <effect> <slot> | color <item> <effect> #rrggbb|off | size|count|brightness <item> <effect> <factor> | mode attach|track | reload | probe | drawn auto|off";
 
     public static string Run(string[] a, EffectTable table, Tuning tuning, Func<string, bool> slotExists)
@@ -40,6 +42,9 @@ public static class Control
         {
             case "on": tuning.On = true; return "effects on";
             case "off": tuning.On = false; return "effects off (your game only) until /gearfx on";
+            case "cloak":
+                tuning.Cloak = Arg(1).ToLowerInvariant() switch { "on" => true, "off" => false, _ => throw new FormatException("say cloak on or cloak off") };
+                return tuning.Cloak ? "cloak on: your cloak goes to the first ring slot and shows" : "cloak off: your cloak goes to the second ring slot, out of sight, and still gives its bonus";
             case "force":
             {
                 if (Arg(1).Equals("off", StringComparison.OrdinalIgnoreCase)) { tuning.Forced.Clear(); return "force off: the equipment decides again"; }

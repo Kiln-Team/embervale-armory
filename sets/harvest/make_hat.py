@@ -284,7 +284,7 @@ f.scale = (.078, .098, .120); bpy.ops.mesh.primitive_cylinder_add(radius=.058, d
 k = bpy.data.materials.new("skin"); k.use_nodes = True; q = next(x for x in k.node_tree.nodes if x.type == "BSDF_PRINCIPLED"); q.inputs["Base Color"].default_value = (.42, .24, .16, 1); q.inputs["Roughness"].default_value = .55
 f.data.materials.append(k); nk.data.materials.append(k)
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam; cam.data.lens = 75
-sc.view_settings.view_transform = "AgX"; sc.cycles.samples = 48; sc.cycles.use_denoising = True; sc.render.resolution_x = sc.render.resolution_y = 1000
+sc.view_settings.view_transform = "AgX"; sc.cycles.samples = 48; sc.cycles.use_denoising = sc.cycles.denoising_use_gpu = True; sc.render.resolution_x = sc.render.resolution_y = 1000
 for n, d in (("front", (0, -1, .08)), ("tq", (.85, -1, .30)), ("side", (-1, -.15, .10)), ("back", (.25, 1, .35))):
     d = Vector(d).normalized(); cam.location = Vector((0, .01, 1.71)) + d * 1.75; cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
     sc.render.filepath = os.path.join(HERE, "work", "hat_%s.png" % n); bpy.ops.render.render(write_still=True)

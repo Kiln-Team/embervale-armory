@@ -68,6 +68,13 @@ internal sealed class SetPowers(Logger log, IReadOnlyDictionary<string, Power> p
         catch (Exception x) { Once(x.GetType().Name, $"a hit could not be judged: {x.Message}"); }
     }
 
+    /// <summary>A guard stopped an enemy's hit, or parried it (Guards.cs).</summary>
+    public void OnGuard(EntityId player, EntityId attacker, bool parry)
+    {
+        if (attacker.IsNone || attacker == player || PowerOf(player) is not { } p || !IsEnemy(attacker)) return;
+        if (Clock(player).OnGuard(p, parry, ClientSide.Now)) Go(p, player, attacker, player);
+    }
+
     private void Watch(EntityId player)
     {
         try
@@ -97,7 +104,7 @@ internal sealed class SetPowers(Logger log, IReadOnlyDictionary<string, Power> p
         var did = new List<string>();
         if (p.Burst > 0)
         {
-            var hit = p.Strikes == Strikes.Target ? (IReadOnlyList<EntityId>)(target.IsNone ? [] : [target]) : Around(middle, p, p.On is Trigger.Hurt or Trigger.Low ? EntityId.None : target);
+            var hit = p.Strikes == Strikes.Target ? (IReadOnlyList<EntityId>)(target.IsNone ? [] : [target]) : Around(middle, p, p.Taken ? EntityId.None : target);
             foreach (var enemy in hit)
             {
                 _ = Strike(enemy, p, wearer);

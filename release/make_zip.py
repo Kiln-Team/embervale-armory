@@ -5,12 +5,14 @@ MOD, TO = (sys.argv[1:] + ["mod", H][len(sys.argv) - 1:])[:2]          # another
 SRC = [(os.path.join(H, MOD), "mods/emf_embervale_armory"), (os.path.join(A, "effects", "dist", "gear-effects"), "kiln/mods/gear-effects")]
 ME = os.environ.get("USERNAME") or os.environ.get("USER") or ""                 # nobody's name or folders in a download
 PRIVATE = re.compile((rb"\b" + re.escape(ME.encode()) + rb"\b|" if len(ME) > 3 else b"") + rb"[A-Z]:[\\/]+Users[\\/]", re.I)
-ver = json.load(open(os.path.join(SRC[0][0], "mod.json"), encoding="utf-8"))["version"]; out = os.path.join(TO, "embervale-armory-%s.zip" % ver)
+info = json.load(open(os.path.join(SRC[0][0], "mod.json"), encoding="utf-8")); assert not info["name"].startswith("trial"), "%s is a small pack for work (one_set.py), not for release" % info["name"]; ver = info["version"]; out = os.path.join(TO, "embervale-armory-%s.zip" % ver)
 files = [(os.path.join(H, "README.txt"), "mods/emf_embervale_armory/README.txt")]
 for root, to in SRC:
     for d, _, ns in os.walk(root):
         for n in ns:
-            p = os.path.join(d, n); files.append((p, to + "/" + os.path.relpath(p, root).replace("\\", "/")))
+            p = os.path.join(d, n)
+            if d == SRC[0][0] and n not in ("mod.json", "settings.txt"): print("left out, not a part of the pack:", n); continue
+            files.append((p, to + "/" + os.path.relpath(p, root).replace("\\", "/")))
 assert not os.path.exists(out) or ver != "0.23.4", "0.23.4 is the safe version, it stays"
 assert not [t for _, t in files if t.endswith((".pdb", ".log", ".blend"))]
 m = open(os.path.join(SRC[0][0], "src", "mod.lua"), encoding="utf-8").read(); assert "emissive_source" in m and "write_raw_texture" in m, "mod.lua without the parts for our textures"

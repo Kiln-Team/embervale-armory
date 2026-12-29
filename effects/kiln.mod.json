@@ -1,7 +1,7 @@
 {
   "id": "gear-effects",
   "name": "Gear Effects",
-  "version": "0.3.0",
+  "version": "0.26.0",
   "apiVersion": "0.2",
   "entryAssembly": "GearEffects.dll",
   "side": "both",

@@ -95,6 +95,14 @@ for i in range(nI):
     seen[i] = max(np.mean(hits), .6 * np.percentile(hits, 95) * (area3[T].sum() > .0015))            # a large surface may show through a small window only
     if obj[T[0]] > 0: seen[i] = 1
     scale[i] = 1 if seen[i] > .16 else .6 if seen[i] > .05 else .28 if seen[i] > HIDE else 1e-6
+SPARE = np.zeros(nT, bool); UP = SPARE.copy()
+if piece == "chest" and arm and os.environ.get("ARMSUP") != "0":       # all of the above looks at arms that hang down. What one sees with the bow drawn, in a blow, on a wall or a glider stays, too (armsup.py, outside Blender; ARMSUP=0: as before 2026-12-29)
+    import subprocess
+    gj = {g.index: int(g.name.split("_")[0][1:]) for g in rig.vertex_groups if g.name[1:4].isdigit()}; vj = np.zeros((len(rig.data.vertices), 4), int); vw = np.zeros((len(rig.data.vertices), 4))
+    for v in rig.data.vertices:
+        for k, g in enumerate(sorted((g for g in v.groups if g.group in gj), key=lambda g: -g.weight)[:4]): vj[v.index, k], vw[v.index, k] = gj[g.group], g.weight
+    n0 = len(A[0]["P"]); vi = np.empty(len(rig.data.loops), int); rig.data.loops.foreach_get("vertex_index", vi); vt = vi[A[0]["L"]]; f_ = os.path.join(dst, "work", "armsup"); np.savez(f_ + "_in.npz", P=P[:n0], J=vj[vt], W=vw[vt]); py = shutil.which("python"); r_ = subprocess.run([py, os.path.join(os.path.dirname(os.path.abspath(__file__)), "armsup.py"), f_ + "_in.npz", f_ + ".npy"], env={k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}, capture_output=True, text=True); assert r_.returncode == 0, "FINE Error armsup.py " + r_.stderr[-600:]
+    UP = np.zeros(nT, bool); UP[:n0] = np.load(f_ + ".npy"); UP &= own; os.remove(f_ + "_in.npz"); os.remove(f_ + ".npy"); again = [i for i in np.unique(isl[UP]) if seen[i] <= HIDE]; SPARE = np.isin(isl, again) & ~UP; seen[again] = .06; scale[again] = .6; print("FINE", r_.stdout.strip(), "- %d hidden islands come back with %d of their triangles  %.0f s" % (len(again), (UP & np.isin(isl, again)).sum(), time.time() - T0))
 # the packing: rows, tallest first; the long side lies down; the finest scale that fits
 lo = np.array([W[order[start[i]:start[i + 1]]].reshape(-1, 2).min(0) for i in range(nI)]); hi = np.array([W[order[start[i]:start[i + 1]]].reshape(-1, 2).max(0) for i in range(nI)]); wh = (hi - lo) * scale[:, None]; turn = wh[:, 1] > wh[:, 0]; wh[turn] = wh[turn][:, ::-1]
 def pack(dens):
@@ -110,7 +118,7 @@ for _ in range(13):
     m = math.sqrt(a * b); r = pack(m)
     if r: a, best = m, r
     else: b = m
-at, s = best; New = np.zeros((nT, 3, 2)); dead = np.zeros(nT, bool); dead[own] = seen[isl[own]] <= HIDE
+at, s = best; New = np.zeros((nT, 3, 2)); dead = SPARE.copy(); dead[own] |= seen[isl[own]] <= HIDE
 if piece == "chest" and (own & ~dead & (obj == 0)).sum() > 72000:      # a heavy piece: single triangles nobody can see go too, but never one that touches a triangle somebody can
     cand = np.flatnonzero(own & ~dead & (obj == 0)); vis = np.ones(nT, bool); Dv = [Vector(x) for x in np.concatenate([D, rng.normal(size=(16, 3))])]
     for t in cand:
@@ -121,7 +129,7 @@ if piece == "chest" and (own & ~dead & (obj == 0)).sum() > 72000:      # a heavy
                 if tree.ray_cast(c, x if x.dot(n) > 0 else -x, .6)[0] is None: see = True; break
             if see: break
         vis[t] = see
-    _, pv = np.unique(np.round(P.reshape(-1, 3), 4), axis=0, return_inverse=True); pv = pv.reshape(-1, 3); hot = np.zeros(pv.max() + 1, bool); hot[pv[vis].ravel()] = True; gone_ = ~hot[pv].any(1) & (obj == 0) & own; print("FINE %d single triangles out of sight too  %.0f s" % ((gone_ & ~dead).sum(), time.time() - T0)); dead |= gone_
+    _, pv = np.unique(np.round(P.reshape(-1, 3), 4), axis=0, return_inverse=True); pv = pv.reshape(-1, 3); hot = np.zeros(pv.max() + 1, bool); hot[pv[vis].ravel()] = True; gone_ = ~hot[pv].any(1) & (obj == 0) & own; print("FINE %d single triangles out of sight too  %.0f s" % ((gone_ & ~dead).sum(), time.time() - T0)); gone_ &= ~UP; dead |= gone_
 for i in range(nI):
     if not s[i, 0]: continue
     T = order[start[i]:start[i + 1]]; q = (W[T] - lo[i]) / np.maximum(hi[i] - lo[i], 1e-9)

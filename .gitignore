@@ -26,6 +26,9 @@ export_*/
 /sets/*/soft/
 /sets/*/look/
 /sets/*/shape/
+/sets/*/src/
+/sets/*/fem/
+/sets/*/icons/
 /sets/*_f/
 /sets/*_cx/
 /sets/*_fur/
@@ -36,6 +39,10 @@ export_*/
 !/sets/sets_v1/icons/
 /sets/sets_v1/icons/*/*
 !/sets/sets_v1/icons/armourer/cut.py
+
+/forge/*.local.json
+/gliders/export/
+/gliders/export_player/
 
 # models, pictures, films, downloads
 *.glb
@@ -49,6 +56,7 @@ export_*/
 *.exr
 *.png
 *.jpg
+!/docs/media/*.jpg
 *.webp
 *.mp4
 *.mov

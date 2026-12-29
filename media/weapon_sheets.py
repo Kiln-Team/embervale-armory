@@ -1,4 +1,4 @@
-"""weapon_sheets.py list | sheets <out>: every weapon of the mod on three full HD sheets, by kind, with name and level. list writes the render list for fine/weapon_spin.py (stills in $GEAR_WORK/beta/stills)"""
+"""weapon_sheets.py list | sheets <out> | new <list.json> <out.jpg> <title>: every weapon of the mod on three full HD sheets, by kind, with name and level. list writes the render list for fine/weapon_spin.py (stills in $GEAR_WORK/beta/stills)"""
 import json, os, re, sys
 from PIL import Image, ImageDraw
 import montage as M
@@ -37,6 +37,19 @@ def sheets(out):
         f = "%s/weapons_%d.jpg" % (out, n + 1); im.convert("RGB").save(f, quality=93); print(f, len(ws), "weapons, %d KB" % (os.path.getsize(f) // 1024))
 
 
+def new(lst, f, title):
+    """one sheet of the weapons in a render list, two rows; long ones turned a little so they fill their place"""
+    ws = json.load(open(lst)); im = Image.open(M.BETA + "/film/back.png").convert("RGBA").resize((1920, 1080)).point(lambda v: int(v * .8)); im.putalpha(255); d = ImageDraw.Draw(im); M.text(d, (960, 74), title, M.font(52), M.GOLD, "ms")
+    c = -(-len(ws) // 2); cw, ch = 1880 // c, 485
+    for i, (k, _, piece, name, lv) in enumerate(ws):
+        p = Image.open("%s/%s/0001.png" % (ST, k)).convert("RGBA"); p = p.crop(p.getbbox())
+        if p.height > 2.2 * p.width: p = p.rotate(-24, Image.BICUBIC, expand=True); p = p.crop(p.getbbox())
+        q = min((cw - 40) / p.width, (ch - 84) / p.height); p = p.resize((int(p.width * q), int(p.height * q)), Image.LANCZOS); x, y = 20 + cw // 2 + i % c * cw, 98 + i // c * ch
+        im.alpha_composite(p, (x - p.width // 2, y + (ch - 74 - p.height) // 2)); M.text(d, (x, y + ch - 36), name, M.font(28), M.WHITE, "ms"); M.text(d, (x, y + ch - 10), "Level %d" % lv, M.font(18, 400), M.GOLD, "ms")
+    im.convert("RGB").save(f, quality=93); print(f, len(ws))
+
+
 if __name__ == "__main__":
-    if sys.argv[1] == "list": W = weapons(); json.dump(W, open(ST + ".json", "w")); print(len(W), "weapons"); [print(*w) for w in W]
+    if sys.argv[1] == "new": new(*sys.argv[2:5])
+    elif sys.argv[1] == "list": W = weapons(); json.dump(W, open(ST + ".json", "w")); print(len(W), "weapons"); [print(*w) for w in W]
     else: sheets(sys.argv[2])

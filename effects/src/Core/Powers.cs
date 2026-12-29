@@ -2,8 +2,9 @@ using System.Text.Json;
 
 namespace GearEffects.Core;
 
-/// <summary>What sets a power off: the wearer slays, lands a critical hit or any hit, is hit, falls low, or is about to die.</summary>
-public enum Trigger { Kill, Crit, Hit, Hurt, Low, Dying }
+/// <summary>What sets a power off: the wearer slays, lands a critical hit or any hit, is hit (a blocked hit too), falls low, is about to die,
+/// stops a hit with the guard (a parry too), or parries.</summary>
+public enum Trigger { Kill, Crit, Hit, Hurt, Low, Dying, Blocked, Parry }
 
 /// <summary>Whom a burst strikes: the one enemy of the trigger, or others near the middle of it.</summary>
 public enum Strikes { Target, Near }
@@ -19,7 +20,11 @@ public sealed record Power(string Set, string Name, Trigger On, int Every, doubl
     /// <summary>How bright, for a look that goes off often.</summary>
     public float Bright { get; init; } = 1;
     /// <summary>How far above the feet the look sits: the library's hits on a body, all its other effects on the ground.</summary>
-    public double Up => Block.StartsWith("power_hit-", StringComparison.Ordinal) ? 1.1 : Block.Contains('-') ? 0.05 : 0.4;
+    public double Up => UpBy ?? (Block.StartsWith("power_hit-", StringComparison.Ordinal) ? 1.1 : Block.Contains('-') ? 0.05 : 0.4);
+    /// <summary>A height that is given: 0 where the place already is the right one.</summary>
+    public double? UpBy { get; init; }
+    /// <summary>Set off by what an enemy did to the wearer, not by the wearer's own hit.</summary>
+    public bool Taken => On is Trigger.Hurt or Trigger.Low or Trigger.Blocked or Trigger.Parry;
     /// <summary>The look on every enemy struck, not once in the middle.</summary>
     public bool Each { get; init; }
 }
@@ -102,7 +107,7 @@ public sealed class PowerClock
     {
         Trigger.Kill => b.Kills && Fire(p, now),
         Trigger.Crit => b.Crit && Fire(p, now),
-        Trigger.Hit => !(b.Kills && p.Strikes == Strikes.Target) && (p.Below <= 0 || b.TargetShare < p.Below) && Fire(p, now),
+        Trigger.Hit => (p.Below <= 0 || !b.Kills && b.TargetShare < p.Below) && Fire(p, now, hold: b.Kills && p.Burst > 0 && p.Strikes == Strikes.Target),
         _ => false,
     };
 
@@ -114,13 +119,25 @@ public sealed class PowerClock
         _ => false,
     };
 
+    /// <summary>The wearer's guard stopped an enemy's hit, or parried it. A blocked hit costs no health, but it is a hit: whoever guards well
+    /// must not lose the power of a tank's set for it.</summary>
+    public bool OnGuard(Power p, bool parry, double now) => p.On switch
+    {
+        Trigger.Hurt => !parry && Fire(p, now),
+        Trigger.Blocked => Fire(p, now),
+        Trigger.Parry => parry && Fire(p, now),
+        _ => false,
+    };
+
     public bool OnDying(Power p, double now) => p.On == Trigger.Dying && Fire(p, now);
 
-    private bool Fire(Power p, double now)
+    /// <param name="hold">The hit counts, but nobody is left to strike: the power waits for the next one.</param>
+    private bool Fire(Power p, double now, bool hold = false)
     {
         if (_set != p.Set) (_set, _count) = (p.Set, 0);
         if (now < _readyAt.GetValueOrDefault(p.Set)) return false;
         if (++_count < p.Every) return false;
+        if (hold) { _count = p.Every - 1; return false; }
         _count = 0;
         _readyAt[p.Set] = now + p.Cooldown;
         return true;

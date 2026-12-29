@@ -48,3 +48,10 @@ public sealed record GearControl(string Line) : INetMessage<GearControl>
     public void Encode(NetWriter w) => w.String(Line);
     public static GearControl Decode(ref NetReader r) => new(r.String(512));
 }
+
+/// <summary>Client to server: whether this player wants their cloak seen.</summary>
+public sealed record CloakWish(bool Show) : INetMessage<CloakWish>
+{
+    public void Encode(NetWriter w) => w.Byte(Show ? (byte)1 : (byte)0);
+    public static CloakWish Decode(ref NetReader r) => new(r.Byte() != 0);
+}

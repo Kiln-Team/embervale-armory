@@ -1,0 +1,40 @@
+{
+ "id": "emf_flameguard_forge",
+ "title": "Flameguard Forge (trial)",
+ "version": "0.1.0",
+ "out": "$GEAR_WORK/forge/mod",
+ "description": "The Armourer's forge by itself, for trying it: a decoration without her menu. In the Embervale Armory pack it opens her menu.",
+ "authors": [
+  "EMF contributors"
+ ],
+ "creatures": [],
+ "props": [
+  {
+   "name": "flameguard_forge",
+   "glb": "$GEAR_WORK/forge/work/forge_turned.glb",
+   "source_model_guid": "f735679c-e440-44a9-a68f-3fcf7611d445",
+   "source_model_json": "../export_chain/models/wpn_dagger_t7_common_01.json",
+   "model_guid": "5b75b633-79f4-4976-a876-1ae6303df43f",
+   "keep_origin": true,
+   "scale": 1.0,
+   "material": 0,
+   "texture": {
+    "albedo_dir": "$GEAR_WORK/forge/tex/forge",
+    "slot": 0,
+    "blocks": true,
+    "flat_size": 64,
+    "material_guid": "5ad635fa-e88b-40ee-b24a-306eadb2ca2a",
+    "emissive_float": "$GEAR_WORK/forge/tex_src/emissive_linear.npy",
+    "emissive_size": 1024,
+    "normal_max": 2048
+   }
+  }
+ ],
+ "icons": {
+  "forge": "icon"
+ },
+ "content_scripts": [
+  "forge_content.lua",
+  "forge_alone.lua"
+ ]
+}

@@ -6,15 +6,25 @@ namespace GearDresser;
 public sealed class GearDresserMod : Mod
 {
     private readonly List<IDisposable> _hud = [];
+    readonly List<EntityId> _props = [];
     private IDisposable? _clean;
+    private CharacterLook? _look;   // as it was before /body
     private static readonly EquipmentSlot[] Order =
         [EquipmentSlot.ArmourHead, EquipmentSlot.ArmourUpperBody, EquipmentSlot.ArmourArms, EquipmentSlot.ArmourLowerBody, EquipmentSlot.ArmourFeet];
 
     public override void OnLoad()
     {
         Commands.Register("dress", OnDress, usage: "<head> <chest> <arms> <legs> <feet> | <Slot>=<item> ...", description: "Test: wear these items");
+        Commands.Register("body", c =>
+        {
+            var me = Me(); var look = Appearance.Of(me) ?? throw new CommandException("no look");
+            _look ??= look;
+            var ok = c.Arg(0) == "back" ? Appearance.Set(me, _look)
+                : Appearance.Set(me, look with { Body = c.Arg(0) == "male" ? BodyType.Male : BodyType.Female, NewProportions = c.Arg(1) == "realistic" });
+            Log.Info($"dresser: body {string.Join(' ', c.Args.ToArray())}: {ok}"); c.Reply(ok ? "ok" : "refused");
+        }, usage: "male|female classic|realistic | back", description: "Test: the body under the armour");
         Commands.Register("pose", OnPose, usage: "where | at x y z yaw | turn yaw | slide dx dz steps ms", description: "Test: place, turn or slide the player");
-        Commands.Register("hold", OnHold, usage: "<item> <bar slot 1-8>", description: "Test: put this weapon in the action bar, the old one goes");
+        Commands.Register("hold", OnHold, usage: "<item> <bar slot 1-8> [bar] [how many]", description: "Test: put this weapon in the action bar, the old one goes");
         Commands.Register("cam", OnCam, usage: "<yaw> <pitch> <distance> <height> | off", description: "Test: a camera that follows the player from a fixed side");
         Commands.Register("swing", OnSwing, usage: "<sequence guid> [times] [ms between]", description: "Test: the player attacks, with the game's own hits");
         Commands.Register("wound", OnWound, usage: "<share of the maximum, 0.4>", description: "Test: sets the player's health");
@@ -26,6 +36,7 @@ public sealed class GearDresserMod : Mod
             var up = double.Parse(c.ArgOrDefault(2, "0.4")!, System.Globalization.CultureInfo.InvariantCulture);
             var id = VfxId.Named("gear-effects", c.Arg(0)); Run(async () => { for (var i = 0; i < 5; i++) { Vfx.PlayAt(id, new WorldPosition(at.X, at.Y + up, at.Z), parameters: with); await Task.Delay(700); } }); c.Reply("ok");
         }, usage: "<block> [rrggbb] [metres up]", description: "Test: one effect of gear-effects at the player");
+        Commands.Register("mortal", c => { var on = c.ArgOrDefault(0, "on") == "on"; Combat.SetInvulnerable(Me(), !on); c.Reply(on ? "can be hurt" : "protected"); }, usage: "[on|off]", description: "Test: the studio's protection off (on) or back (off)");
         Commands.Register("up", c => { var me = Me(); Run(async () => Log.Info($"dresser: up {await Players.Revive(me, 1f)}")); c.Reply("ok"); }, description: "Test: back to life");
         Commands.Register("slay", c =>
         {
@@ -52,8 +63,21 @@ public sealed class GearDresserMod : Mod
         Commands.Register("bag", c =>
         {
             var w = c.ArgOrDefault(0, "")!;
+            if (w == "drop")   // makes room: the first slot whose item has this name goes, for good
+            {
+                var me = Me(); var n = c.Arg(1); var at = (Items.Read(me)?.Slots.ToArray() ?? []).Where(s => s.Count > 0 && s.DisplayName is { } d && d.Contains(n, StringComparison.OrdinalIgnoreCase)).ToArray();
+                if (at.Length == 0) throw new CommandException("nothing called " + n);
+                Run(async () => { var t = await Items.TakeSlot(me, at[0]); Log.Info($"dresser: dropped {at[0].DisplayName}: {t.Status}"); }); c.Reply("dropping"); return;
+            }
             Log.Info("dresser: bag " + string.Join("; ", (Items.Read(Me())?.Slots.ToArray() ?? []).Where(s => s.Count > 0 && s.DisplayName is { } n && n.Contains(w, StringComparison.OrdinalIgnoreCase)).Select(s => $"{s.DisplayName} L{s.Level} {s.Rarity}"))); c.Reply("in the log");
-        }, usage: "[part of a name]", description: "Test: the player's items with level and rarity");
+        }, usage: "[part of a name] | drop <part of a name>", description: "Test: the player's items with level and rarity");
+        Commands.Register("prop", c =>
+        {
+            if (c.Arg(0) == "off") { var gone = _props.Count(e => Build.RemoveProp(e)); _props.Clear(); c.Reply($"{gone} removed"); return; }
+            var p = World.Position(Me())!.Value; double N(int i, double d) => double.Parse(c.ArgOrDefault(i, d.ToString(System.Globalization.CultureInfo.InvariantCulture))!, System.Globalization.CultureInfo.InvariantCulture);
+            var e = Build.PlaceProp(c.Arg(0), new WorldPosition(p.X + N(1, 0), p.Y + N(2, 0), p.Z + N(3, 3)), System.Numerics.Quaternion.CreateFromAxisAngle(System.Numerics.Vector3.UnitY, (float)(N(4, 0) * Math.PI / 180)));
+            if (e.IsNone) throw new CommandException("refused: " + c.Arg(0)); _props.Add(e); c.Reply($"placed {e} {N(3, 3)} m away; my own place {p.X:0.0} {p.Y:0.0} {p.Z:0.0}");
+        }, usage: "<template, its GUID or item> [dx] [dy] [dz] [turn] | off", description: "Test: puts a prop beside the player, or takes mine away");
         Commands.Register("foes", OnFoes, usage: "[radius]", description: "Test: who stands near and how healthy they are");
         Commands.Register("hudoff", c =>
         {
@@ -136,7 +160,7 @@ public sealed class GearDresserMod : Mod
         {
             if (!slot.IsEmpty) { var t = await Items.TakeSlot(me, slot); Log.Info($"dresser: took {slot.DisplayName}: {t.Status}"); }
             if (id == ItemId.None) return;
-            var r = await Items.Give(me, id, 1, null, GiveOptions.None, slot.Slot); Log.Info($"dresser: hold {r.Status} {r.Message}");
+            var r = await Items.Give(me, id, int.Parse(c.ArgOrDefault(3, "1")!), null, GiveOptions.None, slot.Slot); Log.Info($"dresser: hold {r.Status} {r.Message}");
         });
         c.Reply($"slot {n + 1} held {(slot.IsEmpty ? "nothing" : slot.DisplayName)}");
     }

@@ -13,6 +13,7 @@ A pair (the game's dagger pairs) has a parent template and a left and a right on
 weapon, so a pair needs its own few lines (../../fit/gear_fit.lua line 126 has a working one).
 GUIDs of items, names, texts, recipes and visuals are in GUIDS: fixed, never reused. Models and materials keep the
 trials' GUIDs."""
+import os, sys; sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")); import gear_paths  # noqa: E402
 import json
 import os
 import re
@@ -26,6 +27,11 @@ import zone5
 import zone6, endgame
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+import sys as _s; _s.path.insert(0, os.path.join(HERE, "..")); from duskswallow import pack as duskswallow      # the Dusk Swallow, from 0.26.0 on (../duskswallow/pack.py)
+import sys as _s; _s.path.insert(0, os.path.join(HERE, "..")); from unlithour import pack as unlithour      # the Lady of the Unlit Hour, from 0.26.0 on (../unlithour/pack.py)
+import sys as _s; _s.path.insert(0, os.path.join(HERE, "..")); from ivoryrook import pack as ivoryrook      # the Ivory Rook, from 0.26.0 on (../ivoryrook/pack.py)
+VERSION = tuple(map(int, os.environ.get("GEAR_VERSION", "0.0.0").split(".")))
+import sys as _s; _s.path.append(os.path.join(HERE, "../..")); from forge import kindling      # the Flameguard Forge's own workshop, from 0.26.0 on (../../forge/kindling.py)
 FLAME = "../../flameguard"
 LEVEL = 8
 RARE = ("G.ember.item", 1)   # the Keeper's Ember, shared by all four sets for now
@@ -36,6 +42,7 @@ STAFF = "05532bb1-746d-4f37-9616-8a9da4cca667"            # Weapon_T1_2H_Staff_0
 STAFF_LOOK = "61069584-3b1d-475c-a7dd-d89f36a69f0d"
 FIRE_WAND = "2b2a672c-45c1-4455-863e-27756a45a3ad"        # Weapon_T1_1H_Wand_01_Fire
 FIRE_WAND_LOOK = "5e669a01-bec2-43f7-a922-5d0601a61118"
+TIP = {"sundial": " tip = 0.248,", "coralwand": " tip = 0.205,"}   # metres from the game wand's tip (0.523) back towards the hand (+x): the middle of the dial (0.275) and the pearl (0.318)
 FOG_WAND = "85b5e6ce-4a8a-4184-af6e-2ec5adffa62b"         # Weapon_T4_1H_Wand_01_Fog: its cast and its own effect
 FOG_WAND_LOOK = "32dda566-85f7-4961-8e8c-6ed1daac99f0"
 
@@ -267,6 +274,9 @@ WEAPONS = [
      "inputs": [("copper", 6), ("hardwood", 3), ("amber", 4), ("linen", 2)], "icon": "--fill 1.1"},
 ]
 WEAPONS += zone3.weapons(still, skinned, STAFF, STAFF_LOOK, FIRE_WAND, FIRE_WAND_LOOK) + zone4.weapons(still, skinned, STAFF, STAFF_LOOK, FIRE_WAND, FIRE_WAND_LOOK) + zone5.weapons(still, skinned, STAFF, STAFF_LOOK, FIRE_WAND, FIRE_WAND_LOOK) + zone6.weapons(still, skinned, STAFF, STAFF_LOOK, FIRE_WAND, FIRE_WAND_LOOK) + endgame.weapons(still, skinned, STAFF, STAFF_LOOK, FIRE_WAND, FIRE_WAND_LOOK)
+if duskswallow.ON: WEAPONS += duskswallow.weapons(still)
+if unlithour.ON: WEAPONS += unlithour.weapons(skinned, STAFF, STAFF_LOOK)
+if ivoryrook.ON: WEAPONS += ivoryrook.weapons(still)
 GUIDS = {
     **zone3.GUIDS, **zone4.GUIDS, **zone5.GUIDS, **zone6.GUIDS, **endgame.GUIDS,
     "wingcase": {"item": "c3d02ef6-b776-4d4d-88f8-ee5356e71135", "name": "ff4388c4-d853-4bf7-8edb-80d1ffd2011d", "desc": "b7b92885-6ee9-4d4d-8532-337c0ee755cf", "recipe": "98cbdb99-e42f-467c-96e8-b7601b4e1a32", "visual": "88080958-dad9-4863-b3d2-24f691880583"},
@@ -293,6 +303,9 @@ GUIDS = {
 }
 # the plain copies: a bow or staff of a later zone copies the game's of its tier (balance.weapon)
 for w in WEAPONS: w["clone"] = balance.weapon(w["clone"], w.get("level"))
+if duskswallow.ON: GUIDS.update(duskswallow.GUIDS)
+if unlithour.ON: GUIDS.update(unlithour.GUIDS)
+if ivoryrook.ON: GUIDS.update(ivoryrook.GUIDS)
 # the game's records the Embervale script's MAT and PERK tables lack (read in export_rare/items_all.tsv, export_perks/perk_names.tsv)
 MATS = balance.merge({"spores": "ac7a1c00-196c-4c0e-b8b4-edca46552701", "shroud_liquid": "aee4a0fa-8b2f-4cac-adfe-9a57ebd62c6e",
         "mycelium": "689fce88-018b-4b0f-9b28-2cc478e0c0e6", "dead_wood": "30223f80-743d-45f7-b89c-5e7e9d0c55d0",
@@ -300,6 +313,7 @@ MATS = balance.merge({"spores": "ac7a1c00-196c-4c0e-b8b4-edca46552701", "shroud_
         "copper": "f00faea6-1d70-4209-9b18-0f225e06ae45", "linen": "c9e1e0eb-2cb9-4113-8e1f-c08509fdec2d", "amber": "25e6f60d-44a2-4a39-82d0-92391a2a995f",
         "scales": "dd74ca87-476b-4287-ae12-53f927c2d226", "indigo": "4410780b-79d5-4227-be50-d2a9a5a19782", "hardwood": "18272f9d-0021-4149-9776-4cfcdf2394a9"},
                      zone3.MATS, zone4.MATS, zone5.MATS, zone6.MATS, endgame.MATS)
+if unlithour.ON: MATS = balance.merge(MATS, unlithour.MATS)
 PERKS = {"ice": "07e696d7-85d7-4d29-a57b-266ff40b47e8", "armor_ice": "d0886b73-4113-4ebc-9598-db2daef40e26", "lightning": "2cb11a61-51c5-416c-94ce-600423ead504", "bash": "6113ddd9-7d1b-4e44-a1fd-67b62080b110", "fog": "a9290847-546b-4307-bcc3-46e6886bb406",
          "mana_on_hit": "37d6ddc9-3156-42e6-a766-88b40bd6432b", "mana_currents": "f26b8157-26de-4694-8fc7-08d38bae639d",
          "max_mana": "3215c04a-1d1d-437d-8272-b6d36f9eb4fd", "crit_chance_magic": "7fb53c26-70c0-463a-a4bb-eb03947d92ee",
@@ -336,6 +350,7 @@ LOOP = '''}) do
 	end
 	for _, c in ipairs(look.components) do
 		if c.type == "keen::ecs::ModelResource" then c.value.model = g.model end
+		if p.tip and c.type == "keen::ecs::VfxComponent" then c.value.attachmentOffset.localOffset.x = p.tip end   -- the game wand's own effect hangs 0.523 m up; ours is shorter
 		if hand and c.type == "keen::ecs::SlotAttachment" then c.value.attachmentSlot = hand end
 	end
 	if hand then print("HAND " .. p.debug .. " " .. hand) end
@@ -484,11 +499,19 @@ def armourer(lua):
 
 
 def icon_dir(key):
+    if key in ivoryrook.GUIDS: return "../ivoryrook/icons/set_" + key
+    if key in unlithour.GUIDS: return "../unlithour/icons/set_" + key
+    if key in duskswallow.GUIDS: return "../duskswallow/icons/set_" + key
     """a weapon's picture; one with swinging parts (GEAR_SWING) has a new one in icons_v2 (kit3/weapon_icons.sh)"""
     done = os.path.join(HERE, "..", "fine", "icons.json")              # the finished weapons (fine/weapon_icon.py)
     if armour.FINE and os.path.isdir(os.path.join(HERE, "icons_f", "w_" + key)) and json.load(open(done)).get(key, [None])[0]: return "icons_f/w_" + key
     new = "icons_v2/" + key
     return new if "set_%s:" % key in os.environ.get("GEAR_SWING", "") and os.path.isdir(os.path.join(HERE, new)) else "icons/" + key
+
+
+def outside(name):
+    """a trial pack's table; $GEAR_WORK in it is the working folder (gear_paths.py)"""
+    return json.loads(open(os.path.join(HERE, name), encoding="utf-8").read().replace("$GEAR_WORK", gear_paths.WORK))
 
 
 def main():
@@ -535,7 +558,7 @@ def main():
         look = '"%s"' % STAFF_LOOK if still else w["look"]               # swinging parts move only under a look with an animation graph, and the graph must know the staff's joints
         rows.append('\t{ g = { %s },\n\t  debug = "%s", name = "%s", clone = %s, look = %s,%s icon = "set_%s", level = %s, rarity = "%s",\n\t  text = "%s",\n\t  perks = { %s },\n'
                     '\t  inputs = { %s, { %s, %d } },\n\t  edit = function(it, d, s) %s end },\n'
-                    % (", ".join('%s = "%s"' % kv for kv in g.items()), w["debug"], w["name"], w["clone"], look, " hand_of = %s," % w["look"] if still else "", w["key"], w.get("level", "LEVEL"), balance.rarity(w.get("level")),
+                    % (", ".join('%s = "%s"' % kv for kv in g.items()), w["debug"], w["name"], w["clone"], look, (" hand_of = %s," % w["look"] if still else "") + TIP.get(w["key"], ""), w["key"], w.get("level", "LEVEL"), balance.rarity(w.get("level")),
                        "%s Weapon of the %s set." % (w["text"], w["set"]), ", ".join("PERK." + balance.perk(p, w.get("level")) for p in w["perks"]),
                        ", ".join("{ MAT.%s, %d }" % i for i in w["inputs"]), rare, count, w["edit"]))
     pack["props"] += pairs.props({w["key"]: w["model"]["texture"]["material_guid"] for w in WEAPONS})
@@ -583,9 +606,18 @@ def main():
     if tuple(map(int, os.environ.get("GEAR_VERSION", "0.0.0").split("."))) >= (0, 24, 0):      # 0.23.4 keeps its two long groups
         import menu
         guids += json.load(open(os.path.join(HERE, "menu_guids.json"))).values() if os.path.exists(os.path.join(HERE, "menu_guids.json")) else []; assert len(guids) == len(set(guids)), "a GUID is used twice"
+        if VERSION >= (0, 26, 0): lua = kindling.workshop(lua)          # the Kindled recipes to the forge's own workshop, before the menus are sorted
         assert lua.count("\ncontent.finish()") == 1; lua = lua.replace("\ncontent.finish()", "\n" + menu.lua(armour.SETS, WEAPONS, __import__("bonus").ROLE_OF) + "content.finish()")
-    pack["content_scripts"] = ["sets_v1_content.lua"]
-    for name, text in (("sets_v1_content.lua", lua.replace(mark, block + mark)), ("sets_v1.json", json.dumps(pack, indent=1) + "\n")):
+    if tuple(map(int, os.environ.get("GEAR_VERSION", "0.0.0").split("."))) >= (0, 25, 0):      # the Armourer's forge (../../forge)
+        F = outside("../../forge/forge.json"); p = F["props"][0]; p["source_model_json"] = "../" + p["source_model_json"]
+        pack["props"].append(p); pack["icons"]["forge"] = "../../forge/icon"; guids += json.load(open(os.path.join(HERE, "../../forge/forge_guids.json"))).values(); assert len(guids) == len(set(guids)), "a GUID is used twice"
+        assert lua.count("\ncontent.finish()") == 1; lua = lua.replace("\ncontent.finish()", "\n" + (kindling.forge if VERSION >= (0, 26, 0) else str)(open(os.path.join(HERE, "../../forge/forge_content.lua"), encoding="utf-8").read()) + "content.finish()")
+    if VERSION >= (0, 26, 0):                                         # the mark that hides a cloak under every glider (../../gliders/glide_mark.lua)
+        assert lua.count("\ncontent.finish()") == 1; lua = lua.replace("\ncontent.finish()", "\n" + open(os.path.join(HERE, "../../gliders/glide_mark.lua"), encoding="utf-8").read() + "content.finish()")
+        guids += ["f8c9e136-5a32-44ef-9f12-f86bf0a729c3", "a15a81bf-c12a-4b69-a430-5ba1a31844e8"]; assert len(guids) == len(set(guids)), "a GUID is used twice"
+    pack["content_scripts"] = ["sets_v1_content.lua"]; lua = lua.replace(mark, block + mark)
+    kindling.recipes(lua, VERSION)                                    # how many recipes each workshop has; stops above the limit, before anything is written
+    for name, text in (("sets_v1_content.lua", lua), ("sets_v1.json", json.dumps(pack, indent=1) + "\n")):
         with open(os.path.join(HERE, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
     print("wrote sets_v1.json (%d props) and sets_v1_content.lua (%d set weapons)" % (len(pack["props"]), len(WEAPONS)))

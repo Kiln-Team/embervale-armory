@@ -8,7 +8,7 @@ This repository may be public one day, with its whole history. What is committed
 - **personal data**: real names, e-mail addresses, the user name of your PC, absolute paths, names of servers, worlds, characters and saves; also inside pictures, project files and built files
 - **files from the game** or made from it: exports, models, skeletons, animations, textures, icons. The README says which ones you need and how to export your own
 
-Built files, models and pictures do not belong here either; the only exception are the moving pictures of the mod's page in `docs/media`. Paths outside the repository come from `gear_paths.py` and `settings.sh`.
+Built files, models and pictures do not belong here either; the only exception are the pictures of the mod's page in `docs/media`. Paths outside the repository come from `gear_paths.py` and `settings.sh`.
 
 `check_repo.py` looks for all this. Switch its hook on once in every clone, then every push is checked first:
 

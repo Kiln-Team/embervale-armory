@@ -9,6 +9,9 @@ import json, os, uuid
 import balance
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+import sys as _s; _s.path.insert(0, os.path.join(HERE, "..")); from duskswallow import pack as duskswallow      # the Dusk Swallow, from 0.26.0 on (../duskswallow/pack.py)
+import sys as _s; _s.path.insert(0, os.path.join(HERE, "..")); from unlithour import pack as unlithour      # the Lady of the Unlit Hour, from 0.26.0 on (../unlithour/pack.py)
+import sys as _s; _s.path.insert(0, os.path.join(HERE, "..")); from ivoryrook import pack as ivoryrook      # the Ivory Rook, from 0.26.0 on (../ivoryrook/pack.py)
 MOD = os.path.join(HERE, "..", "..", "effects")
 # A buff copy shares its value list with the buff it was copied from (Kiln 0.2.0-dev.33.30): with a food buff as the base all copies wrote into one list, the
 # food's own. So the base is a good buff WITHOUT values, no effects, not saved; values Kiln adds to it get a list of their own.
@@ -34,6 +37,9 @@ SETS = {"tank": "flameguard noonlion amberback stonecoil emberforged glacierhear
         "work": "harvest copperwarden steppewarden oasis snowdrift lilypad",
         "eclipse": "eclipse", "kintsugi": "kintsugi", "springjaw": "springjaw", "stormcrown": "stormcrown"}
 ROLE_OF = {s: r for r, l in SETS.items() for s in l.split()}
+if duskswallow.ON: ROLE_OF[duskswallow.KEY], ROLE[duskswallow.KEY], balance.RING_OF[duskswallow.KEY] = duskswallow.KEY, duskswallow.ROLE, duskswallow.RING
+if unlithour.ON: ROLE_OF[unlithour.KEY], ROLE[unlithour.KEY], balance.RING_OF[unlithour.KEY] = unlithour.KEY, unlithour.ROLE, unlithour.RING
+if ivoryrook.ON: ROLE_OF[ivoryrook.KEY], ROLE[ivoryrook.KEY], balance.RING_OF[ivoryrook.KEY] = ivoryrook.KEY, ivoryrook.ROLE, ivoryrook.RING
 
 
 # The power of a full set (effects/data/powers.json, src/Core/Powers.cs): burst is a factor of BURST, about one weapon hit of the level.
@@ -102,6 +108,12 @@ LOOK = {
     "stormcrown": dict(block="power_hit-spark", color="#fff0a0", size=1.7, each=True),
 }
 
+if duskswallow.ON: POWER[duskswallow.KEY], LOOK[duskswallow.KEY] = duskswallow.POWER, duskswallow.LOOK
+
+if unlithour.ON: POWER[unlithour.KEY], LOOK[unlithour.KEY] = unlithour.POWER, unlithour.LOOK
+
+if ivoryrook.ON: POWER[ivoryrook.KEY], LOOK[ivoryrook.KEY] = ivoryrook.POWER, ivoryrook.LOOK
+
 
 def power(key, level):
     """the row of powers.json, with the burst's damage for the set's level"""
@@ -114,14 +126,14 @@ def power_text(key, level):
     p = power(key, level)
     if not p: return ""
     every = {2: "second", 3: "third", 4: "fourth", 5: "fifth"}
-    when = {"kill": "slaying an enemy", "crit": "a critical hit", "hurt": "being hit", "low": "falling below %d%% health" % round(100 * p.get("below", 0)),
+    when = {"kill": "slaying an enemy", "crit": "a critical hit", "hurt": "being hit", "blocked": "every %s hit you block" % every[p["every"]] if "every" in p else "blocking a hit", "parry": "a parry", "low": "falling below %d%% health" % round(100 * p.get("below", 0)),
             "dying": "a killing blow", "hit": "every %s hit" % every[p["every"]] if "every" in p else "hitting an enemy below %d%% health" % round(100 * p.get("below", 0))}[p["on"]]
     does = []
     if p["on"] == "dying": does.append("leaves you standing with %d%% health, safe for %d s" % (round(100 * p["heal"]), p["safe"]))
     if "burst" in p:
         n = p.get("targets", 1)
-        does.append("deals %d damage to " % p["burst"] + ("the attacker" if p["on"] == "hurt" else "the target") if p.get("strikes") != "near"
-                    else "deals %d damage to %s within %d m" % (p["burst"], "another enemy" if n == 1 else "up to %d %senemies" % (n, "" if p["on"] in ("hurt", "low") else "other "), p["radius"]))
+        does.append("deals %d damage to " % p["burst"] + ("the attacker" if p["on"] in ("hurt", "blocked", "parry") else "the target") if p.get("strikes") != "near"
+                    else "deals %d damage to %s within %d m" % (p["burst"], "another enemy" if n == 1 else "up to %d %senemies" % (n, "" if p["on"] in ("hurt", "low", "blocked", "parry") else "other "), p["radius"]))
     gets = (["%d%% health" % round(100 * p["heal"])] if "heal" in p and p["on"] != "dying" else []) + ["%d %s" % (p[k], k) for k in ("mana", "stamina") if k in p]
     if gets: does.append("restores " + " and ".join(gets) + (" to you and friends within %d m" % p["radius"] if p.get("friends") else ""))
     cd = p.get("cooldown", 0)

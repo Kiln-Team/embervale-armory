@@ -10,6 +10,8 @@ public sealed class Settings
     public Strength Strength { get; set; } = Strength.Flashy;
     [Comment("Show the effects at all, in this game only.")]
     public bool Effects { get; set; } = true;
+    [Comment("Show your own cloak. Off: it sits in the second ring slot, where nobody sees it, and still gives its bonus.")]
+    public bool ShowCloak { get; set; } = true;
 }
 
 public sealed class ServerSettings
@@ -29,10 +31,15 @@ public sealed class GearEffectsMod : Mod
     private ServerSide _server = null!;
     private SetBonuses _bonuses = null!;
     private SetPowers _powers = null!;
+    private Guards _guards = null!;
     private CloakSlot _cloaks = null!;
+    private GlideCloak _glide = null!;
     private ClientSide? _client;               // main thread
     private NetChannel _net = null!;
+    private NetChannel _wishes = null!;        // of its own, so that an older version on the other side still gets the rest
+    private readonly Dictionary<NetPeer, bool> _shows = [];   // tick thread: what joined players said
     private ModConfig<Settings>? _settings;
+    private volatile bool _showCloak = true;   // this game's own player
     private readonly ulong _flashSession = (ulong)System.Diagnostics.Stopwatch.GetTimestamp();
     private uint _flashes;
 
@@ -50,11 +57,18 @@ public sealed class GearEffectsMod : Mod
         var powers = PowerTable.Parse(Encoding.UTF8.GetString(Context.Files.ReadAllBytes("data/powers.json")).TrimStart('\uFEFF'));
         _powers = new SetPowers(Log, powers, _bonuses.FullSetOf, () => world.Value.SetPowers, Flash);
         _powers.Listen();
-        _cloaks = new CloakSlot(Log);
+        var guards = GuardTable.Parse(Encoding.UTF8.GetString(Context.Files.ReadAllBytes("data/guards.json")).TrimStart('\uFEFF'));
+        _guards = new Guards(Log, guards, _powers, _server.GuardOf, Flash);
+        _guards.Listen();
+        _cloaks = new CloakSlot(Log, Hides);
+        _glide = new GlideCloak(Log, () => true);
+        _wishes = Network.Channel("gear-effects:cloak", version: "1", required: false)
+            .Register<CloakWish>((m, c) => { _shows[c.Sender] = m.Show; _cloaks.Forget(c.Sender.Player); }, NetDirection.ToServer);
+        _wishes.Ready += peer => { if (peer.IsServer) Client.Post(SendWish); };
         if (Client.Available && Client.IsClient)
         {
             _settings = Config.Register<Settings>(ConfigKind.Client);
-            _client = new ClientSide(Log, Context, LoadTable()) { Powers = powers };
+            _client = new ClientSide(Log, Context, LoadTable()) { Powers = powers.Concat(guards.Looks).ToDictionary() };
             TakeSettings();
             _settings.Changed += _ => Client.Post(TakeSettings);
             Client.Tick += OnClientTick;
@@ -77,7 +91,19 @@ public sealed class GearEffectsMod : Mod
         if (_client is null || _settings is null) return;
         _client.Tuning.Strength = _settings.Value.Strength;
         _client.Tuning.On = _settings.Value.Effects;
+        _client.Tuning.Cloak = _showCloak = _settings.Value.ShowCloak;
+        SendWish();
         _client.Changed();
+    }
+
+    /// <summary>In a joined game the world's side moves the clasp, so it has to know. Main thread.</summary>
+    private void SendWish() { if (Client.IsRemote) _wishes.SendToServer(new CloakWish(_showCloak)); }
+
+    private bool Hides(EntityId player)
+    {
+        foreach (var gone in _shows.Keys.Where(p => p.State == NetPeerState.Closed).ToArray()) _shows.Remove(gone);
+        foreach (var (peer, show) in _shows) if (peer.Player == player) return !show;
+        return !_showCloak && IsHost(player);
     }
 
     private void OnTick(in TickInfo tick)
@@ -88,6 +114,7 @@ public sealed class GearEffectsMod : Mod
         _bonuses.Step(tick);
         _powers.Step(tick);
         _cloaks.Step(tick);
+        _glide.Step();
     }
     private void OnClientTick(in TickInfo tick) => _client?.Step();
 
@@ -98,9 +125,10 @@ public sealed class GearEffectsMod : Mod
         _net.SendToAll(picture);
     }
 
-    private void Flash(Power p, WorldPosition at)
+    private void Flash(Power p, WorldPosition at) => Flash(p.Set, at);
+    private void Flash(string look, WorldPosition at)
     {
-        var flash = new GearFlash(_flashSession, ++_flashes, p.Set, at.X, at.Y, at.Z);
+        var flash = new GearFlash(_flashSession, ++_flashes, look, at.X, at.Y, at.Z);
         if (_client is { } c) Client.Post(() => c.Take(flash));   // as in Publish
         _net.SendToAll(flash);
     }
@@ -130,6 +158,10 @@ public sealed class GearEffectsMod : Mod
                 return;
             case "power":
                 Say(c.Source.Player.IsNone ? "only a player has a set's power" : _powers.Describe(c.Source.Player, ClientSide.Now));
+                return;
+            case "guard":
+                ForEverybody();
+                Say(who.IsNone ? "only a player can look at a guard" : _guards.Preview(c.Arg(1), c.Count > 2 && c.Arg(2).Equals("parry", StringComparison.OrdinalIgnoreCase), who));
                 return;
             case "drawn":
                 ForEverybody();
@@ -180,7 +212,8 @@ public sealed class GearEffectsMod : Mod
                 if (a[0] == "reload") c.Table = LoadTable();
                 else if (a[0] == "probe") c.Probe();
                 else Log.Info($"gearfx: {Control.Run(a, c.Table, c.Tuning, ClientSide.IsSlot)}");
-                if (a[0] is "strength" or "on" or "off") Keep(c.Tuning.Strength, c.Tuning.On);
+                if (a[0] is "strength" or "on" or "off" or "cloak") Keep(c.Tuning.Strength, c.Tuning.On, c.Tuning.Cloak);
+                if (a[0] == "cloak") { _showCloak = c.Tuning.Cloak; SendWish(); }
             }
             catch (Exception e) { Log.Warn($"gearfx: '{line}': {e.Message}"); }
             c.Changed();
@@ -188,11 +221,12 @@ public sealed class GearEffectsMod : Mod
     }
 
     /// <summary>Into kiln/config/gear-effects-client.json, so that it holds after a restart; configs are written on the tick thread.</summary>
-    private void Keep(Strength strength, bool on) => Context.Scheduler.Post(() =>
+    private void Keep(Strength strength, bool on, bool cloak) => Context.Scheduler.Post(() =>
     {
         if (_settings is not { } s) return;
         s.Value.Strength = strength;
         s.Value.Effects = on;
+        s.Value.ShowCloak = cloak;
         s.Save();
     });
 }

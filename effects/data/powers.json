@@ -29,6 +29,9 @@
   {"set": "eclipse", "name": "Both Halves", "on": "crit", "cooldown": 3, "burst": 100, "mana": 15, "block": "power_hit-shadow", "color": "#ffb050", "size": 1.4, "each": true},
   {"set": "kintsugi", "name": "Golden Seam", "on": "dying", "cooldown": 300, "heal": 0.35, "safe": 2, "block": "power_aura-burst", "color": "#ffc040", "size": 1.1},
   {"set": "springjaw", "name": "Chain Trap", "on": "kill", "cooldown": 2, "burst": 175, "strikes": "near", "targets": 8, "radius": 6, "block": "power_ground-tether"},
-  {"set": "stormcrown", "name": "Crown Lightning", "on": "crit", "cooldown": 3, "burst": 100, "strikes": "near", "targets": 4, "radius": 10, "block": "power_hit-spark", "color": "#fff0a0", "size": 1.7, "each": true}
+  {"set": "stormcrown", "name": "Crown Lightning", "on": "crit", "cooldown": 3, "burst": 100, "strikes": "near", "targets": 4, "radius": 10, "block": "power_hit-spark", "color": "#fff0a0", "size": 1.7, "each": true},
+  {"set": "duskswallow", "name": "Not Yet Summer", "on": "kill", "cooldown": 2, "heal": 0.04, "stamina": 25, "block": "power_aura-burst", "color": "#c8503a", "size": 0.8},
+  {"set": "unlithour", "name": "Lights Out", "on": "hit", "below": 0.2, "cooldown": 4, "burst": 112, "mana": 20, "block": "power_hit-shadow", "color": "#9068e0", "size": 1.2, "each": true},
+  {"set": "ivoryrook", "name": "Castling", "on": "hurt", "cooldown": 5, "heal": 0.02, "stamina": 25, "block": "power_aura-plates", "color": "#f0dcae", "size": 0.8}
  ]
 }

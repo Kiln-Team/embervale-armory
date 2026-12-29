@@ -1,0 +1,35 @@
+"""python ivoryrook/twin.py: the female chest as a twin of the finished one. The rough pieces (glb/chest_rigged.glb and fem/glb/...) have the same points in the same order; the finished chest is the first of them with new
+places in the picture. So the twin is the finished chest with every point moved to where the female one has it: same faces, same uv, same weights, and the same pictures. -> ../ivoryrook_f/glb/chest_fem_rigged.glb"""
+import os, sys; sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")); import gear_paths  # noqa: E402
+import json, os, struct, sys
+import numpy as np
+sys.path.insert(0, (gear_paths.WORK + "/py"))
+from scipy.spatial import cKDTree
+ME = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(ME, "..", "ivoryrook_f", "glb")
+
+
+def load(f): b = open(f, "rb").read(); n = struct.unpack("<I", b[12:16])[0]; return json.loads(b[20:20 + n]), bytearray(b[28 + n:])
+def prims(J): return [p for m in J["meshes"] for p in m["primitives"] if "JOINTS_0" in p["attributes"]]
+def view(J, B, a, k=3): c = J["accessors"][a]; v = J["bufferViews"][c["bufferView"]]; assert c["componentType"] == 5126 and v.get("byteStride", 4 * k) == 4 * k; o = v.get("byteOffset", 0) + c.get("byteOffset", 0); return np.frombuffer(B, np.float32, c["count"] * k, o).reshape(-1, k)
+def all_(f, name): J, B = load(f); return np.concatenate([view(J, B, p["attributes"][name]) for p in prims(J)])
+
+
+def main():
+    rough, fem = (os.path.join(ME, *x, "glb", "chest_rigged.glb") for x in ((), ("fem",))); P0, N0, P1, N1 = all_(rough, "POSITION"), all_(rough, "NORMAL"), all_(fem, "POSITION"), all_(fem, "NORMAL")
+    from collections import Counter
+    uv = lambda f: (lambda J, B: np.concatenate([view(J, B, p["attributes"]["TEXCOORD_0"], 2) for p in prims(J)]))(*load(f))
+    U0, U1 = uv(rough), uv(fem); assert P0.shape == P1.shape, "the two rough chests have different points"; run = np.r_[0, np.cumsum(np.abs(np.diff(P0, axis=0)).max(1) > 0)]      # the exporter orders the copies of one point by their normals, which the cut turns: put the female copies into the common order, by their uv
+    k = lambda U: np.lexsort((np.round(U[:, 1], 5), np.round(U[:, 0], 5), run)); o = np.empty(len(P0), int); o[k(U0)] = k(U1); P1, N1, U1 = P1[o], N1[o], U1[o]
+    assert np.abs(U0 - U1).max() < 1e-4, "the two rough chests do not match point for point"; print("TWIN rough chests match: %d points, %d put in order, moved at most %.1f mm" % (len(P0), (o != np.arange(len(o))).sum(), np.linalg.norm(P0 - P1, axis=1).max() * 1000))
+    J, B = load(os.path.join(D, "chest_rigged.glb")); T = cKDTree(P0); worst = 0; moved = []
+    for p in prims(J):
+        a, n = p["attributes"]["POSITION"], p["attributes"]["NORMAL"]; P, N = view(J, B, a).copy(), view(J, B, n).copy(); d, i = T.query(P, 24); worst = max(worst, d[:, 0].max()); ok = d < d[:, :1] + 2e-6; s = np.where(ok, (N0[i] * N[:, None]).sum(-1), -9); b = i[np.arange(len(P)), s.argmax(1)]
+        spread = np.where(ok, np.linalg.norm(P1[i] - P1[b][:, None], axis=-1), 0).max(); assert spread < 5e-4, ("one place goes to two", spread)
+        Q = P1[b] + (P - P0[b]); view_ = lambda ac, x: B.__setitem__(slice(*(lambda o: (o, o + x.size * 4))(J["bufferViews"][J["accessors"][ac]["bufferView"]].get("byteOffset", 0) + J["accessors"][ac].get("byteOffset", 0))), x.astype(np.float32).tobytes()); view_(a, Q)
+        # the normal turns as the rough one's does
+        r0, r1 = N0[b], N1[b]; v = np.cross(r0, r1); c = (r0 * r1).sum(-1, keepdims=True); M = N * c + np.cross(v, N) + v * (v * N).sum(-1, keepdims=True) / np.maximum(1 + c, .05); view_(n, M / np.maximum(np.linalg.norm(M, axis=1, keepdims=True), 1e-9)); J["accessors"][a].update(min=Q.min(0).tolist(), max=Q.max(0).tolist()); moved.append(np.linalg.norm(Q - P, axis=1).max())
+    assert worst < 1e-4, worst; j = json.dumps(J).encode(); j += b" " * (-len(j) % 4); out = os.path.join(D, "chest_fem_rigged.glb"); open(out, "wb").write(struct.pack("<4sII", b"glTF", 2, 28 + len(j) + len(B)) + struct.pack("<I4s", len(j), b"JSON") + j + struct.pack("<I4s", len(B), b"BIN\0") + bytes(B))
+    print("TWIN %d points, found again within %.4f mm, moved at most %.1f mm; same faces, uv and weights" % (len(T.data), worst * 1000, max(moved) * 1000))
+
+
+if __name__ == "__main__": main()

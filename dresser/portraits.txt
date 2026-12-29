@@ -33,3 +33,6 @@
 7 Springjaw Helm,Harness,Gloves,Leggings,Boots Cloak SnapDecision
 7 Stormcrown Mask,Harness,Bracers,Leggings,Talons Cloak HighestPoint
 1 Flameguard Helmet,Chest,Arms,Legs,Boots Cloak MorningStar
+7 Duskswallow Mask,Tailcoat,Gloves,Breeches,Boots Tails SmallTalk
+7 Unlithour Hennin,Gown,Sleeves,Breeches,Boots Veil FiveToTwelve
+7 Ivoryrook Helm,Cuirass,Gauntlets,Breeches,Sabatons Cape CheckPlease

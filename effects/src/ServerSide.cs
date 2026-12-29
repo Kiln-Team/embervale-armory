@@ -105,6 +105,15 @@ internal sealed class ServerSide(Logger log, Func<EffectTable> table, Action<Gea
         }
     }
 
+    /// <summary>What a player guards with: the shield while the game has it on the arm (a two-hand weapon puts it away), and what is held.</summary>
+    public (string? Shield, string? Weapon) GuardOf(EntityId player)
+    {
+        if (Players.Find(player)?.Equipment is not { } eq) return (null, null);
+        var shield = eq[PlayerEquipSlot.Shield];
+        var put = Impacts(player).Item2 is { } id && id != (shield.IsNone ? 0 : shield.Id);
+        return (shield.IsNone || put ? null : shield.Name, eq.Held is { IsNone: false } held ? held.Name : null);
+    }
+
     private string? KeyOf(PlayerItem item)
     {
         var id = item.Id;

@@ -1,3 +1,4 @@
+-- (for scripts before 0.26.0; from then on ../../forge/kindling_test.lua plays the whole script and looks at both menus)
 -- plays the menu block on a stand-in: every recipe of the pack in two long groups; table.insert copies, as EML's records do
 local function copy(t) if type(t) ~= "table" then return t end local o = {} for k, v in pairs(t) do o[k] = copy(v) end return o end
 local src = io.open("new_content.lua"):read("*a")

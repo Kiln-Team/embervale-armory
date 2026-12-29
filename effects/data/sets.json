@@ -735,6 +735,69 @@
      "buff": "15eaf11a-2553-4c7c-9df9-6f201d98d8d3"
     }
    ]
+  },
+  {
+   "key": "duskswallow",
+   "name": "Dusk Swallow",
+   "pieces": [
+    "Armor_Set_DuskswallowMask",
+    "Armor_Set_DuskswallowTailcoat",
+    "Armor_Set_DuskswallowGloves",
+    "Armor_Set_DuskswallowBreeches",
+    "Armor_Set_DuskswallowBoots"
+   ],
+   "tiers": [
+    {
+     "pieces": 3,
+     "buff": "38d3ebd4-59e0-4f79-9400-eda69c7a6f3a"
+    },
+    {
+     "pieces": 5,
+     "buff": "d49a4085-c4fd-467f-bf14-1ce49b0b44bd"
+    }
+   ]
+  },
+  {
+   "key": "unlithour",
+   "name": "Lady of the Unlit Hour",
+   "pieces": [
+    "Armor_Set_UnlithourHennin",
+    "Armor_Set_UnlithourGown",
+    "Armor_Set_UnlithourSleeves",
+    "Armor_Set_UnlithourBreeches",
+    "Armor_Set_UnlithourBoots"
+   ],
+   "tiers": [
+    {
+     "pieces": 3,
+     "buff": "c6bc168b-db07-410b-95b9-2dd26b0241ce"
+    },
+    {
+     "pieces": 5,
+     "buff": "6d7486ea-ffa8-4b9a-b67d-29b4e41e1548"
+    }
+   ]
+  },
+  {
+   "key": "ivoryrook",
+   "name": "Ivory Rook",
+   "pieces": [
+    "Armor_Set_IvoryrookHelm",
+    "Armor_Set_IvoryrookCuirass",
+    "Armor_Set_IvoryrookGauntlets",
+    "Armor_Set_IvoryrookBreeches",
+    "Armor_Set_IvoryrookSabatons"
+   ],
+   "tiers": [
+    {
+     "pieces": 3,
+     "buff": "57b6fe7e-4701-46bc-a403-7e4a0fa4fbf4"
+    },
+    {
+     "pieces": 5,
+     "buff": "eb899d39-bd4e-4851-8467-84a8b68aca19"
+    }
+   ]
   }
  ]
 }

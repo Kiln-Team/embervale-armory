@@ -9,7 +9,7 @@
   GEAR_STAGE       an empty folder on the game's drive for the offline checks            <repo>/work/_gear_stage
   GEAR_STUDIO      the camera tool the film scripts drive (not part of this repository)  <repo>/work/studio
   GEAR_KILN_TESTS  the console bridge kb.py of the picture scripts (not included)        <repo>/work/kiln-tests
-  GEAR_DUMPS       other dumps of the game that media/cine reads                         <repo>/work/dumps
+  GEAR_DUMPS       other dumps of the game for media/cine and gliders                    <repo>/work/dumps
 
 Paths must have no spaces, the shell scripts do not quote them."""
 import os

@@ -12,6 +12,9 @@ import zone5
 import zone6, endgame
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+import sys as _s; _s.path.insert(0, os.path.join(HERE, "..")); from duskswallow import pack as duskswallow      # the Dusk Swallow, from 0.26.0 on (../duskswallow/pack.py)
+import sys as _s; _s.path.insert(0, os.path.join(HERE, "..")); from unlithour import pack as unlithour      # the Lady of the Unlit Hour, from 0.26.0 on (../unlithour/pack.py)
+import sys as _s; _s.path.insert(0, os.path.join(HERE, "..")); from ivoryrook import pack as ivoryrook      # the Ivory Rook, from 0.26.0 on (../ivoryrook/pack.py)
 D = "../../export_2026-12-23_armor/models/armor_w_ear_tank_01_"
 CHEST_SRC, HEAD_SRC = "59783085-bfbd-40d9-b546-05d66f2f9204", "a3cfe6ce-757c-4a9a-ac61-2610cf3ed331"
 DONOR = "4c5df886-5a06-4a86-a4a8-c4d26ccad2fa"               # a game material with an emissive image
@@ -219,6 +222,9 @@ SETS = {
 }
 SETS.update(zone3.sets(WORK))
 SETS.update(zone4.sets(WORK)); SETS.update(zone5.sets(WORK)); SETS.update(zone6.sets(WORK)); SETS.update(endgame.sets(WORK))
+if duskswallow.ON: SETS.update(duskswallow.sets(balance, endgame.COVER, endgame.MEDIUM))
+if unlithour.ON: SETS.update(unlithour.sets(balance, endgame.COVER, endgame.MEDIUM))
+if ivoryrook.ON: SETS.update(ivoryrook.sets(balance, endgame.COVER, endgame.MEDIUM))
 G = {s: json.load(open(os.path.join(HERE, v["dir"], "guids.json"))) for s, v in SETS.items()}
 # trousers of their own for the sets that borrowed the game's (<set>_f/glb/legs_rigged.glb, made in <set>_l); none unless GEAR_LEGS=1
 if os.environ.get("GEAR_LEGS"):
@@ -234,6 +240,9 @@ assert set(V2) <= set(SETS), "GEAR_V2 names a set that is not there"
 assert set(SOFT) <= set(SETS), "GEAR_SOFT names a set that is not there"
 # pieces that went through the finishing pass (fine/), read from ../<set>_f; none unless GEAR_FINE names their sets
 FINE = [s for s in os.environ.get("GEAR_FINE", "").split(",") if s]
+if duskswallow.ON: FINE.append(duskswallow.KEY)      # its one version is the finished one; no cloth panels on the chest
+if unlithour.ON: SOFT.append(unlithour.KEY); FINE.append(unlithour.KEY)      # its one version is the finished one, with a gown of cloth
+if ivoryrook.ON: SOFT.append(ivoryrook.KEY); FINE.append(ivoryrook.KEY)      # its one version is the finished one, with a skirt of cloth
 assert set(FINE) <= set(SETS), "GEAR_FINE names a set that is not there"
 def fine(s, key): return s in FINE and os.path.exists(os.path.join(HERE, SETS[s]["dir"] + "_f", "tex", key, "albedo_mip00.png"))
 # helms made by Meshy (kit3/meshy_helm.py), read from ../<set>_m; none unless GEAR_HELM names their sets
@@ -283,6 +292,9 @@ def icons():
 
 
 def icon_dir(k):
+    if k.startswith(ivoryrook.KEY + "_"): return "../ivoryrook/icons/" + k
+    if k.startswith(unlithour.KEY + "_"): return "../unlithour/icons/" + k
+    if k.startswith(duskswallow.KEY + "_"): return "../duskswallow/icons/" + k
     """a switched set's own new picture (noon_lion/icons.py with ICON_NEW), else the first version's"""
     s, p = k.rsplit("_", 1)
     if s in HELM and p == SETS[s]["head"]: return "icons_m/" + k
@@ -367,6 +379,9 @@ def set_text(s):
 
 
 BARE = ("regent", "lanternjaw", "moonjelly", "glasswing", "eclipse", "kintsugi", "springjaw", "stormcrown")
+if duskswallow.ON: BARE += (duskswallow.KEY,)
+if unlithour.ON: BARE += (unlithour.KEY,)
+if ivoryrook.ON: BARE += (ivoryrook.KEY,)
 
 
 EXTRA = {"second": [], "soft": [], "cloaks": [], "rows": []}      # chests of cloth and second materials that do not belong to SETS (gen_pack.flame_armour)
@@ -445,3 +460,12 @@ def check(text):
             keys += [m for m, _ in p[6]] + p[5]
         for k in keys:
             assert re.search(r"\b%s = \"" % k, text), "no material or perk " + k
+
+
+duskswallow.into_armour(globals())                    # the Dusk Swallow's second chest, for the female body
+
+
+unlithour.into_armour(globals())                    # the Lady of the Unlit Hour's second chest, for the female body
+
+
+ivoryrook.into_armour(globals())                    # the Ivory Rook's second chest, for the female body

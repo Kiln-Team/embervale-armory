@@ -39,6 +39,7 @@ def pic(n, d=None):
     q = np.load(f) if f.endswith("npy") else np.asarray(Image.open(f).convert("RGB"), np.float32)[::-1] / 255; h, w = q.shape[:2]; return np.stack([nd.map_coordinates(q[..., i], [ouv[..., 1] * h - .5, ouv[..., 0] * w - .5], order=1, mode="nearest") for i in range(q.shape[2] if q.ndim > 2 else 1)], -1)
 base, on, met, rou = pic("base_painted.png", "base_color.png"), pic("normal.png") * 2 - 1, pic("metallic.png")[..., 0], pic("roughness.png")[..., 0]; emi = pic("emissive_linear.npy") if os.path.exists(os.path.join(src, "tex_src", piece, "emissive_linear.npy")) else np.zeros((S, S, 3), np.float32)
 occ, bn = B["occ"].astype(np.float32), B["nrm"].astype(np.float32) * 2 - 1; far, close, edge = occ[..., 0], occ[..., 1], 1 - occ[..., 2]; print("PAINT read %.0f s" % (time.time() - T0))
+if piece in ("chest", "chest_fem"): arm_ = np.clip((np.abs(pos[..., 0]) - .110) / .030, 0, 1) * np.clip((.36 - np.abs(pos[..., 0])) / .04, 0, 1) * np.clip((pos[..., 2] - 1.13) / .04, 0, 1); far, close = (np.maximum(q, .62 * arm_) for q in (far, close))      # the shade is baked with the arms down: under a raised arm (bow) sleeve and armhole were black
 # ---- noise in space: goes over seams
 rng = np.random.default_rng(C["seed"]); G = [rng.random((64, 64, 64)).astype(np.float32) for _ in range(3)]
 def noise(size, g=0, stretch=(1, 1, 1)): q = pos / size * np.array(stretch); return nd.map_coordinates(G[g], [(q[..., i] + 7.3 * i) for i in range(3)], order=1, mode="grid-wrap", output=np.float32)

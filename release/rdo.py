@@ -1,8 +1,8 @@
-"""python rdo.py <unpacked pack> [bc7=0.5] [bc5=0.7] [bc1=0.7] [jobs=8]: every picture file of the pack made to repeat itself more (rdo.cpp), so that the zip gets smaller; format and size stay. Results are kept in
-$GEAR_WORK/rdo_cache by content and strength, so a second pass only does what is new. Files get the name of their new content."""
+"""python rdo.py <unpacked pack> [bc7=0.5] [bc5=0.7] [bc1=0.7] [jobs=8] [only=<regular expression of file names>]: every picture file of the pack made to repeat itself more (rdo.cpp), so that the zip gets smaller; format and size stay. Results are kept in
+$GEAR_WORK/rdo_cache by content and strength, so a second pass only does what is new. Files get the name of their new content. A pack that was here already must only get only=<the new files>: its pictures would be changed a second time."""
 import os, sys; sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); import gear_paths  # noqa: E402
 import concurrent.futures as cf, hashlib, os, re, subprocess, sys, zlib
-P = sys.argv[1]; L = dict(bc7=.5, bc5=.7, bc1=.7, jobs=8); L.update({a: float(b) for a, b in (x.split("=") for x in sys.argv[2:])}); CACHE = (gear_paths.WORK + "/rdo_cache"); EXE = (gear_paths.WORK + "/lod/rdo.exe"); os.makedirs(CACHE, exist_ok=True); B = os.path.join(P, "bin")
+P = sys.argv[1]; L = dict(bc7=.5, bc5=.7, bc1=.7, jobs=8); L.update({a: float(b) for a, b in (x.split("=") for x in sys.argv[2:] if not x.startswith("only="))}); ONLY = next((x[5:] for x in sys.argv[2:] if x.startswith("only=")), ""); CACHE = (gear_paths.WORK + "/rdo_cache"); EXE = (gear_paths.WORK + "/lod/rdo.exe"); os.makedirs(CACHE, exist_ok=True); B = os.path.join(P, "bin")
 assert os.path.basename(os.path.realpath(P)) not in ("mod", "soft_mod"), "work on a copy"
 def chain(w, bs):                                                     # bytes of a full set of levels
     n = 0
@@ -27,7 +27,7 @@ def one(n):
     q = open(c, "rb").read(); assert len(q) == len(d); a, b = (len(zlib.compress(x, 9)) for x in (d, q))
     return (n, c, a, b, float(open(e).read()), k[0]) if b < a * .985 else (n, None, a, a, 0, k[0])
 if __name__ == "__main__":
-    N = sorted((n for n in os.listdir(B) if kind(n, os.path.getsize(os.path.join(B, n)))), key=lambda n: -os.path.getsize(os.path.join(B, n))); print(len(N), "pictures of", len(os.listdir(B)), "files", flush=True); ren, tot, err = {}, {}, {}
+    N = sorted((n for n in os.listdir(B) if re.search(ONLY, n) and kind(n, os.path.getsize(os.path.join(B, n)))), key=lambda n: -os.path.getsize(os.path.join(B, n))); print(len(N), "pictures of", len(os.listdir(B)), "files", flush=True); ren, tot, err = {}, {}, {}
     with cf.ThreadPoolExecutor(int(L["jobs"])) as ex:
         for i, (n, c, a, b, e, k) in enumerate(ex.map(one, N)):
             t = tot.setdefault(k, [0, 0]); t[0] += a; t[1] += b; err.setdefault(k, []).append((e, n))

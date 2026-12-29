@@ -1,0 +1,76 @@
+{
+ "checkplease": {
+  "item": "7fbe9996-77fc-4dff-a3cc-0db6f10a279a",
+  "name": "29246663-35fa-4731-aef2-36bd9bc1131d",
+  "desc": "b819c7c1-3d6f-42f7-b80c-29accfb53e77",
+  "recipe": "567564bc-5e3a-41e2-aee9-95ecd2a2ce9e",
+  "visual": "c655fc6f-2b0d-404d-a537-77a48da87341",
+  "model": "2c840c9d-3ff4-4a02-ba8e-72c6f4382211",
+  "material": "44813c3b-a2f1-4478-bd14-60873106472e"
+ },
+ "lightinthewindow": {
+  "item": "297babe2-e68d-454d-9e48-afd27f189cfd",
+  "name": "6bafc069-c8a1-4efc-8d44-c0d86434f1fb",
+  "desc": "f04020d5-6c92-4707-b714-5b4b1fd4ea49",
+  "recipe": "a91d887a-6778-4739-9db0-0a974cf5be90",
+  "visual": "6a961cca-85da-4b59-aed2-d4eca16fbc17",
+  "model": "35a0e01e-ae5f-436d-b548-8f4f62324d28",
+  "material": "c05ad2c9-b7e1-4904-a4ba-755bbc35fe0e"
+ },
+ "chest_female": {
+  "model": "caee2f9e-5cba-4db0-b3b9-db3af3e34616"
+ },
+ "kindled": {
+  "ivoryrook_helm": {
+   "item": "13183101-4ec7-4fbe-8ffb-4e5084557abe",
+   "name": "ffc9f539-6df1-499e-bb74-2024529ddccb",
+   "recipe": "f4fd52fa-0f73-4b06-a030-2deab15764a9",
+   "desc": "56a9eaf9-9a22-404f-a97e-14e7773cf462"
+  },
+  "ivoryrook_chest": {
+   "item": "ba6ee2ed-f8bd-4329-9f74-ac505be17ad4",
+   "name": "26ece883-8294-4f89-a418-34373010cd71",
+   "recipe": "cacf82ae-2b80-4b49-a4e8-b671aecbecce",
+   "desc": "b4dc4c5c-6213-487c-8ad7-a62b08639b2b"
+  },
+  "ivoryrook_hands": {
+   "item": "1c37df45-3467-41cb-8032-f9fc70ed317b",
+   "name": "cfb72611-a7ed-40c6-92f7-4dfd3f824b13",
+   "recipe": "9e6c5129-a3c5-4f56-9b98-b0f212c8bbe1",
+   "desc": "ba3ac68d-aca1-4ed5-8469-d51c0379721a"
+  },
+  "ivoryrook_legs": {
+   "item": "674c9702-e947-46ad-88f7-81b9940d4537",
+   "name": "9b6ca3cb-b54b-4133-ae2f-175d062548e3",
+   "recipe": "f842f6e2-5e9c-4704-a323-c5bf65e67629",
+   "desc": "8b84b3ad-9705-486c-96b3-ff23c7537574"
+  },
+  "ivoryrook_feet": {
+   "item": "fac6f75e-7133-4451-a560-783198d6a472",
+   "name": "107700fb-770d-4211-abf4-15c267d074a1",
+   "recipe": "dd91d7bd-812c-4079-b297-0a0a0409ef1d",
+   "desc": "5f8929d3-512e-4e56-91b9-7dd41363cf7f"
+  },
+  "checkplease": {
+   "item": "d4047af1-a58d-4f81-b227-5cb8c6d0d77e",
+   "name": "8ee07afc-4dee-40f4-aedb-f1bd63a37848",
+   "recipe": "7bd01021-7ab5-448e-ab1c-a5090bf89fca",
+   "desc": "c4b1fd9e-77db-43ad-9966-53bd5e2b737e"
+  },
+  "lightinthewindow": {
+   "item": "faa474ec-fc96-473f-a803-67629f5aa570",
+   "name": "c904d5b8-3b7e-4884-948d-33ee915b57ba",
+   "recipe": "35376027-2854-47b1-a940-67696611de50",
+   "desc": "a9d4d21a-e710-4098-ae0f-abf200549303"
+  }
+ },
+ "menu": {
+  "ivoryrook": "9c1b327f-0034-41c8-bfc9-7df22a50ca91",
+  "ivoryrook_label": "742094a3-bf40-4b0f-a70e-ee4a5ee05cb5",
+  "forge_ivoryrook": "8d998efd-696d-524a-9a3f-3449dcf81a98"
+ },
+ "bonus": {
+  "ivoryrook_3": "57b6fe7e-4701-46bc-a403-7e4a0fa4fbf4",
+  "ivoryrook_5": "eb899d39-bd4e-4851-8467-84a8b68aca19"
+ }
+}

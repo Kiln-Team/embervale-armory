@@ -349,7 +349,7 @@ def camera():
 def finish(eng):
     r = sc.render; r.resolution_x, r.resolution_y = g("w", 960), g("h", 540); r.image_settings.file_format = "PNG"; sc.view_settings.view_transform = "AgX"; sc.view_settings.look = next((x for x in ("AgX - Medium High Contrast", "Medium High Contrast") if x in [i.identifier for i in sc.view_settings.bl_rna.properties["look"].enum_items] or x.startswith("AgX")), "None"); sc.view_settings.exposure = g("exp", 0.0); r.use_motion_blur = bool(g("blur", 1)); r.motion_blur_shutter = g("shutter", .45); r.threads_mode = "FIXED"; r.threads = 3
     if eng == "C":
-        r.engine = "CYCLES"; c = sc.cycles; c.samples = g("s", 48); c.use_adaptive_sampling = True; c.volume_step_rate = 4; c.volume_max_steps = 128; c.max_bounces = 6; c.volume_bounces = 1; c.use_denoising = True; c.denoiser = "OPTIX"; p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "OPTIX"; p.get_devices(); [setattr(d, "use", d.type == "OPTIX") for d in p.devices]; c.device = "GPU"; c.sample_clamp_indirect = 6
+        r.engine = "CYCLES"; c = sc.cycles; c.samples = g("s", 48); c.use_adaptive_sampling = True; c.volume_step_rate = 4; c.volume_max_steps = 128; c.max_bounces = 6; c.volume_bounces = 1; c.use_denoising = c.denoising_use_gpu = True; c.denoiser = "OPTIX"; p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "OPTIX"; p.get_devices(); [setattr(d, "use", d.type == "OPTIX") for d in p.devices]; c.device = "GPU"; c.sample_clamp_indirect = 6
     else:
         r.engine = "BLENDER_EEVEE"; e = sc.eevee; e.taa_render_samples = g("s", 32); e.use_volumetric_shadows = True; e.volumetric_tile_size = "4"; e.volumetric_samples = 96; e.volumetric_start = .5; e.volumetric_end = 45; e.use_raytracing = True
 

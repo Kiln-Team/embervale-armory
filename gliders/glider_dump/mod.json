@@ -1,0 +1,8 @@
+{
+  "id": "glider_dump",
+  "name": "Glider dump",
+  "version": "0.1.0",
+  "capabilities": ["export"],
+  "description": "Read-only: the gliders' items, templates, models, skeletons, animation graphs, clips and textures.",
+  "authors": ["EMF contributors"]
+}

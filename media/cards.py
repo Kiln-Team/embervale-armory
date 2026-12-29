@@ -3,7 +3,8 @@ import io, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw, ImageEnhance
 import montage as M
-from full import ALL
+from full import ALL as EVERY
+ZONES = sys.argv[3].split(",") if len(sys.argv) > 3 else None; ALL = [x for x in EVERY if not ZONES or str(x[0]) in ZONES]      # cards.py <takes> <out> 8: one zone only, the numbers stay
 SRC, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
 W = M.weapon_names(); HELD = {r.split()[1]: r.split()[4] for r in open(os.path.join(M.D, "..", "dresser", "portraits.txt"), encoding="utf-8") if r.strip()}
 
@@ -19,10 +20,10 @@ def card(x):
     for n, t in enumerate(ts): im.paste(still(f, t).crop((640, 0, 1280, 1080)), (640 * n, 0))
     for n in (1, 2): d.rectangle((640 * n - 2, 0, 640 * n + 1, 1080), fill=(20, 16, 12, 255))
     name, role = M.NAMES[s].split("|"); w = W.get(HELD[s], ""); M.text(d, (60, 1000), name, M.font(64), M.GOLD); M.text(d, (62, 1046), role + ("   \u2022   " + w if w else ""), M.font(32, 400), M.WHITE)
-    M.text(d, (1860, 1046), M.ZONES[z][0], M.font(32, 400), M.WHITE, "rs"); im.convert("RGB").save("%s/%02d_%s.jpg" % (OUT, ALL.index(x) + 1, s), quality=92)
+    M.text(d, (1860, 1046), M.ZONES[z][0], M.font(32, 400), M.WHITE, "rs"); im.convert("RGB").save("%s/%02d_%s.jpg" % (OUT, EVERY.index(x) + 1, s), quality=92)
 
 
 with ThreadPoolExecutor(4) as p: list(p.map(card, ALL))
-ims = [Image.open("%s/%02d_%s.jpg" % (OUT, k + 1, x[2])).resize((384, 216)) for k, x in enumerate(ALL)]; sh = Image.new("RGB", (5 * 384, 7 * 216))
+ims = [Image.open("%s/%02d_%s.jpg" % (OUT, EVERY.index(x) + 1, x[2])).resize((384, 216)) for k, x in enumerate(ALL)]; sh = Image.new("RGB", (5 * 384, -(-len(ALL) // 5) * 216))
 for k, im in enumerate(ims): sh.paste(im, (k % 5 * 384, k // 5 * 216))
-sh.save(OUT + "/../cards_sheet.jpg"); print(len(ims), "cards")
+sh.save(OUT + "/../cards_sheet%s.jpg" % ("_" + "_".join(ZONES) if ZONES else "")); print(len(ims), "cards")
