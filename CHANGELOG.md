@@ -5,7 +5,7 @@
 **Silk and Steel**, a download of its own (`mods/emf_embervale_silk_and_steel`): nine slimmer sets, for women and men. It needs this version of the mod or a newer one.
 
 - Three sets for the end of the game, each with a cloak, a weapon and a power: Dusk Swallow (light, with the rapier Small Talk), Lady of the Unlit Hour (caster, with the staff Five to Twelve) and Ivory Rook (tank, with the sword Check, Please and the shield Light in the Window)
-- Six sets by James (Felup), each with a glider and a power: Swansong, Dawnwing, Rosethorn, Silkweaver, Foxfire and Thistledown
+- Six sets by [FrostdevFelup](https://www.nexusmods.com/enshrouded/users/22897544), each with a glider and a power: Swansong, Dawnwing, Rosethorn, Silkweaver, Foxfire and Thistledown
 
 New in the mod, which keeps its 35 sets:
 

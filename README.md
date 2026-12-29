@@ -8,7 +8,7 @@ cloaks that move, skirts and charms of real cloth and chain, an Armourer who mak
 **Download:** [Embervale Armory on Nexus Mods](https://www.nexusmods.com/enshrouded/mods/584). Version 0.26.0 is a public beta ([CHANGELOG.md](CHANGELOG.md)). **Silk and Steel**, with nine more sets, is an optional download beside it. Who made what: [CREDITS.md](CREDITS.md). Before you change something: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Silk and Steel, the optional pack: nine slimmer sets, for women and men.** It needs the mod. The Dusk Swallow, the Lady of the Unlit Hour and the Ivory Rook are ours, and their sources are here. Swansong, Dawnwing, Rosethorn, Silkweaver, Foxfire and Thistledown,
-each with a glider, are the work of **James (Felup)**. His models and pictures are in the download only. They are his and **not free to reuse**, and the MIT licence of this repository does not cover them.
+each with a glider, are the work of **[FrostdevFelup](https://www.nexusmods.com/enshrouded/users/22897544)**. The models and pictures are in the download only. They belong to FrostdevFelup and are **not free to reuse**, and the MIT licence of this repository does not cover them.
 So what you build from these sources has 38 sets in one pack: everything but his six. For the download that pack is cut in two, the mod with 35 sets and Silk and Steel.
 
 The mod has two parts:
@@ -128,4 +128,4 @@ GUIDs are fixed for ever: a saved game knows an item by its GUID. Never change o
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). It does not cover the six sets by James (Felup) in the download. Other people's parts keep their own licence: `content/lib/LICENSE-EMF.txt`, `effects/vfx/LICENSE-GlimmerFX.txt`. Enshrouded is a game by Keen Games; this mod is not made or supported by them.
+MIT, see [LICENSE](LICENSE). It does not cover the six sets by FrostdevFelup in the download. Other people's parts keep their own licence: `content/lib/LICENSE-EMF.txt`, `effects/vfx/LICENSE-GlimmerFX.txt`. Enshrouded is a game by Keen Games; this mod is not made or supported by them.
