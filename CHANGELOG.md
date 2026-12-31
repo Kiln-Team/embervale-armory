@@ -1,5 +1,26 @@
 # Changelog
 
+## Bone and Parchment 0.27.0, public beta, a new optional pack (2026-12-31)
+
+A download of its own (`mods/emf_embervale_bone_and_parchment`): eight gothic sets of bone, parchment and relics, for women and men. It needs Embervale Armory 0.27.0 or newer and brings a newer effects mod (0.27.1).
+
+- Eight sets, each with a power and a weapon of its own: Parchment Bastion and Ossuary Titan (tanks, both with a shield), Banner Colossus, Broken Halo and Moth of the Reliquary (two hands), Bone Courier (a pair of daggers), Incense Mother (healer, wand) and Relic Sharpshooter (archer, bow)
+- Two gliders, Parchment Sails and Parchment Kite
+- Not tested yet with several players or on a dedicated server
+
+## 0.27.0, public beta (2026-12-30)
+
+The sets after the Springlands are optional packs now, one per zone; the main file is about a quarter of its old size. **Updating from 0.26:** install the pack of every zone you have pieces from before you start the game, or those pieces are gone for good.
+
+- Enemies sometimes leave a piece of one of our sets, near their own level and with a rarity of its own, up to Legendary. The host sets how often: `setDropChance` in `kiln/config/gear-effects-server.json`, 0 switches it off
+- Pieces you craft keep the rarity their recipe shows
+- Timeworn pieces from scavengers have a rarity of their own: mostly Common, some Uncommon, a few Rare
+
+Fixed:
+
+- With many mods the game could stop before the menu (too many texture shapes, Kiln issue 524)
+- See-through holes in the fur on top of the Glacierheart chest's shoulders
+
 ## 0.26.0, public beta, with the optional pack Silk and Steel (2026-12-29)
 
 **Silk and Steel**, a download of its own (`mods/emf_embervale_silk_and_steel`): nine slimmer sets, for women and men. It needs this version of the mod or a newer one.
