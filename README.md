@@ -13,7 +13,11 @@ So what you build from these sources has 38 sets in one pack: everything but his
 
 **Bone and Parchment, the second optional pack: eight gothic sets of bone, parchment and relics**, with weapons, set powers and two gliders. It needs the mod, 0.27.0 or newer.
 
-![The eight sets of Bone and Parchment](docs/media/bone-and-parchment.jpg)
+![The eight sets of Bone and Parchment, one after the other](docs/media/bone-and-parchment.gif)
+
+![Parchment Bastion, Ossuary Titan, Banner Colossus and Bone Courier](docs/media/bone-and-parchment-1.jpg)
+
+![Incense Mother, Relic Sharpshooter, Broken Halo and Moth of the Reliquary](docs/media/bone-and-parchment-2.jpg)
 
 The sources here are those of 0.26.0. The split into one pack per zone (0.27.0) and Bone and Parchment are in the downloads; their sources are not in this repository yet.
 
