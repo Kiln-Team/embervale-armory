@@ -1,5 +1,11 @@
 # Changelog
 
+## Bone and Parchment 0.27.1, public beta (2027-01-02)
+
+Only this pack is new, all other files stay at 0.27.0.
+
+- Fixed: Silk and Steel and Bone and Parchment clashed. With both installed, one of them did not load and its sets were missing at the Armourer
+
 ## Bone and Parchment 0.27.0, public beta, a new optional pack (2026-12-31)
 
 A download of its own (`mods/emf_embervale_bone_and_parchment`): eight gothic sets of bone, parchment and relics, for women and men. It needs Embervale Armory 0.27.0 or newer and brings a newer effects mod (0.27.1).
