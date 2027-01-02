@@ -1,5 +1,12 @@
 # Changelog
 
+## Fey and Mire 0.27.0, public beta, a new optional pack (2027-01-02)
+
+A download of its own (`mods/emf_embervale_fey_and_mire`): ten whimsical sets of forest and swamp folk, for women and men. It needs Embervale Armory 0.27.0 or newer and brings a newer effects mod (0.27.2), which knows Bone and Parchment too: unzip Fey and Mire last. All other files stay as they are.
+
+- Ten sets, each with a power, a weapon and a glider of its own: Toad Mistress and Spirit of the Four Seasons (staffs), Cream Butterflies (wand), Squirrel Scout and Hedgehog Poacher (bows), Moth Girl of the Lamp (rapier), Forest Butterflies (a pair of blades), Root Colossus (hammer), Nettle Berserker (greatsword) and Dead Tree Widow (scythe)
+- Not tested yet with several players or on a dedicated server
+
 ## Bone and Parchment 0.27.1, public beta (2027-01-02)
 
 Only this pack is new, all other files stay at 0.27.0.
