@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.28.0, public beta (2027-01-02)
+
+- Update the main file and every optional pack you use together: packs of 0.27 and 0.28 do not mix. The gear you have stays as it is.
+- New: Torvald Quenchhand, the Weaponsmith. He makes the weapons and shields of every set. Edda, the Armourer, makes armour, cloaks and gliders. The Blacksmith writes his summons: 1 Keeper's Ember, 10 metal scraps, 4 wood logs. Kindled versions are still made at the Flameguard Forge.
+- New optional pack Ember and Thorn: Pyregate Guardian, Quenchgate Guardian, Blackbriar Sovereign, Slipchain Hound and Emberpost Rider, each with two weapons, a set power and a glider.
+- New settings for the host or the server (Kiln's menu, Settings, Gear Effects): where sets are made and found (each in its own zone, all in one zone, or from the start at your character's level for simple materials), for all sets or for one pack.
+- New settings for the strength of armour, weapons, set bonuses and set powers, each from 10 to 1000 percent.
+- One effects mod for all packs, in the main file: the order in which you unzip the packs no longer matters.
+
 ## Fey and Mire 0.27.0, public beta, a new optional pack (2027-01-02)
 
 A download of its own (`mods/emf_embervale_fey_and_mire`): ten whimsical sets of forest and swamp folk, for women and men. It needs Embervale Armory 0.27.0 or newer and brings a newer effects mod (0.27.2), which knows Bone and Parchment too: unzip Fey and Mire last. All other files stay as they are.

@@ -3,15 +3,15 @@
 ![Seven of the sets](docs/media/hero.gif)
 
 Weapon and armour sets for Enshrouded, a mod for the [Kiln](https://github.com/frostdev-ops/kiln) loader: 35 armour sets for all six zones and the end of the game, more than 60 weapons,
-cloaks that move, skirts and charms of real cloth and chain, an Armourer who makes it all, the Flameguard Forge that makes the Kindled gear, set bonuses, and a power for every full fighting set.
+cloaks that move, skirts and charms of real cloth and chain, an Armourer and a Weaponsmith who make it all, the Flameguard Forge that makes the Kindled gear, set bonuses, and a power for every full fighting set.
 
-**Download:** [Embervale Armory on Nexus Mods](https://www.nexusmods.com/enshrouded/mods/584). Version 0.27.0 is a public beta ([CHANGELOG.md](CHANGELOG.md)). The main file has the Springlands; every later zone, **Silk and Steel**, **Bone and Parchment** and **Fey and Mire** are optional downloads beside it. Who made what: [CREDITS.md](CREDITS.md). Before you change something: [CONTRIBUTING.md](CONTRIBUTING.md).
+**Download:** [Embervale Armory on Nexus Mods](https://www.nexusmods.com/enshrouded/mods/584). Version 0.28.0 is a public beta ([CHANGELOG.md](CHANGELOG.md)). The main file has the Springlands; every later zone, **Silk and Steel**, **Bone and Parchment**, **Fey and Mire** and **Ember and Thorn** are optional downloads beside it, all of the same version. Who made what: [CREDITS.md](CREDITS.md). Before you change something: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Silk and Steel, the optional pack: nine slimmer sets, for women and men.** It needs the mod. The Dusk Swallow, the Lady of the Unlit Hour and the Ivory Rook are ours, and their sources are here. Swansong, Dawnwing, Rosethorn, Silkweaver, Foxfire and Thistledown,
 each with a glider, are the work of **[FrostdevFelup](https://www.nexusmods.com/enshrouded/users/22897544)**. The models and pictures are in the download only. They belong to FrostdevFelup and are **not free to reuse**, and the MIT licence of this repository does not cover them.
 So what you build from these sources has 38 sets in one pack: everything but his six. For the download that pack is cut in two, the mod with 35 sets and Silk and Steel.
 
-**Bone and Parchment, the second optional pack: eight gothic sets of bone, parchment and relics**, with weapons, set powers and two gliders. It needs the mod, 0.27.0 or newer.
+**Bone and Parchment, the second optional pack: eight gothic sets of bone, parchment and relics**, with weapons, set powers and two gliders. It needs the mod of the same version.
 
 ![The eight sets of Bone and Parchment, one after the other](docs/media/bone-and-parchment.gif)
 
@@ -19,7 +19,7 @@ So what you build from these sources has 38 sets in one pack: everything but his
 
 ![Incense Mother, Relic Sharpshooter, Broken Halo and Moth of the Reliquary](docs/media/bone-and-parchment-2.jpg)
 
-**Fey and Mire, the third optional pack: ten whimsical sets of forest and swamp folk**, with weapons, set powers and ten gliders. It needs the mod, 0.27.0 or newer. Unzip it last.
+**Fey and Mire, the third optional pack: ten whimsical sets of forest and swamp folk**, with weapons, set powers and ten gliders. It needs the mod of the same version.
 
 ![The ten sets of Fey and Mire, one after the other](docs/media/fey-and-mire.gif)
 
@@ -27,7 +27,15 @@ So what you build from these sources has 38 sets in one pack: everything but his
 
 ![Nettle Berserker, Dead Tree Widow, Forest Butterflies, Cream Butterflies and Spirit of the Four Seasons](docs/media/fey-and-mire-2.jpg)
 
-The sources here are those of 0.26.0. The split into one pack per zone (0.27.0), Bone and Parchment and Fey and Mire are in the downloads; their sources are not in this repository yet.
+**Ember and Thorn, the fourth optional pack: five endgame sets**, each with two weapons, a set power and a glider. It needs the mod of the same version.
+
+![The five sets of Ember and Thorn, one after the other](docs/media/ember-and-thorn.gif)
+
+![Pyregate Guardian, Quenchgate Guardian, Blackbriar Sovereign, Slipchain Hound and Emberpost Rider](docs/media/ember-and-thorn.jpg)
+
+![The five gliders of Ember and Thorn](docs/media/ember-and-thorn-gliders.gif)
+
+The sources here are those of 0.26.0. The split into one pack per zone (0.27.0), Bone and Parchment, Fey and Mire, and what is new in 0.28.0 (the Weaponsmith, the settings, Ember and Thorn) are in the downloads; their sources are not in this repository yet.
 
 The mod has two parts:
 
